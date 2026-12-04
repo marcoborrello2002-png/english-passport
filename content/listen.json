@@ -1,22 +1,1932 @@
 [
-{"lv":0,"title":"Al bar","lines":[["A","Hi! What can I get you?"],["B","A coffee, please. And a croissant."],["A","Big or small coffee?"],["B","Small, please. How much is it?"],["A","That's four pounds fifty."],["B","Here you are. Thank you!"]],"qs":[["What does B order?",["A small coffee and a croissant","A big coffee and a sandwich","A tea and a croissant","Two coffees"]],["How much does it cost?",["£4.50","£5.40","£4.15","£14.50"]],["What does B ask?",["The price","The time","The way to the station","The name of the bar"]]]},
-{"lv":0,"title":"Chiedere la strada","lines":[["A","Excuse me, where is the train station?"],["B","Go straight on, then turn left at the bank."],["A","Is it far?"],["B","No, it's about five minutes on foot."],["A","Great, thank you very much."],["B","You're welcome. Have a nice day!"]],"qs":[["Where does A want to go?",["The train station","The bank","The bus stop","The hotel"]],["Where do you turn left?",["At the bank","At the hotel","At the station","At the park"]],["How far is it?",["Five minutes walking","Fifteen minutes walking","Five minutes by bus","Very far"]]]},
-{"lv":0,"title":"In hotel","lines":[["A","Good evening. I have a room for two nights. My name is Marco Rossi."],["B","Welcome, Mr Rossi. Can I see your passport, please?"],["A","Yes, here it is."],["B","Thank you. Your room is 214, on the second floor."],["A","What time is breakfast?"],["B","From seven to ten, in the restaurant."]],"qs":[["How many nights does Marco stay?",["Two","Three","One","Four"]],["What is the room number?",["214","241","204","412"]],["When is breakfast?",["From 7 to 10","From 6 to 9","From 8 to 11","From 7 to 11"]]]},
-{"lv":0,"title":"Nuovi amici","lines":[["A","Hi, I'm Sarah. Where are you from?"],["B","Hi Sarah, I'm Luca. I'm from Italy, from a small town near Venice."],["A","Oh, nice! Is this your first time in London?"],["B","Yes, it is. I'm here on holiday for one week."],["A","Do you like it?"],["B","I love it, but the weather is very cold!"]],"qs":[["Where is Luca from?",["A town near Venice","Rome","London","Milan"]],["How long is Luca's holiday?",["One week","Two weeks","One month","Three days"]],["What does Luca say about the weather?",["It's very cold","It's hot","It's sunny","It's rainy"]]]},
-{"lv":1,"title":"Ritardo del treno","lines":[["A","Excuse me, is the 10:15 to Manchester on time?"],["B","I'm afraid it's delayed by about thirty minutes."],["A","Oh no. I have a connection at eleven."],["B","You could take the 10:30 express instead. It's faster and your ticket is valid."],["A","Really? Which platform does it leave from?"],["B","Platform 6. You've got ten minutes, so you'd better hurry."]],"qs":[["What is the problem?",["The train is 30 minutes late","The train is cancelled","The ticket is not valid","The platform is closed"]],["What does B suggest?",["Taking the 10:30 express","Waiting for the next day","Buying a new ticket","Taking a bus"]],["Which platform?",["6","16","10","3"]]]},
-{"lv":1,"title":"Al ristorante","lines":[["A","Good evening, are you ready to order?"],["B","Yes. Could I have the chicken salad as a starter?"],["A","Of course. And for the main course?"],["B","What do you recommend? I don't eat red meat."],["A","The grilled salmon is very popular. It comes with potatoes and vegetables."],["B","Perfect, I'll have that. And a glass of white wine, please."],["A","Lovely. Anything else?"],["B","Just some tap water, thanks."]],"qs":[["What does B not eat?",["Red meat","Fish","Vegetables","Chicken"]],["What comes with the salmon?",["Potatoes and vegetables","Rice and salad","Chips","Bread"]],["What does B drink?",["White wine and tap water","Red wine","Beer and water","Only water"]]]},
-{"lv":1,"title":"Noleggio bici","lines":[["A","Hi, I'd like to rent two bikes for the day."],["B","Sure. It's fifteen euros per bike, and you need to leave an ID card."],["A","Do you have helmets?"],["B","Yes, they're included in the price. You need to bring the bikes back by six."],["A","What happens if we're late?"],["B","We charge five euros for each extra hour."]],"qs":[["How much does one bike cost?",["15 euros","5 euros","30 euros","50 euros"]],["What is included?",["Helmets","A map","Lunch","A lock and lights"]],["When must they return the bikes?",["By six","By five","By seven","Tomorrow morning"]]]},
-{"lv":1,"title":"In farmacia","lines":[["A","Hello, I've got a sore throat and a bit of a headache."],["B","How long have you had it?"],["A","Since yesterday. I think I caught a cold on the plane."],["B","These tablets are good for the pain. Take two every six hours."],["A","Can I take them with food?"],["B","Yes, it's actually better with food. And drink lots of water."]],"qs":[["What are A's symptoms?",["Sore throat and headache","Stomach ache","Fever and cough","Back pain"]],["When did it start?",["Yesterday","Last week","This morning","Three days ago"]],["How should A take the tablets?",["Two every six hours, with food","One a day","Two at night","Without food"]]]},
-{"lv":2,"title":"Un problema in camera","lines":[["A","Hi, I'm in room 305. I'm afraid there's a problem with the air conditioning."],["B","I'm sorry to hear that. What's wrong with it?"],["A","It's making a terrible noise and the room isn't cooling down at all."],["B","I'll send someone up to have a look straight away."],["A","To be honest, we didn't sleep much last night. Is there any chance we could change rooms?"],["B","Let me check... Yes, we have a room on the fifth floor with a sea view. I can move you there at no extra cost."],["A","That would be great, thank you."],["B","No problem at all. I'll have your new keys ready in ten minutes."]],"qs":[["What's wrong with the air conditioning?",["It's noisy and doesn't cool the room","It's too cold","It doesn't turn off","It smells"]],["What does the guest ask for?",["A different room","A refund","A discount on breakfast","A late check-out"]],["What is special about the new room?",["It has a sea view and costs nothing extra","It's bigger but more expensive","It's on the ground floor","It has a balcony"]]]},
-{"lv":2,"title":"Programmi per il weekend","lines":[["A","Are you up to anything this weekend?"],["B","I was thinking of going hiking, but the forecast says it might rain."],["A","There's a food festival in the old town on Saturday. It's indoors, so the weather doesn't matter."],["B","Sounds fun! Is it expensive?"],["A","The entrance is free, you just pay for what you eat. I'm going with a couple of friends."],["B","Count me in. Shall we meet at the main square at around noon?"],["A","Perfect. I'll text you if anything changes."],["B","Great, looking forward to it."]],"qs":[["Why might B not go hiking?",["It might rain","B is tired","It's too expensive","B's friends are busy"]],["What is true about the festival?",["Entry is free and it's indoors","It costs ten euros","It's on Sunday","It's in the park"]],["Where and when will they meet?",["At the main square around noon","At the station in the morning","At the festival at six","At A's house"]]]},
-{"lv":2,"title":"All'aeroporto: volo cancellato","lines":[["A","Excuse me, our flight to Dublin has just been cancelled. What can we do?"],["B","I'm really sorry. We can rebook you on the first flight tomorrow morning at 7:40."],["A","Tomorrow? We'll need somewhere to stay tonight."],["B","Of course. We'll provide a hotel near the airport and meal vouchers for dinner."],["A","And how do we get to the hotel?"],["B","There's a free shuttle bus every twenty minutes from Exit B."],["A","OK. Will our luggage go straight to Dublin?"],["B","Yes, your bags will be transferred automatically."]],"qs":[["When is the new flight?",["Tomorrow at 7:40","Tonight at 7:40","Tomorrow at 4:00","In two hours"]],["What will the airline provide?",["A hotel and meal vouchers","A refund only","A taxi to the city","Nothing"]],["How do they get to the hotel?",["Free shuttle from Exit B","Taxi from Exit A","By train","On foot"]]]},
-{"lv":2,"title":"Colloquio informale","lines":[["A","So, tell me a bit about your experience."],["B","Well, I've worked in tourism for about five years, mainly in hotels."],["A","And why are you interested in this position?"],["B","I'd like to work in an international team and use my English every day."],["A","How would you deal with an unhappy customer?"],["B","I'd listen carefully, apologise, and try to find a solution as quickly as possible."],["A","That sounds sensible. When could you start?"],["B","I'd need to give one month's notice, so from the beginning of next month."]],"qs":[["How long has B worked in tourism?",["About five years","Fifteen years","One year","Five months"]],["Why does B want the job?",["To work in an international team using English","For the money","To live abroad","Because it's near home"]],["When can B start?",["Next month, after one month's notice","Tomorrow","In a week","Next year"]]]},
-{"lv":3,"title":"Una recensione sincera","lines":[["A","So how was the trip? You were really looking forward to it."],["B","Mixed, to be honest. The city itself was stunning, but the hotel really let us down."],["A","Oh no, what happened?"],["B","Well, the photos online were clearly taken years ago. The room was tiny and the Wi-Fi barely worked."],["A","Did you complain?"],["B","We did, and to be fair, the manager offered us a discount on our last two nights. But we'd still have been better off somewhere central."],["A","Why, was it far from everything?"],["B","About forty minutes on the bus. We ended up spending a fortune on taxis just to get back at night."],["A","Well, at least you'll know what to look for next time."],["B","Exactly. Next time I'm reading the reviews properly instead of just looking at the pictures."]],"qs":[["What was B's overall impression?",["Mixed: great city, disappointing hotel","Perfect in every way","Terrible from start to finish","The city was boring"]],["How did the manager respond?",["Offered a discount on two nights","Moved them to another hotel","Refused to help","Gave them free taxis"]],["What will B do differently?",["Read reviews carefully","Only book through agencies","Avoid big cities","Travel by car"]]]},
-{"lv":3,"title":"Imparare una lingua","lines":[["A","Your English has come on so much! What's your secret?"],["B","Honestly, I stopped worrying about making mistakes. That was the biggest change."],["A","I struggle with that. I tend to freeze when I have to speak."],["B","Me too, at first. What helped me was talking to myself in English while cooking or driving."],["A","That sounds a bit odd, but I can see why it would work."],["B","It does feel silly, but it gets your brain used to building sentences quickly. And I watch series with English subtitles, not Italian ones."],["A","Doesn't that get tiring?"],["B","The first few weeks, yes. But you get the hang of it, and then you start picking up expressions without even trying."]],"qs":[["What was B's biggest change?",["Not worrying about mistakes","Taking an expensive course","Moving to England","Studying grammar every day"]],["What helped B speak faster?",["Talking to themselves in English","Reading newspapers","Writing essays","Listening to music"]],["What subtitles does B use?",["English subtitles","Italian subtitles","No subtitles","Spanish subtitles"]]]},
-{"lv":3,"title":"Auto a noleggio","lines":[["A","Hi, I've got a booking for a compact car, name of Bianchi."],["B","Let me pull that up... Yes, here we are. Have you got your driving licence and a credit card in your name?"],["A","Yes, here you go. Is insurance included?"],["B","Basic cover is included, but there's an excess of twelve hundred euros. For fifteen euros a day you can reduce that to zero."],["A","Hmm, that adds up over a week. What does the excess cover exactly?"],["B","Any damage to the car. Scratches on narrow roads are quite common around here, so most people go for it."],["A","Fair enough, I'll take the full cover. Do I need to bring it back with a full tank?"],["B","Yes, full to full. Otherwise we charge for the fuel plus a service fee."]],"qs":[["What is included in the price?",["Basic insurance with a €1,200 excess","Full insurance","A full tank you don't need to refill","GPS"]],["Why do most people choose extra cover?",["Scratches on narrow roads are common","It's required by law","It's free","Cars often break down"]],["What is the fuel policy?",["Full to full","Return it empty","Fuel is included","Half tank"]]]},
-{"lv":3,"title":"Lavoro da remoto","lines":[["A","Do you still work from home?"],["B","Three days a week. It's a good balance, although I miss chatting with colleagues."],["A","I think I'd find it hard to switch off if my office was my living room."],["B","That was a real problem at first. Now I've got a strict rule: laptop closed at six, no exceptions."],["A","And do you get more done at home?"],["B","On focused tasks, definitely. But brainstorming works much better face to face. Things come up in conversation that never would on a video call."],["A","So the office days are for meetings?"],["B","Pretty much. We try to book all the meetings on the same days so the rest of the week is free for deep work."]],"qs":[["How often does B work from home?",["Three days a week","Every day","Never","Once a month"]],["What is B's rule?",["Laptop closed at six","No emails on Monday","Work only in the morning","No video calls"]],["Why does B prefer the office for brainstorming?",["Ideas come up more naturally face to face","The internet is faster","The boss is there","It's quieter"]]]},
-{"lv":4,"title":"Viaggio fuori programma","lines":[["A","Had we known the ferry would be cancelled, we'd have taken the earlier flight rather than gambling on the weather holding up."],["B","Hindsight's a wonderful thing. Still, if we hadn't been stuck on the island, we'd never have stumbled upon that little fishing village."],["A","True. That dinner at the harbour was probably the highlight of the whole trip."],["B","And the old man who insisted on telling us the entire history of the lighthouse!"],["A","I barely understood half of what he said. His accent was something else."],["B","Neither did I, to be fair, but I think that's what made it so memorable. You can't plan moments like that."],["A","I suppose that's the argument for leaving a bit of slack in the itinerary."],["B","Exactly. Next time, fewer bookings and more room for serendipity."]],"qs":[["What do they regret?",["Not taking the earlier flight","Visiting the island","Booking the hotel","Eating at the harbour"]],["What turned out to be the highlight?",["Dinner at the harbour in a fishing village","The ferry ride","A museum visit","The flight home"]],["What do they conclude for next time?",["Plan less and leave room for surprises","Always book everything in advance","Avoid islands","Travel only in summer"]]]},
-{"lv":4,"title":"Turismo di massa","lines":[["A","I read that some cities are now capping the number of daily visitors. What's your take on it?"],["B","I'm torn, to be honest. On the one hand, locals are being priced out of their own neighbourhoods."],["A","Right, with short-term rentals pushing up rents."],["B","Exactly. But on the other hand, a lot of those places depend almost entirely on tourism. Cap it too aggressively and you undermine the local economy."],["A","Isn't there a middle ground? Like encouraging people to visit out of season?"],["B","That's what most experts suggest. Spreading visitors across the year and across less famous areas, rather than everyone cramming into the same three streets in August."],["A","It'd require a real shift in how people travel, though."],["B","Albeit slowly, I think it's already happening. People are increasingly looking for places off the beaten track."]],"qs":[["What is B's attitude to visitor caps?",["Mixed: sees both pros and cons","Completely in favour","Completely against","Not interested"]],["What problem do locals face?",["Rising rents due to short-term rentals","Too few jobs","Bad public transport","Pollution from factories"]],["What middle ground is mentioned?",["Spreading visitors across seasons and areas","Banning all tourists","Raising flight prices","Building more hotels"]]]},
-{"lv":4,"title":"Un'opinione delicata","lines":[["A","Can I be honest with you about the presentation?"],["B","Please, I'd rather hear it now than after the client meeting."],["A","The content is solid, but you tend to ramble a bit in the middle section. The key message gets lost."],["B","That's fair. I was worried I was cramming too much in."],["A","I'd cut the second case study altogether. It's interesting, but it doesn't really support your main argument."],["B","It took me ages to put together, though."],["A","I know, and that's the hardest part. But the client will only remember two or three points, so you need to make them count."],["B","You're right. I'll trim it down tonight and send you the new version first thing tomorrow."]],"qs":[["What is the main criticism?",["B rambles and the key message gets lost","The content is weak","It's too short","The slides are ugly"]],["What does A suggest?",["Cutting the second case study","Adding more data","Starting again","Changing the client"]],["Why is it hard for B?",["The case study took a long time to prepare","B is sick","The deadline is today","B disagrees"]]]},
-{"lv":4,"title":"Vivere all'estero","lines":[["A","So, three years in Dublin. Do you ever see yourself moving back to Italy?"],["B","It's the question I dread at every family dinner! Honestly, I keep my options open."],["A","What do you miss most?"],["B","The obvious things: the food, the light, my friends. But what caught me off guard was missing the language itself. Being witty in English still takes effort."],["A","I'd have thought after three years it would be second nature."],["B","Day-to-day, it is. But humour and nuance are a different story. I can follow a heated debate, yet when I want to be really sharp, I'm always half a second too slow."],["A","That's fascinating. Does it bother you?"],["B","Less than it used to. I've accepted that I have a slightly different personality in each language, and I've grown rather fond of both."]],"qs":[["How does B answer about moving back?",["Undecided, keeping options open","Definitely moving back","Never going back","Moving to another country"]],["What surprised B?",["Missing being witty in their own language","Missing the weather","Disliking Irish food","Forgetting Italian"]],["How does B feel now?",["Accepts having a slightly different personality in each language","Frustrated every day","Wants to stop speaking English","Feels only Italian"]]]}
+{
+"lv": 0,
+"title": "Al bar",
+"lines": [
+[
+"A",
+"Hi! What can I get you?"
+],
+[
+"B",
+"A coffee, please. And a croissant."
+],
+[
+"A",
+"Big or small coffee?"
+],
+[
+"B",
+"Small, please. How much is it?"
+],
+[
+"A",
+"That's four pounds fifty."
+],
+[
+"B",
+"Here you are. Thank you!"
+]
+],
+"qs": [
+[
+"What does B order?",
+[
+"A small coffee and a croissant",
+"A big coffee and a sandwich",
+"A tea and a croissant",
+"Two coffees"
+]
+],
+[
+"How much does it cost?",
+[
+"£4.50",
+"£5.40",
+"£4.15",
+"£14.50"
+]
+],
+[
+"What does B ask?",
+[
+"The price",
+"The time",
+"The way to the station",
+"The name of the bar"
+]
+]
+]
+},
+{
+"lv": 0,
+"title": "Chiedere la strada",
+"lines": [
+[
+"A",
+"Excuse me, where is the train station?"
+],
+[
+"B",
+"Go straight on, then turn left at the bank."
+],
+[
+"A",
+"Is it far?"
+],
+[
+"B",
+"No, it's about five minutes on foot."
+],
+[
+"A",
+"Great, thank you very much."
+],
+[
+"B",
+"You're welcome. Have a nice day!"
+]
+],
+"qs": [
+[
+"Where does A want to go?",
+[
+"The train station",
+"The bank",
+"The bus stop",
+"The hotel"
+]
+],
+[
+"Where do you turn left?",
+[
+"At the bank",
+"At the hotel",
+"At the station",
+"At the park"
+]
+],
+[
+"How far is it?",
+[
+"Five minutes walking",
+"Fifteen minutes walking",
+"Five minutes by bus",
+"Very far"
+]
+]
+]
+},
+{
+"lv": 0,
+"title": "In hotel",
+"lines": [
+[
+"A",
+"Good evening. I have a room for two nights. My name is Marco Rossi."
+],
+[
+"B",
+"Welcome, Mr Rossi. Can I see your passport, please?"
+],
+[
+"A",
+"Yes, here it is."
+],
+[
+"B",
+"Thank you. Your room is 214, on the second floor."
+],
+[
+"A",
+"What time is breakfast?"
+],
+[
+"B",
+"From seven to ten, in the restaurant."
+]
+],
+"qs": [
+[
+"How many nights does Marco stay?",
+[
+"Two",
+"Three",
+"One",
+"Four"
+]
+],
+[
+"What is the room number?",
+[
+"214",
+"241",
+"204",
+"412"
+]
+],
+[
+"When is breakfast?",
+[
+"From 7 to 10",
+"From 6 to 9",
+"From 8 to 11",
+"From 7 to 11"
+]
+]
+]
+},
+{
+"lv": 0,
+"title": "Nuovi amici",
+"lines": [
+[
+"A",
+"Hi, I'm Sarah. Where are you from?"
+],
+[
+"B",
+"Hi Sarah, I'm Luca. I'm from Italy, from a small town near Venice."
+],
+[
+"A",
+"Oh, nice! Is this your first time in London?"
+],
+[
+"B",
+"Yes, it is. I'm here on holiday for one week."
+],
+[
+"A",
+"Do you like it?"
+],
+[
+"B",
+"I love it, but the weather is very cold!"
+]
+],
+"qs": [
+[
+"Where is Luca from?",
+[
+"A town near Venice",
+"Rome",
+"London",
+"Milan"
+]
+],
+[
+"How long is Luca's holiday?",
+[
+"One week",
+"Two weeks",
+"One month",
+"Three days"
+]
+],
+[
+"What does Luca say about the weather?",
+[
+"It's very cold",
+"It's hot",
+"It's sunny",
+"It's rainy"
+]
+]
+]
+},
+{
+"lv": 0,
+"title": "Al museo",
+"lines": [
+[
+"A",
+"Hello. Two tickets, please."
+],
+[
+"B",
+"Adults?"
+],
+[
+"A",
+"Yes, two adults. How much is it?"
+],
+[
+"B",
+"It's free, but the special exhibition is eight pounds each."
+],
+[
+"A",
+"OK, just the normal museum, please."
+],
+[
+"B",
+"No problem. The café is on the first floor and the toilets are next to the lift."
+]
+],
+"qs": [
+[
+"How many tickets does A want?",
+[
+"Two",
+"One",
+"Three",
+"Four"
+]
+],
+[
+"What costs eight pounds?",
+[
+"The special exhibition",
+"The museum",
+"The café",
+"A map"
+]
+],
+[
+"Where is the café?",
+[
+"On the first floor",
+"Next to the lift",
+"Outside",
+"On the ground floor"
+]
+]
+]
+},
+{
+"lv": 0,
+"title": "Comprare un biglietto dell'autobus",
+"lines": [
+[
+"A",
+"Excuse me, does this bus go to the city centre?"
+],
+[
+"B",
+"Yes, it does. Single or return?"
+],
+[
+"A",
+"Single, please."
+],
+[
+"B",
+"That's two pounds. You can pay by card."
+],
+[
+"A",
+"How long does it take?"
+],
+[
+"B",
+"About twenty minutes. I'll tell you when to get off."
+]
+],
+"qs": [
+[
+"Where does A want to go?",
+[
+"The city centre",
+"The airport",
+"The beach",
+"The station"
+]
+],
+[
+"How much is the ticket?",
+[
+"£2",
+"£20",
+"£12",
+"£2.50"
+]
+],
+[
+"How long is the journey?",
+[
+"About 20 minutes",
+"About 2 minutes",
+"An hour",
+"Ten minutes"
+]
+]
+]
+},
+{
+"lv": 1,
+"title": "Ritardo del treno",
+"lines": [
+[
+"A",
+"Excuse me, is the 10:15 to Manchester on time?"
+],
+[
+"B",
+"I'm afraid it's delayed by about thirty minutes."
+],
+[
+"A",
+"Oh no. I have a connection at eleven."
+],
+[
+"B",
+"You could take the 10:30 express instead. It's faster and your ticket is valid."
+],
+[
+"A",
+"Really? Which platform does it leave from?"
+],
+[
+"B",
+"Platform 6. You've got ten minutes, so you'd better hurry."
+]
+],
+"qs": [
+[
+"What is the problem?",
+[
+"The train is 30 minutes late",
+"The train is cancelled",
+"The ticket is not valid",
+"The platform is closed"
+]
+],
+[
+"What does B suggest?",
+[
+"Taking the 10:30 express",
+"Waiting for the next day",
+"Buying a new ticket",
+"Taking a bus"
+]
+],
+[
+"Which platform?",
+[
+"6",
+"16",
+"10",
+"3"
+]
+]
+]
+},
+{
+"lv": 1,
+"title": "Al ristorante",
+"lines": [
+[
+"A",
+"Good evening, are you ready to order?"
+],
+[
+"B",
+"Yes. Could I have the chicken salad as a starter?"
+],
+[
+"A",
+"Of course. And for the main course?"
+],
+[
+"B",
+"What do you recommend? I don't eat red meat."
+],
+[
+"A",
+"The grilled salmon is very popular. It comes with potatoes and vegetables."
+],
+[
+"B",
+"Perfect, I'll have that. And a glass of white wine, please."
+],
+[
+"A",
+"Lovely. Anything else?"
+],
+[
+"B",
+"Just some tap water, thanks."
+]
+],
+"qs": [
+[
+"What does B not eat?",
+[
+"Red meat",
+"Fish",
+"Vegetables",
+"Chicken"
+]
+],
+[
+"What comes with the salmon?",
+[
+"Potatoes and vegetables",
+"Rice and salad",
+"Chips",
+"Bread"
+]
+],
+[
+"What does B drink?",
+[
+"White wine and tap water",
+"Red wine",
+"Beer and water",
+"Only water"
+]
+]
+]
+},
+{
+"lv": 1,
+"title": "Noleggio bici",
+"lines": [
+[
+"A",
+"Hi, I'd like to rent two bikes for the day."
+],
+[
+"B",
+"Sure. It's fifteen euros per bike, and you need to leave an ID card."
+],
+[
+"A",
+"Do you have helmets?"
+],
+[
+"B",
+"Yes, they're included in the price. You need to bring the bikes back by six."
+],
+[
+"A",
+"What happens if we're late?"
+],
+[
+"B",
+"We charge five euros for each extra hour."
+]
+],
+"qs": [
+[
+"How much does one bike cost?",
+[
+"15 euros",
+"5 euros",
+"30 euros",
+"50 euros"
+]
+],
+[
+"What is included?",
+[
+"Helmets",
+"A map",
+"Lunch",
+"A lock and lights"
+]
+],
+[
+"When must they return the bikes?",
+[
+"By six",
+"By five",
+"By seven",
+"Tomorrow morning"
+]
+]
+]
+},
+{
+"lv": 1,
+"title": "In farmacia",
+"lines": [
+[
+"A",
+"Hello, I've got a sore throat and a bit of a headache."
+],
+[
+"B",
+"How long have you had it?"
+],
+[
+"A",
+"Since yesterday. I think I caught a cold on the plane."
+],
+[
+"B",
+"These tablets are good for the pain. Take two every six hours."
+],
+[
+"A",
+"Can I take them with food?"
+],
+[
+"B",
+"Yes, it's actually better with food. And drink lots of water."
+]
+],
+"qs": [
+[
+"What are A's symptoms?",
+[
+"Sore throat and headache",
+"Stomach ache",
+"Fever and cough",
+"Back pain"
+]
+],
+[
+"When did it start?",
+[
+"Yesterday",
+"Last week",
+"This morning",
+"Three days ago"
+]
+],
+[
+"How should A take the tablets?",
+[
+"Two every six hours, with food",
+"One a day",
+"Two at night",
+"Without food"
+]
+]
+]
+},
+{
+"lv": 1,
+"title": "Il tempo nel weekend",
+"lines": [
+[
+"A",
+"What's the weather going to be like this weekend?"
+],
+[
+"B",
+"Saturday will be sunny, but it's going to rain on Sunday."
+],
+[
+"A",
+"Then let's go to the beach on Saturday."
+],
+[
+"B",
+"Good idea. We can visit the castle on Sunday, it's mostly indoors."
+],
+[
+"A",
+"Do we need to book tickets for the castle?"
+],
+[
+"B",
+"It's better to book online. It's cheaper and you don't have to queue."
+]
+],
+"qs": [
+[
+"What will the weather be like on Sunday?",
+[
+"Rainy",
+"Sunny",
+"Windy",
+"Snowy"
+]
+],
+[
+"What will they do on Saturday?",
+[
+"Go to the beach",
+"Visit the castle",
+"Stay at home",
+"Go shopping"
+]
+],
+[
+"Why book the castle online?",
+[
+"It's cheaper and there's no queue",
+"It's the only way",
+"It includes lunch",
+"It's open later"
+]
+]
+]
+},
+{
+"lv": 1,
+"title": "Ufficio informazioni turistiche",
+"lines": [
+[
+"A",
+"Hi, we're only here for one day. What should we see?"
+],
+[
+"B",
+"Definitely the old harbour and the cathedral. They're close to each other."
+],
+[
+"A",
+"Is there a good place for lunch near the harbour?"
+],
+[
+"B",
+"There are lots of fish restaurants there. Try the Blue Anchor, it's not too expensive."
+],
+[
+"A",
+"And how do we get back to the station?"
+],
+[
+"B",
+"Take bus number 12 from the harbour. It runs every fifteen minutes."
+]
+],
+"qs": [
+[
+"How long are they staying?",
+[
+"One day",
+"One week",
+"Two days",
+"A weekend"
+]
+],
+[
+"What does B recommend for lunch?",
+[
+"The Blue Anchor near the harbour",
+"A café at the cathedral",
+"The station restaurant",
+"A pizza place"
+]
+],
+[
+"How often does bus 12 run?",
+[
+"Every 15 minutes",
+"Every 50 minutes",
+"Every hour",
+"Every 5 minutes"
+]
+]
+]
+},
+{
+"lv": 2,
+"title": "Un problema in camera",
+"lines": [
+[
+"A",
+"Hi, I'm in room 305. I'm afraid there's a problem with the air conditioning."
+],
+[
+"B",
+"I'm sorry to hear that. What's wrong with it?"
+],
+[
+"A",
+"It's making a terrible noise and the room isn't cooling down at all."
+],
+[
+"B",
+"I'll send someone up to have a look straight away."
+],
+[
+"A",
+"To be honest, we didn't sleep much last night. Is there any chance we could change rooms?"
+],
+[
+"B",
+"Let me check... Yes, we have a room on the fifth floor with a sea view. I can move you there at no extra cost."
+],
+[
+"A",
+"That would be great, thank you."
+],
+[
+"B",
+"No problem at all. I'll have your new keys ready in ten minutes."
+]
+],
+"qs": [
+[
+"What's wrong with the air conditioning?",
+[
+"It's noisy and doesn't cool the room",
+"It's too cold",
+"It doesn't turn off",
+"It smells"
+]
+],
+[
+"What does the guest ask for?",
+[
+"A different room",
+"A refund",
+"A discount on breakfast",
+"A late check-out"
+]
+],
+[
+"What is special about the new room?",
+[
+"It has a sea view and costs nothing extra",
+"It's bigger but more expensive",
+"It's on the ground floor",
+"It has a balcony"
+]
+]
+]
+},
+{
+"lv": 2,
+"title": "Programmi per il weekend",
+"lines": [
+[
+"A",
+"Are you up to anything this weekend?"
+],
+[
+"B",
+"I was thinking of going hiking, but the forecast says it might rain."
+],
+[
+"A",
+"There's a food festival in the old town on Saturday. It's indoors, so the weather doesn't matter."
+],
+[
+"B",
+"Sounds fun! Is it expensive?"
+],
+[
+"A",
+"The entrance is free, you just pay for what you eat. I'm going with a couple of friends."
+],
+[
+"B",
+"Count me in. Shall we meet at the main square at around noon?"
+],
+[
+"A",
+"Perfect. I'll text you if anything changes."
+],
+[
+"B",
+"Great, looking forward to it."
+]
+],
+"qs": [
+[
+"Why might B not go hiking?",
+[
+"It might rain",
+"B is tired",
+"It's too expensive",
+"B's friends are busy"
+]
+],
+[
+"What is true about the festival?",
+[
+"Entry is free and it's indoors",
+"It costs ten euros",
+"It's on Sunday",
+"It's in the park"
+]
+],
+[
+"Where and when will they meet?",
+[
+"At the main square around noon",
+"At the station in the morning",
+"At the festival at six",
+"At A's house"
+]
+]
+]
+},
+{
+"lv": 2,
+"title": "All'aeroporto: volo cancellato",
+"lines": [
+[
+"A",
+"Excuse me, our flight to Dublin has just been cancelled. What can we do?"
+],
+[
+"B",
+"I'm really sorry. We can rebook you on the first flight tomorrow morning at 7:40."
+],
+[
+"A",
+"Tomorrow? We'll need somewhere to stay tonight."
+],
+[
+"B",
+"Of course. We'll provide a hotel near the airport and meal vouchers for dinner."
+],
+[
+"A",
+"And how do we get to the hotel?"
+],
+[
+"B",
+"There's a free shuttle bus every twenty minutes from Exit B."
+],
+[
+"A",
+"OK. Will our luggage go straight to Dublin?"
+],
+[
+"B",
+"Yes, your bags will be transferred automatically."
+]
+],
+"qs": [
+[
+"When is the new flight?",
+[
+"Tomorrow at 7:40",
+"Tonight at 7:40",
+"Tomorrow at 4:00",
+"In two hours"
+]
+],
+[
+"What will the airline provide?",
+[
+"A hotel and meal vouchers",
+"A refund only",
+"A taxi to the city",
+"Nothing"
+]
+],
+[
+"How do they get to the hotel?",
+[
+"Free shuttle from Exit B",
+"Taxi from Exit A",
+"By train",
+"On foot"
+]
+]
+]
+},
+{
+"lv": 2,
+"title": "Colloquio informale",
+"lines": [
+[
+"A",
+"So, tell me a bit about your experience."
+],
+[
+"B",
+"Well, I've worked in tourism for about five years, mainly in hotels."
+],
+[
+"A",
+"And why are you interested in this position?"
+],
+[
+"B",
+"I'd like to work in an international team and use my English every day."
+],
+[
+"A",
+"How would you deal with an unhappy customer?"
+],
+[
+"B",
+"I'd listen carefully, apologise, and try to find a solution as quickly as possible."
+],
+[
+"A",
+"That sounds sensible. When could you start?"
+],
+[
+"B",
+"I'd need to give one month's notice, so from the beginning of next month."
+]
+],
+"qs": [
+[
+"How long has B worked in tourism?",
+[
+"About five years",
+"Fifteen years",
+"One year",
+"Five months"
+]
+],
+[
+"Why does B want the job?",
+[
+"To work in an international team using English",
+"For the money",
+"To live abroad",
+"Because it's near home"
+]
+],
+[
+"When can B start?",
+[
+"Next month, after one month's notice",
+"Tomorrow",
+"In a week",
+"Next year"
+]
+]
+]
+},
+{
+"lv": 2,
+"title": "Un pacco perso",
+"lines": [
+[
+"A",
+"Hello, I ordered a jacket a week ago and it still hasn't arrived."
+],
+[
+"B",
+"I'm sorry about that. Could you give me your order number?"
+],
+[
+"A",
+"Sure, it's four, seven, two, nine, one."
+],
+[
+"B",
+"Thanks. It looks like the parcel was sent to your old address."
+],
+[
+"A",
+"Oh no, I updated it last month!"
+],
+[
+"B",
+"I can see that. It seems the system didn't save the change. I'll send a new jacket to your current address by express delivery, free of charge."
+],
+[
+"A",
+"Thank you. When will it arrive?"
+],
+[
+"B",
+"Within two working days. And you'll get an email with the tracking number."
+]
+],
+"qs": [
+[
+"What is the problem?",
+[
+"The parcel went to the wrong address",
+"The jacket is the wrong size",
+"The jacket is damaged",
+"The order was cancelled"
+]
+],
+[
+"What will the company do?",
+[
+"Send a new jacket by express for free",
+"Give a refund",
+"Ask A to pay for delivery",
+"Nothing"
+]
+],
+[
+"When will it arrive?",
+[
+"Within two working days",
+"Tomorrow morning",
+"Next week",
+"In a month"
+]
+]
+]
+},
+{
+"lv": 2,
+"title": "Scegliere un'escursione",
+"lines": [
+[
+"A",
+"We'd like to do a day trip tomorrow. What would you suggest?"
+],
+[
+"B",
+"It depends on what you like. There's a boat tour to the islands, or a hiking trip in the national park."
+],
+[
+"A",
+"Which one is better for someone who isn't very fit?"
+],
+[
+"B",
+"The boat tour, definitely. The hike is about fifteen kilometres and quite steep in places."
+],
+[
+"A",
+"How long does the boat tour last?"
+],
+[
+"B",
+"About six hours, including a stop for lunch and swimming. It leaves at nine from the main pier."
+],
+[
+"A",
+"Sounds perfect. Do we need to bring anything?"
+],
+[
+"B",
+"Just sun cream, a towel and a swimsuit. Lunch is included."
+]
+],
+"qs": [
+[
+"Why does B recommend the boat tour?",
+[
+"The hike is long and steep",
+"It's cheaper",
+"The park is closed",
+"It's shorter"
+]
+],
+[
+"What is included in the boat tour?",
+[
+"Lunch",
+"Towels",
+"Swimsuits",
+"Sun cream"
+]
+],
+[
+"Where does the tour leave from?",
+[
+"The main pier at nine",
+"The hotel at eight",
+"The park entrance",
+"The station"
+]
+]
+]
+},
+{
+"lv": 3,
+"title": "Una recensione sincera",
+"lines": [
+[
+"A",
+"So how was the trip? You were really looking forward to it."
+],
+[
+"B",
+"Mixed, to be honest. The city itself was stunning, but the hotel really let us down."
+],
+[
+"A",
+"Oh no, what happened?"
+],
+[
+"B",
+"Well, the photos online were clearly taken years ago. The room was tiny and the Wi-Fi barely worked."
+],
+[
+"A",
+"Did you complain?"
+],
+[
+"B",
+"We did, and to be fair, the manager offered us a discount on our last two nights. But we'd still have been better off somewhere central."
+],
+[
+"A",
+"Why, was it far from everything?"
+],
+[
+"B",
+"About forty minutes on the bus. We ended up spending a fortune on taxis just to get back at night."
+],
+[
+"A",
+"Well, at least you'll know what to look for next time."
+],
+[
+"B",
+"Exactly. Next time I'm reading the reviews properly instead of just looking at the pictures."
+]
+],
+"qs": [
+[
+"What was B's overall impression?",
+[
+"Mixed: great city, disappointing hotel",
+"Perfect in every way",
+"Terrible from start to finish",
+"The city was boring"
+]
+],
+[
+"How did the manager respond?",
+[
+"Offered a discount on two nights",
+"Moved them to another hotel",
+"Refused to help",
+"Gave them free taxis"
+]
+],
+[
+"What will B do differently?",
+[
+"Read reviews carefully",
+"Only book through agencies",
+"Avoid big cities",
+"Travel by car"
+]
+]
+]
+},
+{
+"lv": 3,
+"title": "Imparare una lingua",
+"lines": [
+[
+"A",
+"Your English has come on so much! What's your secret?"
+],
+[
+"B",
+"Honestly, I stopped worrying about making mistakes. That was the biggest change."
+],
+[
+"A",
+"I struggle with that. I tend to freeze when I have to speak."
+],
+[
+"B",
+"Me too, at first. What helped me was talking to myself in English while cooking or driving."
+],
+[
+"A",
+"That sounds a bit odd, but I can see why it would work."
+],
+[
+"B",
+"It does feel silly, but it gets your brain used to building sentences quickly. And I watch series with English subtitles, not Italian ones."
+],
+[
+"A",
+"Doesn't that get tiring?"
+],
+[
+"B",
+"The first few weeks, yes. But you get the hang of it, and then you start picking up expressions without even trying."
+]
+],
+"qs": [
+[
+"What was B's biggest change?",
+[
+"Not worrying about mistakes",
+"Taking an expensive course",
+"Moving to England",
+"Studying grammar every day"
+]
+],
+[
+"What helped B speak faster?",
+[
+"Talking to themselves in English",
+"Reading newspapers",
+"Writing essays",
+"Listening to music"
+]
+],
+[
+"What subtitles does B use?",
+[
+"English subtitles",
+"Italian subtitles",
+"No subtitles",
+"Spanish subtitles"
+]
+]
+]
+},
+{
+"lv": 3,
+"title": "Auto a noleggio",
+"lines": [
+[
+"A",
+"Hi, I've got a booking for a compact car, name of Bianchi."
+],
+[
+"B",
+"Let me pull that up... Yes, here we are. Have you got your driving licence and a credit card in your name?"
+],
+[
+"A",
+"Yes, here you go. Is insurance included?"
+],
+[
+"B",
+"Basic cover is included, but there's an excess of twelve hundred euros. For fifteen euros a day you can reduce that to zero."
+],
+[
+"A",
+"Hmm, that adds up over a week. What does the excess cover exactly?"
+],
+[
+"B",
+"Any damage to the car. Scratches on narrow roads are quite common around here, so most people go for it."
+],
+[
+"A",
+"Fair enough, I'll take the full cover. Do I need to bring it back with a full tank?"
+],
+[
+"B",
+"Yes, full to full. Otherwise we charge for the fuel plus a service fee."
+]
+],
+"qs": [
+[
+"What is included in the price?",
+[
+"Basic insurance with a €1,200 excess",
+"Full insurance",
+"A full tank you don't need to refill",
+"GPS"
+]
+],
+[
+"Why do most people choose extra cover?",
+[
+"Scratches on narrow roads are common",
+"It's required by law",
+"It's free",
+"Cars often break down"
+]
+],
+[
+"What is the fuel policy?",
+[
+"Full to full",
+"Return it empty",
+"Fuel is included",
+"Half tank"
+]
+]
+]
+},
+{
+"lv": 3,
+"title": "Lavoro da remoto",
+"lines": [
+[
+"A",
+"Do you still work from home?"
+],
+[
+"B",
+"Three days a week. It's a good balance, although I miss chatting with colleagues."
+],
+[
+"A",
+"I think I'd find it hard to switch off if my office was my living room."
+],
+[
+"B",
+"That was a real problem at first. Now I've got a strict rule: laptop closed at six, no exceptions."
+],
+[
+"A",
+"And do you get more done at home?"
+],
+[
+"B",
+"On focused tasks, definitely. But brainstorming works much better face to face. Things come up in conversation that never would on a video call."
+],
+[
+"A",
+"So the office days are for meetings?"
+],
+[
+"B",
+"Pretty much. We try to book all the meetings on the same days so the rest of the week is free for deep work."
+]
+],
+"qs": [
+[
+"How often does B work from home?",
+[
+"Three days a week",
+"Every day",
+"Never",
+"Once a month"
+]
+],
+[
+"What is B's rule?",
+[
+"Laptop closed at six",
+"No emails on Monday",
+"Work only in the morning",
+"No video calls"
+]
+],
+[
+"Why does B prefer the office for brainstorming?",
+[
+"Ideas come up more naturally face to face",
+"The internet is faster",
+"The boss is there",
+"It's quieter"
+]
+]
+]
+},
+{
+"lv": 3,
+"title": "Prenotazione sbagliata",
+"lines": [
+[
+"A",
+"Hi, I booked a double room with a sea view, but this one overlooks the car park."
+],
+[
+"B",
+"Let me have a look... You're right, I do apologise. It seems there was a mix-up with another booking."
+],
+[
+"A",
+"Is there any chance of moving? We're here for our anniversary."
+],
+[
+"B",
+"Unfortunately, all the sea-view doubles are taken tonight. But one will become available tomorrow morning."
+],
+[
+"A",
+"I see. What can you offer us for tonight, then?"
+],
+[
+"B",
+"I could upgrade you to a junior suite on the top floor. It has a partial sea view and a balcony, at no extra charge. Then tomorrow you can choose whether to stay there or move."
+],
+[
+"A",
+"That sounds more than fair. Thank you for sorting it out so quickly."
+],
+[
+"B",
+"Not at all. And happy anniversary! I'll have a bottle of prosecco sent up to the room."
+]
+],
+"qs": [
+[
+"What was wrong with the room?",
+[
+"It overlooked the car park instead of the sea",
+"It was too small",
+"It was dirty",
+"It was noisy"
+]
+],
+[
+"What does B offer for tonight?",
+[
+"A free upgrade to a junior suite",
+"A discount on dinner",
+"A room in another hotel",
+"A refund"
+]
+],
+[
+"Why is the trip special?",
+[
+"It's their anniversary",
+"It's a birthday",
+"It's a honeymoon",
+"It's a business trip"
+]
+]
+]
+},
+{
+"lv": 3,
+"title": "Consigli di un locale",
+"lines": [
+[
+"A",
+"So if you only had one evening in the city, where would you go?"
+],
+[
+"B",
+"Honestly? I'd skip the main square. It's lovely, but it's a tourist trap at night."
+],
+[
+"A",
+"Fair enough. Where do locals actually go?"
+],
+[
+"B",
+"Head across the river to the old docks. They've turned the warehouses into food halls and bars. It's a bit rough around the edges, but the atmosphere is brilliant."
+],
+[
+"A",
+"Is it safe to walk back late?"
+],
+[
+"B",
+"Generally, yes, but I'd grab a taxi after midnight. The riverside path isn't well lit."
+],
+[
+"A",
+"Good to know. Any dish I absolutely have to try?"
+],
+[
+"B",
+"The fish stew at the little place with the green door. No sign, no website, you just have to find it."
+]
+],
+"qs": [
+[
+"What does B think of the main square at night?",
+[
+"It's a tourist trap",
+"It's the best place",
+"It's dangerous",
+"It's closed"
+]
+],
+[
+"What advice does B give about going home?",
+[
+"Take a taxi after midnight",
+"Walk along the river",
+"Take the last bus",
+"Stay in the docks"
+]
+],
+[
+"What is special about the restaurant?",
+[
+"It has no sign or website",
+"It's very expensive",
+"It's in the main square",
+"It only serves meat"
+]
+]
+]
+},
+{
+"lv": 4,
+"title": "Viaggio fuori programma",
+"lines": [
+[
+"A",
+"Had we known the ferry would be cancelled, we'd have taken the earlier flight rather than gambling on the weather holding up."
+],
+[
+"B",
+"Hindsight's a wonderful thing. Still, if we hadn't been stuck on the island, we'd never have stumbled upon that little fishing village."
+],
+[
+"A",
+"True. That dinner at the harbour was probably the highlight of the whole trip."
+],
+[
+"B",
+"And the old man who insisted on telling us the entire history of the lighthouse!"
+],
+[
+"A",
+"I barely understood half of what he said. His accent was something else."
+],
+[
+"B",
+"Neither did I, to be fair, but I think that's what made it so memorable. You can't plan moments like that."
+],
+[
+"A",
+"I suppose that's the argument for leaving a bit of slack in the itinerary."
+],
+[
+"B",
+"Exactly. Next time, fewer bookings and more room for serendipity."
+]
+],
+"qs": [
+[
+"What do they regret?",
+[
+"Not taking the earlier flight",
+"Visiting the island",
+"Booking the hotel",
+"Eating at the harbour"
+]
+],
+[
+"What turned out to be the highlight?",
+[
+"Dinner at the harbour in a fishing village",
+"The ferry ride",
+"A museum visit",
+"The flight home"
+]
+],
+[
+"What do they conclude for next time?",
+[
+"Plan less and leave room for surprises",
+"Always book everything in advance",
+"Avoid islands",
+"Travel only in summer"
+]
+]
+]
+},
+{
+"lv": 4,
+"title": "Turismo di massa",
+"lines": [
+[
+"A",
+"I read that some cities are now capping the number of daily visitors. What's your take on it?"
+],
+[
+"B",
+"I'm torn, to be honest. On the one hand, locals are being priced out of their own neighbourhoods."
+],
+[
+"A",
+"Right, with short-term rentals pushing up rents."
+],
+[
+"B",
+"Exactly. But on the other hand, a lot of those places depend almost entirely on tourism. Cap it too aggressively and you undermine the local economy."
+],
+[
+"A",
+"Isn't there a middle ground? Like encouraging people to visit out of season?"
+],
+[
+"B",
+"That's what most experts suggest. Spreading visitors across the year and across less famous areas, rather than everyone cramming into the same three streets in August."
+],
+[
+"A",
+"It'd require a real shift in how people travel, though."
+],
+[
+"B",
+"Albeit slowly, I think it's already happening. People are increasingly looking for places off the beaten track."
+]
+],
+"qs": [
+[
+"What is B's attitude to visitor caps?",
+[
+"Mixed: sees both pros and cons",
+"Completely in favour",
+"Completely against",
+"Not interested"
+]
+],
+[
+"What problem do locals face?",
+[
+"Rising rents due to short-term rentals",
+"Too few jobs",
+"Bad public transport",
+"Pollution from factories"
+]
+],
+[
+"What middle ground is mentioned?",
+[
+"Spreading visitors across seasons and areas",
+"Banning all tourists",
+"Raising flight prices",
+"Building more hotels"
+]
+]
+]
+},
+{
+"lv": 4,
+"title": "Un'opinione delicata",
+"lines": [
+[
+"A",
+"Can I be honest with you about the presentation?"
+],
+[
+"B",
+"Please, I'd rather hear it now than after the client meeting."
+],
+[
+"A",
+"The content is solid, but you tend to ramble a bit in the middle section. The key message gets lost."
+],
+[
+"B",
+"That's fair. I was worried I was cramming too much in."
+],
+[
+"A",
+"I'd cut the second case study altogether. It's interesting, but it doesn't really support your main argument."
+],
+[
+"B",
+"It took me ages to put together, though."
+],
+[
+"A",
+"I know, and that's the hardest part. But the client will only remember two or three points, so you need to make them count."
+],
+[
+"B",
+"You're right. I'll trim it down tonight and send you the new version first thing tomorrow."
+]
+],
+"qs": [
+[
+"What is the main criticism?",
+[
+"B rambles and the key message gets lost",
+"The content is weak",
+"It's too short",
+"The slides are ugly"
+]
+],
+[
+"What does A suggest?",
+[
+"Cutting the second case study",
+"Adding more data",
+"Starting again",
+"Changing the client"
+]
+],
+[
+"Why is it hard for B?",
+[
+"The case study took a long time to prepare",
+"B is sick",
+"The deadline is today",
+"B disagrees"
+]
+]
+]
+},
+{
+"lv": 4,
+"title": "Vivere all'estero",
+"lines": [
+[
+"A",
+"So, three years in Dublin. Do you ever see yourself moving back to Italy?"
+],
+[
+"B",
+"It's the question I dread at every family dinner! Honestly, I keep my options open."
+],
+[
+"A",
+"What do you miss most?"
+],
+[
+"B",
+"The obvious things: the food, the light, my friends. But what caught me off guard was missing the language itself. Being witty in English still takes effort."
+],
+[
+"A",
+"I'd have thought after three years it would be second nature."
+],
+[
+"B",
+"Day-to-day, it is. But humour and nuance are a different story. I can follow a heated debate, yet when I want to be really sharp, I'm always half a second too slow."
+],
+[
+"A",
+"That's fascinating. Does it bother you?"
+],
+[
+"B",
+"Less than it used to. I've accepted that I have a slightly different personality in each language, and I've grown rather fond of both."
+]
+],
+"qs": [
+[
+"How does B answer about moving back?",
+[
+"Undecided, keeping options open",
+"Definitely moving back",
+"Never going back",
+"Moving to another country"
+]
+],
+[
+"What surprised B?",
+[
+"Missing being witty in their own language",
+"Missing the weather",
+"Disliking Irish food",
+"Forgetting Italian"
+]
+],
+[
+"How does B feel now?",
+[
+"Accepts having a slightly different personality in each language",
+"Frustrated every day",
+"Wants to stop speaking English",
+"Feels only Italian"
+]
+]
+]
+},
+{
+"lv": 4,
+"title": "Un dibattito sul lavoro",
+"lines": [
+[
+"A",
+"I've been offered a job in London. The salary's great, but I'm in two minds."
+],
+[
+"B",
+"What's holding you back?"
+],
+[
+"A",
+"Partly the cost of living. Once you factor in rent, I'm not sure I'd be much better off."
+],
+[
+"B",
+"That's a fair point, but it's not just about the money, is it? Think of the experience."
+],
+[
+"A",
+"Admittedly, it would look impressive on my CV. And my English would come on in leaps and bounds."
+],
+[
+"B",
+"Exactly. And if it doesn't work out, you can always come back. It's hardly a one-way ticket."
+],
+[
+"A",
+"I suppose what really worries me is leaving everyone behind."
+],
+[
+"B",
+"That's natural. But people adapt far more quickly than they expect. Give it a year, then reassess."
+]
+],
+"qs": [
+[
+"Why is A hesitating?",
+[
+"The cost of living and leaving people behind",
+"The salary is too low",
+"The job is boring",
+"A can't speak English"
+]
+],
+[
+"What does B argue?",
+[
+"The experience matters more than just money",
+"A should refuse",
+"London is too expensive",
+"A should ask for more money"
+]
+],
+[
+"What does B suggest?",
+[
+"Try it for a year, then reassess",
+"Wait five years",
+"Move immediately forever",
+"Ask the family to decide"
+]
+]
+]
+},
+{
+"lv": 4,
+"title": "Recensione di un libro",
+"lines": [
+[
+"A",
+"Did you ever finish that novel you were raving about?"
+],
+[
+"B",
+"I did, and I have to say the ending left me rather torn."
+],
+[
+"A",
+"Torn how? I thought you were hooked."
+],
+[
+"B",
+"I was, for the first two thirds. The characters were beautifully drawn and the dialogue felt effortless. But the final chapters felt rushed, as if the author had a deadline looming."
+],
+[
+"A",
+"That's a shame. Would you still recommend it?"
+],
+[
+"B",
+"Wholeheartedly, albeit with a warning not to expect a neat resolution. It lingers with you precisely because it doesn't tie everything up."
+],
+[
+"A",
+"Maybe that was the point, then."
+],
+[
+"B",
+"Quite possibly. I've changed my mind about it three times since Sunday, which says something in itself."
+]
+],
+"qs": [
+[
+"What did B dislike?",
+[
+"The rushed final chapters",
+"The characters",
+"The dialogue",
+"The beginning"
+]
+],
+[
+"Would B recommend it?",
+[
+"Yes, with a warning about the ending",
+"No, never",
+"Only the first chapter",
+"Only to experts"
+]
+],
+[
+"What does B suggest about the open ending?",
+[
+"It makes the book stay with you",
+"It was a printing mistake",
+"It ruins the book completely",
+"It is very common"
+]
+]
+]
+}
 ]

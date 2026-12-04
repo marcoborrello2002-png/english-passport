@@ -114,3 +114,51 @@ select{font:16px Inter,sans-serif;width:100%;padding:12px;border-radius:12px;bor
 .ok-t{color:var(--ok);font-weight:600}.bad-t{color:var(--bad);font-weight:600}
 .sim{font:800 40px Archivo,sans-serif;color:var(--pass)}
 .stamps{max-width:420px}
+/* v3: missions, xp, notebook, badges */
+.xpbar{display:flex;align-items:center;gap:14px;margin-top:16px;font-size:14px;color:#fff}
+.xpbar span{opacity:.8}
+.ring{--p:0;width:58px;height:58px;flex:none;border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.22) 0);display:grid;place-items:center}
+.ring span{width:44px;height:44px;border-radius:50%;background:var(--pass);display:grid;place-items:center;font:800 15px Archivo,sans-serif;opacity:1!important}
+.sky{height:120px;border-radius:14px;overflow:hidden;margin-bottom:14px}
+.sky.big{height:160px}
+.sky svg{width:100%;height:100%;display:block}
+.cityline{margin:4px 0 14px}
+.minimap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
+.mm{min-height:52px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:0;font-size:13px;border-radius:10px}
+.mm span{font-size:11px;color:var(--mute);font-weight:500}
+.mm.done{background:var(--pass);color:#fff;border-color:var(--pass)}.mm.done span{color:#fff;opacity:.8}
+.mm.cur{border-color:var(--sky);border-width:2px}
+.mm.lock{opacity:.45}
+.cities{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.city{padding:0;text-align:left;overflow:hidden;border-radius:16px;display:block}
+.city .sky{border-radius:0;margin:0;height:110px}
+.city.lock{opacity:.55}
+.city.cur{border-color:var(--sky);border-width:2px}
+.cb{padding:12px 14px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.dots{display:flex;gap:4px;margin:4px 0}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--pass)}
+.scene{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.overlay{position:fixed;inset:0;background:rgba(20,10,15,.72);display:grid;place-items:center;z-index:20;padding:20px}
+.stampbox{background:var(--bg);border-radius:22px;padding:28px 24px;max-width:380px;width:100%;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center}
+.bigstamp{width:200px;height:200px;border-radius:50%;border:5px double var(--pass);color:var(--pass);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transform:rotate(-8deg);text-transform:uppercase;font-size:12px;letter-spacing:.08em;font-weight:700;padding:16px}
+.bigstamp b{font:800 26px Archivo,sans-serif;letter-spacing:-.01em;text-transform:none;line-height:1.05}
+.bigstamp.anim{animation:stamp .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stamp{0%{transform:scale(1.6) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.bigstamp.anim{animation:none}.xpfly{animation:none!important}}
+.xpfly{position:fixed;right:20px;top:20px;background:var(--ok);color:#fff;font:800 18px Archivo,sans-serif;padding:6px 12px;border-radius:999px;z-index:30;animation:fly 1.2s ease-out both;pointer-events:none}
+@keyframes fly{0%{opacity:0;transform:translateY(10px)}20%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-30px)}}
+.toks{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
+.tok{min-height:40px;padding:6px 12px;border-radius:10px}
+.tok.sel{background:var(--pass);color:#fff;border-color:var(--pass)}
+.ans{border:1.5px dashed var(--line);border-radius:12px;padding:8px;align-items:center}
+.w-ok{color:var(--ok)}
+.w-miss{color:var(--bad);text-decoration:underline wavy;text-underline-offset:4px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.badge{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;opacity:.5}
+.badge span{font-size:13px;color:var(--mute)}
+.badge.on{opacity:1;border-color:var(--pass);background:color-mix(in srgb,var(--pass) 8%,var(--bg))}
+.st.f{background:#7cc4ff}
+.recrow{align-items:center}
+.recrow audio{height:40px;max-width:100%}
+#recb.on{background:var(--bad);color:#fff;border-color:var(--bad)}

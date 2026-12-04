@@ -1,312 +1,3000 @@
 {
-"0":[
-["ticket","biglietto","Can I see your ticket, please?","Posso vedere il suo biglietto, per favore?"],
-["platform","binario","The train leaves from platform 4.","Il treno parte dal binario 4."],
-["bill","conto","Could we have the bill, please?","Potremmo avere il conto, per favore?"],
-["breakfast","colazione","Breakfast is from seven to ten.","La colazione è dalle sette alle dieci."],
-["key","chiave","I lost my room key.","Ho perso la chiave della camera."],
-["street","strada, via","The hotel is on this street.","L'hotel è in questa via."],
-["left","sinistra","Turn left at the bank.","Gira a sinistra alla banca."],
-["right","destra","The station is on the right.","La stazione è sulla destra."],
-["straight on","sempre dritto","Go straight on for five minutes.","Vai sempre dritto per cinque minuti."],
-["near","vicino","Is there a pharmacy near here?","C'è una farmacia qui vicino?"],
-["far","lontano","Is the beach far from here?","La spiaggia è lontana da qui?"],
-["cheap","economico","This restaurant is good and cheap.","Questo ristorante è buono ed economico."],
-["expensive","caro","Taxis are very expensive here.","I taxi qui sono molto cari."],
-["open","aperto","Is the museum open on Sunday?","Il museo è aperto la domenica?"],
-["closed","chiuso","Sorry, the shop is closed.","Mi dispiace, il negozio è chiuso."],
-["water","acqua","A bottle of water, please.","Una bottiglia d'acqua, per favore."],
-["menu","menù","Can I see the menu?","Posso vedere il menù?"],
-["hungry","affamato","I'm really hungry.","Ho davvero fame."],
-["thirsty","assetato","Are you thirsty?","Hai sete?"],
-["tired","stanco","I'm tired after the flight.","Sono stanco dopo il volo."],
-["today","oggi","What are you doing today?","Cosa fai oggi?"],
-["tomorrow","domani","See you tomorrow!","Ci vediamo domani!"],
-["yesterday","ieri","I arrived yesterday.","Sono arrivato ieri."],
-["weekend","fine settimana","What did you do at the weekend?","Cosa hai fatto nel fine settimana?"],
-["morning","mattina","I usually run in the morning.","Di solito corro la mattina."],
-["evening","sera","Let's meet this evening.","Vediamoci stasera."],
-["friend","amico","This is my friend Luca.","Questo è il mio amico Luca."],
-["family","famiglia","I live with my family.","Vivo con la mia famiglia."],
-["job","lavoro","I like my job.","Mi piace il mio lavoro."],
-["house","casa","My house is near the sea.","La mia casa è vicino al mare."],
-["room","camera, stanza","I'd like a room for two nights.","Vorrei una camera per due notti."],
-["shower","doccia","The shower doesn't work.","La doccia non funziona."],
-["bed","letto","The bed is very comfortable.","Il letto è molto comodo."],
-["window","finestra","Can I open the window?","Posso aprire la finestra?"],
-["car","macchina","We came by car.","Siamo venuti in macchina."],
-["bus","autobus","Which bus goes to the centre?","Quale autobus va in centro?"],
-["airport","aeroporto","How do I get to the airport?","Come arrivo all'aeroporto?"],
-["money","soldi","I don't have much money.","Non ho molti soldi."],
-["card","carta","Can I pay by card?","Posso pagare con la carta?"],
-["cash","contanti","Do you take cash?","Accettate contanti?"],
-["price","prezzo","What's the price of this?","Qual è il prezzo di questo?"],
-["to buy","comprare","I want to buy a present.","Voglio comprare un regalo."],
-["to pay","pagare","Where do I pay?","Dove pago?"],
-["to eat","mangiare","Where can we eat?","Dove possiamo mangiare?"],
-["to drink","bere","What would you like to drink?","Cosa vuoi bere?"],
-["to sleep","dormire","I didn't sleep well.","Non ho dormito bene."],
-["to walk","camminare","We can walk there.","Possiamo andarci a piedi."],
-["to wait","aspettare","Please wait here.","Per favore, aspetti qui."],
-["to help","aiutare","Can you help me?","Mi può aiutare?"],
-["to understand","capire","Sorry, I don't understand.","Scusi, non capisco."],
-["to speak","parlare","Do you speak Italian?","Parla italiano?"],
-["to know","sapere, conoscere","I don't know the way.","Non conosco la strada."],
-["to like","piacere","I like this city.","Mi piace questa città."],
-["to want","volere","I want to go to the beach.","Voglio andare in spiaggia."],
-["to forget","dimenticare","I forgot my phone.","Ho dimenticato il telefono."],
-["weather","tempo (meteo)","What's the weather like?","Che tempo fa?"],
-["sunny","soleggiato","It's sunny today.","Oggi c'è il sole."],
-["rain","pioggia","Take an umbrella, there's rain.","Prendi l'ombrello, piove."],
-["cold","freddo","It's cold outside.","Fuori fa freddo."],
-["hot","caldo","It's too hot in here.","Fa troppo caldo qui dentro."]
+"0": [
+[
+"ticket",
+"biglietto",
+"Can I see your ticket, please?",
+"Posso vedere il suo biglietto, per favore?"
 ],
-"1":[
-["luggage","bagaglio","Where can I leave my luggage?","Dove posso lasciare il bagaglio?"],
-["delay","ritardo","There's a two-hour delay.","C'è un ritardo di due ore."],
-["boarding pass","carta d'imbarco","Have your boarding pass ready.","Tenga pronta la carta d'imbarco."],
-["aisle seat","posto corridoio","Could I have an aisle seat?","Potrei avere un posto corridoio?"],
-["return ticket","biglietto di andata e ritorno","A return ticket to Oxford, please.","Un biglietto andata e ritorno per Oxford, per favore."],
-["single ticket","biglietto di sola andata","Just a single ticket, thanks.","Solo andata, grazie."],
-["to book","prenotare","I booked a table for eight.","Ho prenotato un tavolo per le otto."],
-["reservation","prenotazione","I have a reservation under Rossi.","Ho una prenotazione a nome Rossi."],
-["to check in","fare il check-in","What time can we check in?","A che ora possiamo fare il check-in?"],
-["to check out","fare il check-out","We need to check out by eleven.","Dobbiamo lasciare la camera entro le undici."],
-["receipt","ricevuta, scontrino","Can I have a receipt?","Posso avere la ricevuta?"],
-["change","resto","Keep the change.","Tenga il resto."],
-["to borrow","prendere in prestito","Can I borrow your pen?","Posso prendere in prestito la tua penna?"],
-["to lend","prestare","Could you lend me ten euros?","Mi potresti prestare dieci euro?"],
-["neighbour","vicino di casa","My neighbour has a dog.","Il mio vicino ha un cane."],
-["guest","ospite","The guests arrive at seven.","Gli ospiti arrivano alle sette."],
-["journey","viaggio (spostamento)","How was your journey?","Com'è andato il viaggio?"],
-["sightseeing","giro turistico","We went sightseeing all day.","Abbiamo fatto i turisti tutto il giorno."],
-["crowded","affollato","The beach was really crowded.","La spiaggia era molto affollata."],
-["quiet","tranquillo","I'd like a quiet room.","Vorrei una camera tranquilla."],
-["noisy","rumoroso","The street is very noisy at night.","La strada è molto rumorosa di notte."],
-["dirty","sporco","The towels are dirty.","Gli asciugamani sono sporchi."],
-["towel","asciugamano","Could I have an extra towel?","Potrei avere un asciugamano in più?"],
-["lift","ascensore","Is there a lift?","C'è un ascensore?"],
-["floor","piano","Our room is on the third floor.","La nostra camera è al terzo piano."],
-["corner","angolo","It's on the corner of the street.","È all'angolo della strada."],
-["crossroads","incrocio","Turn right at the crossroads.","Gira a destra all'incrocio."],
-["map","mappa","Can you show me on the map?","Me lo può mostrare sulla mappa?"],
-["to get lost","perdersi","We got lost in the old town.","Ci siamo persi nel centro storico."],
-["to rent","noleggiare, affittare","We rented bikes for the day.","Abbiamo noleggiato le bici per la giornata."],
-["to miss (a train)","perdere (un treno)","Hurry, or we'll miss the train!","Sbrigati, o perdiamo il treno!"],
-["to arrive","arrivare","What time does the bus arrive?","A che ora arriva l'autobus?"],
-["to leave","partire, lasciare","The ferry leaves at noon.","Il traghetto parte a mezzogiorno."],
-["to try on","provare (un vestito)","Can I try this on?","Posso provarlo?"],
-["size","taglia","Do you have this in a smaller size?","Ce l'ha in una taglia più piccola?"],
-["fitting room","camerino","Where's the fitting room?","Dov'è il camerino?"],
-["starter","antipasto","We'll share a starter.","Prendiamo un antipasto da dividere."],
-["main course","piatto principale","For the main course, I'll have fish.","Come secondo prendo il pesce."],
-["tip","mancia","Is the tip included?","La mancia è inclusa?"],
-["spicy","piccante","Is this dish spicy?","Questo piatto è piccante?"],
-["vegetarian","vegetariano","Do you have vegetarian options?","Avete opzioni vegetariane?"],
-["allergic","allergico","I'm allergic to nuts.","Sono allergico alla frutta secca."],
-["headache","mal di testa","I've got a terrible headache.","Ho un terribile mal di testa."],
-["to feel","sentirsi","I don't feel very well.","Non mi sento molto bene."],
-["appointment","appuntamento","I have an appointment at three.","Ho un appuntamento alle tre."],
-["busy","impegnato, occupato","Sorry, I'm busy tonight.","Scusa, stasera sono impegnato."],
-["free time","tempo libero","What do you do in your free time?","Cosa fai nel tempo libero?"],
-["hobby","hobby, passatempo","Photography is my hobby.","La fotografia è il mio hobby."],
-["to enjoy","godersi, divertirsi","Did you enjoy the concert?","Ti è piaciuto il concerto?"],
-["boring","noioso","The film was a bit boring.","Il film era un po' noioso."],
-["exciting","emozionante","It was an exciting trip.","È stato un viaggio emozionante."],
-["worried","preoccupato","I'm worried about the weather.","Sono preoccupato per il tempo."],
-["upset","dispiaciuto, turbato","She was upset about the delay.","Era turbata per il ritardo."],
-["proud","orgoglioso","I'm proud of you.","Sono orgoglioso di te."],
-["to agree","essere d'accordo","I agree with you.","Sono d'accordo con te."],
-["to decide","decidere","We decided to stay one more night.","Abbiamo deciso di restare un'altra notte."],
-["to remember","ricordare","Do you remember his name?","Ti ricordi il suo nome?"],
-["to look for","cercare","I'm looking for the station.","Sto cercando la stazione."],
-["to turn off","spegnere","Turn off the lights, please.","Spegni le luci, per favore."],
-["to pick up","andare a prendere","I'll pick you up at the airport.","Ti vengo a prendere all'aeroporto."]
+[
+"platform",
+"binario",
+"The train leaves from platform 4.",
+"Il treno parte dal binario 4."
 ],
-"2":[
-["to complain","lamentarsi","I'd like to complain about the noise.","Vorrei lamentarmi per il rumore."],
-["reliable","affidabile","The trains here are very reliable.","I treni qui sono molto affidabili."],
-["to look forward to","non vedere l'ora di","I'm looking forward to seeing you.","Non vedo l'ora di vederti."],
-["to get on (well) with","andare d'accordo con","I get on well with my colleagues.","Vado d'accordo con i miei colleghi."],
-["to run out of","finire, rimanere senza","We've run out of milk.","Abbiamo finito il latte."],
-["to set off","partire, mettersi in viaggio","We set off early in the morning.","Siamo partiti presto la mattina."],
-["to put up with","sopportare","I can't put up with this heat.","Non sopporto questo caldo."],
-["to find out","scoprire","I found out the museum was closed.","Ho scoperto che il museo era chiuso."],
-["to give up","rinunciare, smettere","Don't give up, you're improving!","Non mollare, stai migliorando!"],
-["to turn out","rivelarsi","The hotel turned out to be great.","L'hotel si è rivelato ottimo."],
-["available","disponibile","Is this room available next week?","Questa camera è disponibile la settimana prossima?"],
-["fully booked","al completo","Sorry, we're fully booked.","Mi dispiace, siamo al completo."],
-["refund","rimborso","Can I get a refund?","Posso avere un rimborso?"],
-["to cancel","cancellare, annullare","Our flight was cancelled.","Il nostro volo è stato cancellato."],
-["connection","coincidenza","I missed my connection in Frankfurt.","Ho perso la coincidenza a Francoforte."],
-["departure","partenza","Check the departure board.","Controlla il tabellone delle partenze."],
-["destination","destinazione","What's your final destination?","Qual è la sua destinazione finale?"],
-["abroad","all'estero","Have you ever lived abroad?","Hai mai vissuto all'estero?"],
-["landscape","paesaggio","The landscape in Scotland is stunning.","Il paesaggio in Scozia è splendido."],
-["stunning","splendido, mozzafiato","The view from the top is stunning.","La vista dalla cima è mozzafiato."],
-["overrated","sopravvalutato","Honestly, that place is overrated.","Sinceramente, quel posto è sopravvalutato."],
-["worth it","ne vale la pena","It's expensive, but it's worth it.","È caro, ma ne vale la pena."],
-["to recommend","consigliare","What would you recommend?","Cosa mi consiglierebbe?"],
-["to afford","permettersi","I can't afford a taxi.","Non posso permettermi un taxi."],
-["bargain","affare","Twenty euros? That's a bargain!","Venti euro? È un affare!"],
-["to waste","sprecare","Let's not waste time.","Non perdiamo tempo."],
-["to save","risparmiare","I'm saving money for a trip.","Sto risparmiando per un viaggio."],
-["to improve","migliorare","My English is improving.","Il mio inglese sta migliorando."],
-["to manage to","riuscire a","I managed to find a cheap flight.","Sono riuscito a trovare un volo economico."],
-["to be used to","essere abituato a","I'm not used to driving on the left.","Non sono abituato a guidare a sinistra."],
-["actually","in realtà","Actually, I'm from Pordenone.","In realtà sono di Pordenone."],
-["eventually","alla fine","Eventually, we found the hotel.","Alla fine abbiamo trovato l'hotel."],
-["sensible","assennato, ragionevole","That's a sensible idea.","È un'idea sensata."],
-["sensitive","sensibile","She's very sensitive.","È molto sensibile."],
-["to realise","rendersi conto","I realised I'd left my passport.","Mi sono reso conto di aver lasciato il passaporto."],
-["to suggest","suggerire","I suggest we take the bus.","Suggerisco di prendere l'autobus."],
-["to avoid","evitare","Try to avoid the rush hour.","Cerca di evitare l'ora di punta."],
-["rush hour","ora di punta","The metro is packed at rush hour.","La metro è piena nell'ora di punta."],
-["traffic jam","ingorgo","We were stuck in a traffic jam.","Siamo rimasti bloccati in un ingorgo."],
-["to deal with","occuparsi di, gestire","I'll deal with the tickets.","Mi occupo io dei biglietti."],
-["to be in charge of","essere responsabile di","Who's in charge of the bookings?","Chi è responsabile delle prenotazioni?"],
-["opinion","opinione","In my opinion, it's too expensive.","Secondo me, è troppo caro."],
-["to point out","far notare","He pointed out a mistake.","Ha fatto notare un errore."],
-["to mind","dispiacere, dare fastidio","Do you mind if I sit here?","Le dispiace se mi siedo qui?"],
-["on purpose","apposta","I didn't do it on purpose.","Non l'ho fatto apposta."],
-["by mistake","per sbaglio","I took your bag by mistake.","Ho preso la tua borsa per sbaglio."],
-["in advance","in anticipo","It's better to book in advance.","È meglio prenotare in anticipo."],
-["on time","in orario","The train arrived on time.","Il treno è arrivato in orario."],
-["to make sure","assicurarsi","Make sure you have your passport.","Assicurati di avere il passaporto."],
-["to take place","avere luogo","The festival takes place in July.","Il festival si svolge a luglio."],
-["advice","consigli","Can you give me some advice?","Mi puoi dare qualche consiglio?"],
-["to apply for","fare domanda per","I applied for a visa.","Ho fatto domanda per il visto."],
-["skills","competenze","Speaking is one of the key skills.","Parlare è una delle competenze chiave."],
-["confident","sicuro di sé","I feel more confident now.","Ora mi sento più sicuro."],
-["embarrassed","imbarazzato","I was so embarrassed!","Ero così imbarazzato!"],
-["to argue","litigare, discutere","They were arguing about money.","Stavano litigando per i soldi."],
-["to persuade","convincere","I persuaded him to come.","L'ho convinto a venire."],
-["to expect","aspettarsi","I didn't expect it to be so cold.","Non mi aspettavo che facesse così freddo."],
-["to break down","guastarsi","Our car broke down on the motorway.","La nostra macchina si è guastata in autostrada."],
-["to catch up","recuperare, aggiornarsi","Let's meet for a coffee and catch up.","Vediamoci per un caffè e aggiorniamoci."]
+[
+"bill",
+"conto",
+"Could we have the bill, please?",
+"Potremmo avere il conto, per favore?"
 ],
-"3":[
-["to cope with","far fronte a","How do you cope with jet lag?","Come affronti il jet lag?"],
-["thorough","accurato, scrupoloso","The security check was very thorough.","Il controllo di sicurezza è stato molto accurato."],
-["to outweigh","superare in importanza","The benefits outweigh the costs.","I vantaggi superano i costi."],
-["to let down","deludere","The hotel really let us down.","L'hotel ci ha proprio deluso."],
-["to come across","imbattersi in","We came across a lovely little café.","Ci siamo imbattuti in un delizioso caffè."],
-["to figure out","capire, risolvere","I can't figure out this ticket machine.","Non riesco a capire questa biglietteria automatica."],
-["to come up with","escogitare, proporre","She came up with a great plan.","Ha proposto un ottimo piano."],
-["to look into","esaminare, verificare","We'll look into the problem.","Verificheremo il problema."],
-["to end up","finire per","We ended up staying a week.","Abbiamo finito per restare una settimana."],
-["to take for granted","dare per scontato","Don't take good weather for granted.","Non dare per scontato il bel tempo."],
-["off the beaten track","fuori dai soliti percorsi","We like places off the beaten track.","Ci piacciono i posti fuori dai soliti giri."],
-["to make the most of","sfruttare al massimo","Let's make the most of our last day.","Sfruttiamo al massimo l'ultimo giorno."],
-["breathtaking","mozzafiato","The sunset was breathtaking.","Il tramonto era mozzafiato."],
-["to be stuck","essere bloccato","We were stuck at the airport overnight.","Siamo rimasti bloccati in aeroporto tutta la notte."],
-["inconvenience","disagio, disturbo","We apologise for the inconvenience.","Ci scusiamo per il disagio."],
-["compensation","risarcimento","We're entitled to compensation.","Abbiamo diritto a un risarcimento."],
-["to be entitled to","avere diritto a","You're entitled to a full refund.","Ha diritto a un rimborso completo."],
-["to sort out","sistemare, risolvere","Don't worry, we'll sort it out.","Non preoccuparti, lo sistemiamo."],
-["to run into","incontrare per caso","I ran into an old friend in London.","Ho incontrato per caso un vecchio amico a Londra."],
-["to keep up with","stare al passo con","It's hard to keep up with native speakers.","È difficile stare al passo con i madrelingua."],
-["to brush up on","rinfrescare, ripassare","I need to brush up on my English.","Devo rinfrescare il mio inglese."],
-["fluent","fluente","I want to become fluent.","Voglio diventare fluente."],
-["accent","accento","I love the Irish accent.","Adoro l'accento irlandese."],
-["to make small talk","fare conversazione","He's good at making small talk.","È bravo a fare conversazione."],
-["awkward","imbarazzante, scomodo","There was an awkward silence.","C'è stato un silenzio imbarazzante."],
-["to hesitate","esitare","Don't hesitate to call me.","Non esitare a chiamarmi."],
-["to admit","ammettere","I admit I was wrong.","Ammetto di aver sbagliato."],
-["to deny","negare","He denied everything.","Ha negato tutto."],
-["to blame","incolpare","Don't blame me for the weather!","Non dare la colpa a me per il tempo!"],
-["to rely on","contare su","You can rely on me.","Puoi contare su di me."],
-["to be keen on","essere appassionato di","I'm not keen on museums.","Non vado matto per i musei."],
-["to be fed up with","essere stufo di","I'm fed up with waiting.","Sono stufo di aspettare."],
-["to be about to","stare per","The train is about to leave.","Il treno sta per partire."],
-["whereas","mentre (invece)","I love the sea, whereas she prefers mountains.","Io amo il mare, mentre lei preferisce la montagna."],
-["although","sebbene","Although it rained, we had fun.","Anche se pioveva, ci siamo divertiti."],
-["despite","nonostante","Despite the delay, we arrived on time.","Nonostante il ritardo, siamo arrivati in orario."],
-["unless","a meno che","We'll walk unless it rains.","Andiamo a piedi a meno che non piova."],
-["as long as","purché","You can come as long as you're on time.","Puoi venire purché tu sia puntuale."],
-["to tend to","tendere a","Prices tend to rise in summer.","I prezzi tendono a salire d'estate."],
-["to be likely to","essere probabile che","It's likely to rain later.","È probabile che piova più tardi."],
-["to put off","rimandare","Let's not put off the decision.","Non rimandiamo la decisione."],
-["to turn down","rifiutare","She turned down the job offer.","Ha rifiutato l'offerta di lavoro."],
-["to go through","attraversare, passare","We had to go through customs.","Abbiamo dovuto passare la dogana."],
-["customs","dogana","Do I have to declare this at customs?","Devo dichiararlo in dogana?"],
-["to declare","dichiarare","Do you have anything to declare?","Ha qualcosa da dichiarare?"],
-["itinerary","itinerario","Let me check our itinerary.","Fammi controllare il nostro itinerario."],
-["layover","scalo","We have a long layover in Dubai.","Abbiamo un lungo scalo a Dubai."],
-["upgrade","passaggio a categoria superiore","They gave us a free upgrade.","Ci hanno dato un upgrade gratuito."],
-["to haggle","contrattare","You can haggle at the market.","Al mercato puoi contrattare."],
-["rip-off","fregatura","Ten pounds for a coffee? What a rip-off!","Dieci sterline per un caffè? Che fregatura!"],
-["to treat oneself","concedersi","Let's treat ourselves to a nice dinner.","Concediamoci una bella cena."],
-["to pull someone's leg","prendere in giro","Relax, I'm just pulling your leg.","Rilassati, ti sto solo prendendo in giro."],
-["to be on the same page","essere sulla stessa lunghezza d'onda","Let's make sure we're on the same page.","Assicuriamoci di essere d'accordo."],
-["a piece of cake","un gioco da ragazzi","The exam was a piece of cake.","L'esame è stato un gioco da ragazzi."],
-["to break the ice","rompere il ghiaccio","A joke helps to break the ice.","Una battuta aiuta a rompere il ghiaccio."],
-["straightforward","semplice, diretto","The process is quite straightforward.","La procedura è abbastanza semplice."],
-["to be worth","valere","The museum is worth a visit.","Il museo vale una visita."],
-["to struggle","fare fatica","I struggle to understand fast speakers.","Faccio fatica a capire chi parla veloce."],
-["to stand out","distinguersi","Her accent really stands out.","Il suo accento si nota davvero."],
-["drawback","svantaggio","The only drawback is the price.","L'unico svantaggio è il prezzo."]
+[
+"breakfast",
+"colazione",
+"Breakfast is from seven to ten.",
+"La colazione è dalle sette alle dieci."
 ],
-"4":[
-["to dwindle","diminuire a poco a poco","Our savings dwindled during the trip.","I nostri risparmi si sono ridotti durante il viaggio."],
-["conspicuous","evidente, vistoso","Tourists are always conspicuous here.","Qui i turisti si notano sempre."],
-["to relish","gustarsi, assaporare","I relish a quiet morning abroad.","Mi gusto una mattina tranquilla all'estero."],
-["to unwind","rilassarsi, staccare","I go to the mountains to unwind.","Vado in montagna per staccare."],
-["serendipity","felice casualità","Finding that bar was pure serendipity.","Trovare quel bar è stata pura fortuna."],
-["to wander","girovagare","We wandered around the old town.","Abbiamo girovagato per il centro storico."],
-["to bustle","brulicare","The market was bustling with people.","Il mercato brulicava di gente."],
-["quaint","pittoresco, caratteristico","It's a quaint little village.","È un paesino caratteristico."],
-["to soak up","assorbire, godersi","We soaked up the atmosphere.","Ci siamo goduti l'atmosfera."],
-["to be taken aback","rimanere spiazzato","I was taken aback by his question.","Sono rimasto spiazzato dalla sua domanda."],
-["to put forward","avanzare (una proposta)","She put forward an interesting idea.","Ha avanzato un'idea interessante."],
-["to grasp","afferrare, capire","It took me a while to grasp the joke.","Mi ci è voluto un po' per capire la battuta."],
-["to convey","trasmettere","It's hard to convey emotions in a new language.","È difficile trasmettere emozioni in una nuova lingua."],
-["nuance","sfumatura","English is full of nuances.","L'inglese è pieno di sfumature."],
-["to articulate","esprimere chiaramente","He articulated his ideas very well.","Ha espresso le sue idee molto bene."],
-["eloquent","eloquente","She gave an eloquent speech.","Ha fatto un discorso eloquente."],
-["to ramble","divagare","Sorry, I'm rambling.","Scusa, sto divagando."],
-["to get the hang of","prenderci la mano","You'll soon get the hang of it.","Presto ci prenderai la mano."],
-["to be at a loss for words","rimanere senza parole","I was at a loss for words.","Sono rimasto senza parole."],
-["to beat around the bush","menare il can per l'aia","Stop beating around the bush.","Smettila di girarci intorno."],
-["to cut corners","fare le cose in modo approssimativo","The hotel clearly cut corners.","L'hotel ha chiaramente risparmiato sulla qualità."],
-["to go the extra mile","fare uno sforzo in più","The staff went the extra mile for us.","Il personale ha fatto di tutto per noi."],
-["to be up in the air","essere ancora incerto","Our plans are still up in the air.","I nostri piani sono ancora incerti."],
-["to call it a day","finire lì per oggi","Let's call it a day.","Per oggi basta così."],
-["to touch base","sentirsi, aggiornarsi","Let's touch base next week.","Sentiamoci la settimana prossima."],
-["notwithstanding","nonostante","Notwithstanding the cost, it was worth it.","Nonostante il costo, ne è valsa la pena."],
-["albeit","seppure","It was a great trip, albeit a short one.","È stato un gran viaggio, seppur breve."],
-["to undermine","minare, indebolire","Constant criticism undermines confidence.","Le critiche continue minano la fiducia."],
-["to thrive","prosperare","She thrives under pressure.","Dà il meglio sotto pressione."],
-["resilient","resiliente","Travellers have to be resilient.","Chi viaggia deve essere resiliente."],
-["to cherish","custodire con affetto","I cherish those memories.","Custodisco quei ricordi."],
-["poignant","toccante","It was a poignant moment.","È stato un momento toccante."],
-["to dread","temere","I dread long flights.","Temo i voli lunghi."],
-["to be daunted","essere intimorito","Don't be daunted by the challenge.","Non lasciarti intimorire dalla sfida."],
-["daunting","scoraggiante","Learning a language can seem daunting.","Imparare una lingua può sembrare scoraggiante."],
-["to linger","indugiare, attardarsi","We lingered over dinner.","Ci siamo attardati a cena."],
-["to savour","assaporare","Savour every moment.","Assapora ogni momento."],
-["to rave about","parlare entusiasticamente di","Everyone raves about this restaurant.","Tutti parlano benissimo di questo ristorante."],
-["to frown upon","disapprovare","Tipping is frowned upon in Japan.","In Giappone la mancia non è vista bene."],
-["etiquette","galateo","Learn the local etiquette before you go.","Impara le usanze locali prima di partire."],
-["to blend in","mimetizzarsi","I try to blend in with the locals.","Cerco di confondermi con la gente del posto."],
-["to stumble upon","trovare per caso","We stumbled upon a hidden beach.","Abbiamo trovato per caso una spiaggia nascosta."],
-["to be swamped","essere sommerso (di lavoro)","I'm swamped at the moment.","Al momento sono sommerso di lavoro."],
-["to procrastinate","rimandare","Stop procrastinating and start speaking!","Smetti di rimandare e inizia a parlare!"],
-["to bear in mind","tenere a mente","Bear in mind that shops close early.","Tieni presente che i negozi chiudono presto."],
-["to take into account","tenere conto di","We took the weather into account.","Abbiamo tenuto conto del meteo."],
-["by and large","nel complesso","By and large, the trip went well.","Nel complesso, il viaggio è andato bene."],
-["to all intents and purposes","a tutti gli effetti","To all intents and purposes, he's the boss.","A tutti gli effetti, è lui il capo."],
-["far-fetched","inverosimile","His story sounds far-fetched.","La sua storia sembra inverosimile."],
-["to dispel","dissipare","The guide dispelled some myths.","La guida ha sfatato alcuni miti."],
-["to wholeheartedly agree","essere pienamente d'accordo","I wholeheartedly agree with you.","Sono pienamente d'accordo con te."],
-["to be second nature","venire naturale","Speaking English will become second nature.","Parlare inglese ti verrà naturale."],
-["to pick up (a language)","imparare (una lingua) a orecchio","I picked up some Spanish in Mexico.","Ho imparato un po' di spagnolo in Messico."],
-["to bounce back","riprendersi","She bounced back quickly after the setback.","Si è ripresa in fretta dopo la battuta d'arresto."],
-["setback","battuta d'arresto","A missed flight is just a minor setback.","Un volo perso è solo un piccolo intoppo."],
-["to strike up a conversation","attaccare bottone","I struck up a conversation with a local.","Ho attaccato bottone con una persona del posto."],
-["to make ends meet","arrivare a fine mese","It's hard to make ends meet in London.","A Londra è difficile arrivare a fine mese."],
-["wanderlust","voglia di viaggiare","My wanderlust never goes away.","La mia voglia di viaggiare non passa mai."],
-["to overstay one's welcome","trattenersi troppo","I don't want to overstay my welcome.","Non voglio approfittare dell'ospitalità."],
-["to keep one's options open","tenersi aperte le possibilità","I'd rather keep my options open.","Preferisco tenermi aperte le possibilità."]
+[
+"key",
+"chiave",
+"I lost my room key.",
+"Ho perso la chiave della camera."
+],
+[
+"street",
+"strada, via",
+"The hotel is on this street.",
+"L'hotel è in questa via."
+],
+[
+"left",
+"sinistra",
+"Turn left at the bank.",
+"Gira a sinistra alla banca."
+],
+[
+"right",
+"destra",
+"The station is on the right.",
+"La stazione è sulla destra."
+],
+[
+"straight on",
+"sempre dritto",
+"Go straight on for five minutes.",
+"Vai sempre dritto per cinque minuti."
+],
+[
+"near",
+"vicino",
+"Is there a pharmacy near here?",
+"C'è una farmacia qui vicino?"
+],
+[
+"far",
+"lontano",
+"Is the beach far from here?",
+"La spiaggia è lontana da qui?"
+],
+[
+"cheap",
+"economico",
+"This restaurant is good and cheap.",
+"Questo ristorante è buono ed economico."
+],
+[
+"expensive",
+"caro",
+"Taxis are very expensive here.",
+"I taxi qui sono molto cari."
+],
+[
+"open",
+"aperto",
+"Is the museum open on Sunday?",
+"Il museo è aperto la domenica?"
+],
+[
+"closed",
+"chiuso",
+"Sorry, the shop is closed.",
+"Mi dispiace, il negozio è chiuso."
+],
+[
+"water",
+"acqua",
+"A bottle of water, please.",
+"Una bottiglia d'acqua, per favore."
+],
+[
+"menu",
+"menù",
+"Can I see the menu?",
+"Posso vedere il menù?"
+],
+[
+"hungry",
+"affamato",
+"I'm really hungry.",
+"Ho davvero fame."
+],
+[
+"thirsty",
+"assetato",
+"Are you thirsty?",
+"Hai sete?"
+],
+[
+"tired",
+"stanco",
+"I'm tired after the flight.",
+"Sono stanco dopo il volo."
+],
+[
+"today",
+"oggi",
+"What are you doing today?",
+"Cosa fai oggi?"
+],
+[
+"tomorrow",
+"domani",
+"See you tomorrow!",
+"Ci vediamo domani!"
+],
+[
+"yesterday",
+"ieri",
+"I arrived yesterday.",
+"Sono arrivato ieri."
+],
+[
+"weekend",
+"fine settimana",
+"What did you do at the weekend?",
+"Cosa hai fatto nel fine settimana?"
+],
+[
+"morning",
+"mattina",
+"I usually run in the morning.",
+"Di solito corro la mattina."
+],
+[
+"evening",
+"sera",
+"Let's meet this evening.",
+"Vediamoci stasera."
+],
+[
+"friend",
+"amico",
+"This is my friend Luca.",
+"Questo è il mio amico Luca."
+],
+[
+"family",
+"famiglia",
+"I live with my family.",
+"Vivo con la mia famiglia."
+],
+[
+"job",
+"lavoro",
+"I like my job.",
+"Mi piace il mio lavoro."
+],
+[
+"house",
+"casa",
+"My house is near the sea.",
+"La mia casa è vicino al mare."
+],
+[
+"room",
+"camera, stanza",
+"I'd like a room for two nights.",
+"Vorrei una camera per due notti."
+],
+[
+"shower",
+"doccia",
+"The shower doesn't work.",
+"La doccia non funziona."
+],
+[
+"bed",
+"letto",
+"The bed is very comfortable.",
+"Il letto è molto comodo."
+],
+[
+"window",
+"finestra",
+"Can I open the window?",
+"Posso aprire la finestra?"
+],
+[
+"car",
+"macchina",
+"We came by car.",
+"Siamo venuti in macchina."
+],
+[
+"bus",
+"autobus",
+"Which bus goes to the centre?",
+"Quale autobus va in centro?"
+],
+[
+"airport",
+"aeroporto",
+"How do I get to the airport?",
+"Come arrivo all'aeroporto?"
+],
+[
+"money",
+"soldi",
+"I don't have much money.",
+"Non ho molti soldi."
+],
+[
+"card",
+"carta",
+"Can I pay by card?",
+"Posso pagare con la carta?"
+],
+[
+"cash",
+"contanti",
+"Do you take cash?",
+"Accettate contanti?"
+],
+[
+"price",
+"prezzo",
+"What's the price of this?",
+"Qual è il prezzo di questo?"
+],
+[
+"to buy",
+"comprare",
+"I want to buy a present.",
+"Voglio comprare un regalo."
+],
+[
+"to pay",
+"pagare",
+"Where do I pay?",
+"Dove pago?"
+],
+[
+"to eat",
+"mangiare",
+"Where can we eat?",
+"Dove possiamo mangiare?"
+],
+[
+"to drink",
+"bere",
+"What would you like to drink?",
+"Cosa vuoi bere?"
+],
+[
+"to sleep",
+"dormire",
+"I didn't sleep well.",
+"Non ho dormito bene."
+],
+[
+"to walk",
+"camminare",
+"We can walk there.",
+"Possiamo andarci a piedi."
+],
+[
+"to wait",
+"aspettare",
+"Please wait here.",
+"Per favore, aspetti qui."
+],
+[
+"to help",
+"aiutare",
+"Can you help me?",
+"Mi può aiutare?"
+],
+[
+"to understand",
+"capire",
+"Sorry, I don't understand.",
+"Scusi, non capisco."
+],
+[
+"to speak",
+"parlare",
+"Do you speak Italian?",
+"Parla italiano?"
+],
+[
+"to know",
+"sapere, conoscere",
+"I don't know the way.",
+"Non conosco la strada."
+],
+[
+"to like",
+"piacere",
+"I like this city.",
+"Mi piace questa città."
+],
+[
+"to want",
+"volere",
+"I want to go to the beach.",
+"Voglio andare in spiaggia."
+],
+[
+"to forget",
+"dimenticare",
+"I forgot my phone.",
+"Ho dimenticato il telefono."
+],
+[
+"weather",
+"tempo (meteo)",
+"What's the weather like?",
+"Che tempo fa?"
+],
+[
+"sunny",
+"soleggiato",
+"It's sunny today.",
+"Oggi c'è il sole."
+],
+[
+"rain",
+"pioggia",
+"Take an umbrella, there's rain.",
+"Prendi l'ombrello, piove."
+],
+[
+"cold",
+"freddo",
+"It's cold outside.",
+"Fuori fa freddo."
+],
+[
+"hot",
+"caldo",
+"It's too hot in here.",
+"Fa troppo caldo qui dentro."
+],
+[
+"passport",
+"passaporto",
+"Don't forget your passport!",
+"Non dimenticare il passaporto!"
+],
+[
+"suitcase",
+"valigia",
+"My suitcase is very heavy.",
+"La mia valigia è molto pesante."
+],
+[
+"flight",
+"volo",
+"Our flight is at nine.",
+"Il nostro volo è alle nove."
+],
+[
+"holiday",
+"vacanza",
+"We're on holiday in Scotland.",
+"Siamo in vacanza in Scozia."
+],
+[
+"beach",
+"spiaggia",
+"Let's go to the beach.",
+"Andiamo in spiaggia."
+],
+[
+"city centre",
+"centro città",
+"Is this bus going to the city centre?",
+"Questo autobus va in centro?"
+],
+[
+"bridge",
+"ponte",
+"Walk across the bridge.",
+"Attraversa il ponte."
+],
+[
+"church",
+"chiesa",
+"The church is very old.",
+"La chiesa è molto antica."
+],
+[
+"square",
+"piazza",
+"Let's meet in the main square.",
+"Vediamoci nella piazza principale."
+],
+[
+"shop",
+"negozio",
+"The shops open at nine.",
+"I negozi aprono alle nove."
+],
+[
+"chemist's",
+"farmacia",
+"Is there a chemist's near here?",
+"C'è una farmacia qui vicino?"
+],
+[
+"toilet",
+"bagno",
+"Where's the toilet, please?",
+"Dov'è il bagno, per favore?"
+],
+[
+"bottle",
+"bottiglia",
+"A bottle of red wine, please.",
+"Una bottiglia di vino rosso, per favore."
+],
+[
+"glass",
+"bicchiere",
+"Can I have a glass of water?",
+"Posso avere un bicchiere d'acqua?"
+],
+[
+"fork",
+"forchetta",
+"Could I have another fork?",
+"Potrei avere un'altra forchetta?"
+],
+[
+"chicken",
+"pollo",
+"I'll have the chicken.",
+"Prendo il pollo."
+],
+[
+"fish",
+"pesce",
+"The fish is very fresh.",
+"Il pesce è freschissimo."
+],
+[
+"vegetables",
+"verdure",
+"I eat a lot of vegetables.",
+"Mangio molte verdure."
+],
+[
+"fruit",
+"frutta",
+"I'd like some fruit for breakfast.",
+"Vorrei della frutta a colazione."
+],
+[
+"dessert",
+"dolce",
+"What's for dessert?",
+"Cosa c'è per dolce?"
+],
+[
+"delicious",
+"delizioso",
+"This pizza is delicious!",
+"Questa pizza è deliziosa!"
+],
+[
+"big",
+"grande",
+"The hotel room is big.",
+"La camera dell'hotel è grande."
+],
+[
+"small",
+"piccolo",
+"I'd like a small coffee.",
+"Vorrei un caffè piccolo."
+],
+[
+"new",
+"nuovo",
+"Is this a new restaurant?",
+"È un ristorante nuovo?"
+],
+[
+"old",
+"vecchio, antico",
+"This is the old town.",
+"Questo è il centro storico."
+],
+[
+"beautiful",
+"bellissimo",
+"What a beautiful view!",
+"Che vista bellissima!"
+],
+[
+"happy",
+"felice",
+"I'm very happy to be here.",
+"Sono molto felice di essere qui."
+],
+[
+"late",
+"in ritardo, tardi",
+"Sorry I'm late!",
+"Scusa il ritardo!"
+],
+[
+"early",
+"presto",
+"We're leaving early tomorrow.",
+"Partiamo presto domani."
+],
+[
+"always",
+"sempre",
+"I always drink coffee in the morning.",
+"Bevo sempre il caffè la mattina."
+],
+[
+"never",
+"mai",
+"I never eat meat.",
+"Non mangio mai carne."
+],
+[
+"sometimes",
+"a volte",
+"Sometimes I go by bike.",
+"A volte vado in bici."
+],
+[
+"to go",
+"andare",
+"Where are you going?",
+"Dove vai?"
+],
+[
+"to come",
+"venire",
+"Do you want to come with us?",
+"Vuoi venire con noi?"
+],
+[
+"to see",
+"vedere",
+"I want to see the castle.",
+"Voglio vedere il castello."
+],
+[
+"to take",
+"prendere",
+"Take the second street on the left.",
+"Prendi la seconda strada a sinistra."
+],
+[
+"to open",
+"aprire",
+"What time does the bank open?",
+"A che ora apre la banca?"
+],
+[
+"to close",
+"chiudere",
+"Could you close the door?",
+"Potresti chiudere la porta?"
+],
+[
+"to call",
+"chiamare",
+"Can you call a taxi for me?",
+"Mi può chiamare un taxi?"
+],
+[
+"to visit",
+"visitare",
+"We visited three museums.",
+"Abbiamo visitato tre musei."
+]
+],
+"1": [
+[
+"luggage",
+"bagaglio",
+"Where can I leave my luggage?",
+"Dove posso lasciare il bagaglio?"
+],
+[
+"delay",
+"ritardo",
+"There's a two-hour delay.",
+"C'è un ritardo di due ore."
+],
+[
+"boarding pass",
+"carta d'imbarco",
+"Have your boarding pass ready.",
+"Tenga pronta la carta d'imbarco."
+],
+[
+"aisle seat",
+"posto corridoio",
+"Could I have an aisle seat?",
+"Potrei avere un posto corridoio?"
+],
+[
+"return ticket",
+"biglietto di andata e ritorno",
+"A return ticket to Oxford, please.",
+"Un biglietto andata e ritorno per Oxford, per favore."
+],
+[
+"single ticket",
+"biglietto di sola andata",
+"Just a single ticket, thanks.",
+"Solo andata, grazie."
+],
+[
+"to book",
+"prenotare",
+"I booked a table for eight.",
+"Ho prenotato un tavolo per le otto."
+],
+[
+"reservation",
+"prenotazione",
+"I have a reservation under Rossi.",
+"Ho una prenotazione a nome Rossi."
+],
+[
+"to check in",
+"fare il check-in",
+"What time can we check in?",
+"A che ora possiamo fare il check-in?"
+],
+[
+"to check out",
+"fare il check-out",
+"We need to check out by eleven.",
+"Dobbiamo lasciare la camera entro le undici."
+],
+[
+"receipt",
+"ricevuta, scontrino",
+"Can I have a receipt?",
+"Posso avere la ricevuta?"
+],
+[
+"change",
+"resto",
+"Keep the change.",
+"Tenga il resto."
+],
+[
+"to borrow",
+"prendere in prestito",
+"Can I borrow your pen?",
+"Posso prendere in prestito la tua penna?"
+],
+[
+"to lend",
+"prestare",
+"Could you lend me ten euros?",
+"Mi potresti prestare dieci euro?"
+],
+[
+"neighbour",
+"vicino di casa",
+"My neighbour has a dog.",
+"Il mio vicino ha un cane."
+],
+[
+"guest",
+"ospite",
+"The guests arrive at seven.",
+"Gli ospiti arrivano alle sette."
+],
+[
+"journey",
+"viaggio (spostamento)",
+"How was your journey?",
+"Com'è andato il viaggio?"
+],
+[
+"sightseeing",
+"giro turistico",
+"We went sightseeing all day.",
+"Abbiamo fatto i turisti tutto il giorno."
+],
+[
+"crowded",
+"affollato",
+"The beach was really crowded.",
+"La spiaggia era molto affollata."
+],
+[
+"quiet",
+"tranquillo",
+"I'd like a quiet room.",
+"Vorrei una camera tranquilla."
+],
+[
+"noisy",
+"rumoroso",
+"The street is very noisy at night.",
+"La strada è molto rumorosa di notte."
+],
+[
+"dirty",
+"sporco",
+"The towels are dirty.",
+"Gli asciugamani sono sporchi."
+],
+[
+"towel",
+"asciugamano",
+"Could I have an extra towel?",
+"Potrei avere un asciugamano in più?"
+],
+[
+"lift",
+"ascensore",
+"Is there a lift?",
+"C'è un ascensore?"
+],
+[
+"floor",
+"piano",
+"Our room is on the third floor.",
+"La nostra camera è al terzo piano."
+],
+[
+"corner",
+"angolo",
+"It's on the corner of the street.",
+"È all'angolo della strada."
+],
+[
+"crossroads",
+"incrocio",
+"Turn right at the crossroads.",
+"Gira a destra all'incrocio."
+],
+[
+"map",
+"mappa",
+"Can you show me on the map?",
+"Me lo può mostrare sulla mappa?"
+],
+[
+"to get lost",
+"perdersi",
+"We got lost in the old town.",
+"Ci siamo persi nel centro storico."
+],
+[
+"to rent",
+"noleggiare, affittare",
+"We rented bikes for the day.",
+"Abbiamo noleggiato le bici per la giornata."
+],
+[
+"to miss (a train)",
+"perdere (un treno)",
+"Hurry, or we'll miss the train!",
+"Sbrigati, o perdiamo il treno!"
+],
+[
+"to arrive",
+"arrivare",
+"What time does the bus arrive?",
+"A che ora arriva l'autobus?"
+],
+[
+"to leave",
+"partire, lasciare",
+"The ferry leaves at noon.",
+"Il traghetto parte a mezzogiorno."
+],
+[
+"to try on",
+"provare (un vestito)",
+"Can I try this on?",
+"Posso provarlo?"
+],
+[
+"size",
+"taglia",
+"Do you have this in a smaller size?",
+"Ce l'ha in una taglia più piccola?"
+],
+[
+"fitting room",
+"camerino",
+"Where's the fitting room?",
+"Dov'è il camerino?"
+],
+[
+"starter",
+"antipasto",
+"We'll share a starter.",
+"Prendiamo un antipasto da dividere."
+],
+[
+"main course",
+"piatto principale",
+"For the main course, I'll have fish.",
+"Come secondo prendo il pesce."
+],
+[
+"tip",
+"mancia",
+"Is the tip included?",
+"La mancia è inclusa?"
+],
+[
+"spicy",
+"piccante",
+"Is this dish spicy?",
+"Questo piatto è piccante?"
+],
+[
+"vegetarian",
+"vegetariano",
+"Do you have vegetarian options?",
+"Avete opzioni vegetariane?"
+],
+[
+"allergic",
+"allergico",
+"I'm allergic to nuts.",
+"Sono allergico alla frutta secca."
+],
+[
+"headache",
+"mal di testa",
+"I've got a terrible headache.",
+"Ho un terribile mal di testa."
+],
+[
+"to feel",
+"sentirsi",
+"I don't feel very well.",
+"Non mi sento molto bene."
+],
+[
+"appointment",
+"appuntamento",
+"I have an appointment at three.",
+"Ho un appuntamento alle tre."
+],
+[
+"busy",
+"impegnato, occupato",
+"Sorry, I'm busy tonight.",
+"Scusa, stasera sono impegnato."
+],
+[
+"free time",
+"tempo libero",
+"What do you do in your free time?",
+"Cosa fai nel tempo libero?"
+],
+[
+"hobby",
+"hobby, passatempo",
+"Photography is my hobby.",
+"La fotografia è il mio hobby."
+],
+[
+"to enjoy",
+"godersi, divertirsi",
+"Did you enjoy the concert?",
+"Ti è piaciuto il concerto?"
+],
+[
+"boring",
+"noioso",
+"The film was a bit boring.",
+"Il film era un po' noioso."
+],
+[
+"exciting",
+"emozionante",
+"It was an exciting trip.",
+"È stato un viaggio emozionante."
+],
+[
+"worried",
+"preoccupato",
+"I'm worried about the weather.",
+"Sono preoccupato per il tempo."
+],
+[
+"upset",
+"dispiaciuto, turbato",
+"She was upset about the delay.",
+"Era turbata per il ritardo."
+],
+[
+"proud",
+"orgoglioso",
+"I'm proud of you.",
+"Sono orgoglioso di te."
+],
+[
+"to agree",
+"essere d'accordo",
+"I agree with you.",
+"Sono d'accordo con te."
+],
+[
+"to decide",
+"decidere",
+"We decided to stay one more night.",
+"Abbiamo deciso di restare un'altra notte."
+],
+[
+"to remember",
+"ricordare",
+"Do you remember his name?",
+"Ti ricordi il suo nome?"
+],
+[
+"to look for",
+"cercare",
+"I'm looking for the station.",
+"Sto cercando la stazione."
+],
+[
+"to turn off",
+"spegnere",
+"Turn off the lights, please.",
+"Spegni le luci, per favore."
+],
+[
+"to pick up",
+"andare a prendere",
+"I'll pick you up at the airport.",
+"Ti vengo a prendere all'aeroporto."
+],
+[
+"to queue",
+"fare la fila",
+"We queued for an hour.",
+"Abbiamo fatto la fila per un'ora."
+],
+[
+"sold out",
+"esaurito",
+"Sorry, the tickets are sold out.",
+"Mi dispiace, i biglietti sono esauriti."
+],
+[
+"discount",
+"sconto",
+"Is there a discount for students?",
+"C'è uno sconto per gli studenti?"
+],
+[
+"opening hours",
+"orari di apertura",
+"What are the opening hours?",
+"Quali sono gli orari di apertura?"
+],
+[
+"timetable",
+"orario (dei mezzi)",
+"Check the bus timetable.",
+"Controlla l'orario degli autobus."
+],
+[
+"on foot",
+"a piedi",
+"It's ten minutes on foot.",
+"Sono dieci minuti a piedi."
+],
+[
+"to get off",
+"scendere (da un mezzo)",
+"Get off at the next stop.",
+"Scendi alla prossima fermata."
+],
+[
+"to get on",
+"salire (su un mezzo)",
+"Get on the bus at the front.",
+"Sali sull'autobus davanti."
+],
+[
+"to take off",
+"decollare",
+"The plane took off late.",
+"L'aereo è decollato in ritardo."
+],
+[
+"to land",
+"atterrare",
+"We landed at midnight.",
+"Siamo atterrati a mezzanotte."
+],
+[
+"window seat",
+"posto finestrino",
+"I'd prefer a window seat.",
+"Preferirei un posto al finestrino."
+],
+[
+"hand luggage",
+"bagaglio a mano",
+"You can take one piece of hand luggage.",
+"Puoi portare un bagaglio a mano."
+],
+[
+"souvenir",
+"souvenir, ricordo",
+"I bought a souvenir for my mum.",
+"Ho comprato un souvenir per mia mamma."
+],
+[
+"view",
+"vista",
+"The room has a great view.",
+"La camera ha una vista fantastica."
+],
+[
+"countryside",
+"campagna",
+"We stayed in the countryside.",
+"Siamo stati in campagna."
+],
+[
+"mountains",
+"montagne",
+"I love walking in the mountains.",
+"Adoro camminare in montagna."
+],
+[
+"lake",
+"lago",
+"We swam in the lake.",
+"Abbiamo nuotato nel lago."
+],
+[
+"island",
+"isola",
+"The island is beautiful.",
+"L'isola è bellissima."
+],
+[
+"sunburn",
+"scottatura",
+"I got sunburn on the first day.",
+"Mi sono scottato il primo giorno."
+],
+[
+"sun cream",
+"crema solare",
+"Don't forget the sun cream.",
+"Non dimenticare la crema solare."
+],
+[
+"umbrella",
+"ombrello",
+"Can I borrow an umbrella?",
+"Posso prendere in prestito un ombrello?"
+],
+[
+"foggy",
+"nebbioso",
+"It's very foggy this morning.",
+"Stamattina c'è molta nebbia."
+],
+[
+"windy",
+"ventoso",
+"It's too windy for the boat.",
+"C'è troppo vento per la barca."
+],
+[
+"freezing",
+"gelido",
+"It's freezing outside!",
+"Fuori si gela!"
+],
+[
+"fridge",
+"frigorifero",
+"There's some milk in the fridge.",
+"C'è del latte nel frigo."
+],
+[
+"breakfast included",
+"colazione inclusa",
+"Is breakfast included in the price?",
+"La colazione è inclusa nel prezzo?"
+],
+[
+"single room",
+"camera singola",
+"I booked a single room.",
+"Ho prenotato una camera singola."
+],
+[
+"double room",
+"camera matrimoniale",
+"A double room for two nights, please.",
+"Una matrimoniale per due notti, per favore."
+],
+[
+"fever",
+"febbre",
+"I think I have a fever.",
+"Penso di avere la febbre."
+],
+[
+"cough",
+"tosse",
+"I've had a cough for days.",
+"Ho la tosse da giorni."
+],
+[
+"to hurt",
+"fare male",
+"My back hurts.",
+"Mi fa male la schiena."
+],
+[
+"painkiller",
+"antidolorifico",
+"Do you have any painkillers?",
+"Ha degli antidolorifici?"
+],
+[
+"to invite",
+"invitare",
+"They invited us to dinner.",
+"Ci hanno invitati a cena."
+],
+[
+"to meet up",
+"vedersi, incontrarsi",
+"Let's meet up tomorrow.",
+"Vediamoci domani."
+],
+[
+"to hang out",
+"uscire, passare il tempo",
+"We hung out at the beach.",
+"Siamo stati in spiaggia insieme."
+],
+[
+"to chat",
+"chiacchierare",
+"We chatted for hours.",
+"Abbiamo chiacchierato per ore."
+],
+[
+"funny",
+"divertente",
+"He's really funny.",
+"È davvero divertente."
+],
+[
+"friendly",
+"amichevole, cordiale",
+"The locals are very friendly.",
+"La gente del posto è molto cordiale."
+],
+[
+"polite",
+"educato",
+"It's polite to say thank you.",
+"È educato dire grazie."
+],
+[
+"to be able to",
+"riuscire a, potere",
+"I wasn't able to sleep.",
+"Non sono riuscito a dormire."
+]
+],
+"2": [
+[
+"to complain",
+"lamentarsi",
+"I'd like to complain about the noise.",
+"Vorrei lamentarmi per il rumore."
+],
+[
+"reliable",
+"affidabile",
+"The trains here are very reliable.",
+"I treni qui sono molto affidabili."
+],
+[
+"to look forward to",
+"non vedere l'ora di",
+"I'm looking forward to seeing you.",
+"Non vedo l'ora di vederti."
+],
+[
+"to get on (well) with",
+"andare d'accordo con",
+"I get on well with my colleagues.",
+"Vado d'accordo con i miei colleghi."
+],
+[
+"to run out of",
+"finire, rimanere senza",
+"We've run out of milk.",
+"Abbiamo finito il latte."
+],
+[
+"to set off",
+"partire, mettersi in viaggio",
+"We set off early in the morning.",
+"Siamo partiti presto la mattina."
+],
+[
+"to put up with",
+"sopportare",
+"I can't put up with this heat.",
+"Non sopporto questo caldo."
+],
+[
+"to find out",
+"scoprire",
+"I found out the museum was closed.",
+"Ho scoperto che il museo era chiuso."
+],
+[
+"to give up",
+"rinunciare, smettere",
+"Don't give up, you're improving!",
+"Non mollare, stai migliorando!"
+],
+[
+"to turn out",
+"rivelarsi",
+"The hotel turned out to be great.",
+"L'hotel si è rivelato ottimo."
+],
+[
+"available",
+"disponibile",
+"Is this room available next week?",
+"Questa camera è disponibile la settimana prossima?"
+],
+[
+"fully booked",
+"al completo",
+"Sorry, we're fully booked.",
+"Mi dispiace, siamo al completo."
+],
+[
+"refund",
+"rimborso",
+"Can I get a refund?",
+"Posso avere un rimborso?"
+],
+[
+"to cancel",
+"cancellare, annullare",
+"Our flight was cancelled.",
+"Il nostro volo è stato cancellato."
+],
+[
+"connection",
+"coincidenza",
+"I missed my connection in Frankfurt.",
+"Ho perso la coincidenza a Francoforte."
+],
+[
+"departure",
+"partenza",
+"Check the departure board.",
+"Controlla il tabellone delle partenze."
+],
+[
+"destination",
+"destinazione",
+"What's your final destination?",
+"Qual è la sua destinazione finale?"
+],
+[
+"abroad",
+"all'estero",
+"Have you ever lived abroad?",
+"Hai mai vissuto all'estero?"
+],
+[
+"landscape",
+"paesaggio",
+"The landscape in Scotland is stunning.",
+"Il paesaggio in Scozia è splendido."
+],
+[
+"stunning",
+"splendido, mozzafiato",
+"The view from the top is stunning.",
+"La vista dalla cima è mozzafiato."
+],
+[
+"overrated",
+"sopravvalutato",
+"Honestly, that place is overrated.",
+"Sinceramente, quel posto è sopravvalutato."
+],
+[
+"worth it",
+"ne vale la pena",
+"It's expensive, but it's worth it.",
+"È caro, ma ne vale la pena."
+],
+[
+"to recommend",
+"consigliare",
+"What would you recommend?",
+"Cosa mi consiglierebbe?"
+],
+[
+"to afford",
+"permettersi",
+"I can't afford a taxi.",
+"Non posso permettermi un taxi."
+],
+[
+"bargain",
+"affare",
+"Twenty euros? That's a bargain!",
+"Venti euro? È un affare!"
+],
+[
+"to waste",
+"sprecare",
+"Let's not waste time.",
+"Non perdiamo tempo."
+],
+[
+"to save",
+"risparmiare",
+"I'm saving money for a trip.",
+"Sto risparmiando per un viaggio."
+],
+[
+"to improve",
+"migliorare",
+"My English is improving.",
+"Il mio inglese sta migliorando."
+],
+[
+"to manage to",
+"riuscire a",
+"I managed to find a cheap flight.",
+"Sono riuscito a trovare un volo economico."
+],
+[
+"to be used to",
+"essere abituato a",
+"I'm not used to driving on the left.",
+"Non sono abituato a guidare a sinistra."
+],
+[
+"actually",
+"in realtà",
+"Actually, I'm from Pordenone.",
+"In realtà sono di Pordenone."
+],
+[
+"eventually",
+"alla fine",
+"Eventually, we found the hotel.",
+"Alla fine abbiamo trovato l'hotel."
+],
+[
+"sensible",
+"assennato, ragionevole",
+"That's a sensible idea.",
+"È un'idea sensata."
+],
+[
+"sensitive",
+"sensibile",
+"She's very sensitive.",
+"È molto sensibile."
+],
+[
+"to realise",
+"rendersi conto",
+"I realised I'd left my passport.",
+"Mi sono reso conto di aver lasciato il passaporto."
+],
+[
+"to suggest",
+"suggerire",
+"I suggest we take the bus.",
+"Suggerisco di prendere l'autobus."
+],
+[
+"to avoid",
+"evitare",
+"Try to avoid the rush hour.",
+"Cerca di evitare l'ora di punta."
+],
+[
+"rush hour",
+"ora di punta",
+"The metro is packed at rush hour.",
+"La metro è piena nell'ora di punta."
+],
+[
+"traffic jam",
+"ingorgo",
+"We were stuck in a traffic jam.",
+"Siamo rimasti bloccati in un ingorgo."
+],
+[
+"to deal with",
+"occuparsi di, gestire",
+"I'll deal with the tickets.",
+"Mi occupo io dei biglietti."
+],
+[
+"to be in charge of",
+"essere responsabile di",
+"Who's in charge of the bookings?",
+"Chi è responsabile delle prenotazioni?"
+],
+[
+"opinion",
+"opinione",
+"In my opinion, it's too expensive.",
+"Secondo me, è troppo caro."
+],
+[
+"to point out",
+"far notare",
+"He pointed out a mistake.",
+"Ha fatto notare un errore."
+],
+[
+"to mind",
+"dispiacere, dare fastidio",
+"Do you mind if I sit here?",
+"Le dispiace se mi siedo qui?"
+],
+[
+"on purpose",
+"apposta",
+"I didn't do it on purpose.",
+"Non l'ho fatto apposta."
+],
+[
+"by mistake",
+"per sbaglio",
+"I took your bag by mistake.",
+"Ho preso la tua borsa per sbaglio."
+],
+[
+"in advance",
+"in anticipo",
+"It's better to book in advance.",
+"È meglio prenotare in anticipo."
+],
+[
+"on time",
+"in orario",
+"The train arrived on time.",
+"Il treno è arrivato in orario."
+],
+[
+"to make sure",
+"assicurarsi",
+"Make sure you have your passport.",
+"Assicurati di avere il passaporto."
+],
+[
+"to take place",
+"avere luogo",
+"The festival takes place in July.",
+"Il festival si svolge a luglio."
+],
+[
+"advice",
+"consigli",
+"Can you give me some advice?",
+"Mi puoi dare qualche consiglio?"
+],
+[
+"to apply for",
+"fare domanda per",
+"I applied for a visa.",
+"Ho fatto domanda per il visto."
+],
+[
+"skills",
+"competenze",
+"Speaking is one of the key skills.",
+"Parlare è una delle competenze chiave."
+],
+[
+"confident",
+"sicuro di sé",
+"I feel more confident now.",
+"Ora mi sento più sicuro."
+],
+[
+"embarrassed",
+"imbarazzato",
+"I was so embarrassed!",
+"Ero così imbarazzato!"
+],
+[
+"to argue",
+"litigare, discutere",
+"They were arguing about money.",
+"Stavano litigando per i soldi."
+],
+[
+"to persuade",
+"convincere",
+"I persuaded him to come.",
+"L'ho convinto a venire."
+],
+[
+"to expect",
+"aspettarsi",
+"I didn't expect it to be so cold.",
+"Non mi aspettavo che facesse così freddo."
+],
+[
+"to break down",
+"guastarsi",
+"Our car broke down on the motorway.",
+"La nostra macchina si è guastata in autostrada."
+],
+[
+"to catch up",
+"recuperare, aggiornarsi",
+"Let's meet for a coffee and catch up.",
+"Vediamoci per un caffè e aggiorniamoci."
+],
+[
+"to come across as",
+"dare l'impressione di",
+"He comes across as shy.",
+"Dà l'impressione di essere timido."
+],
+[
+"to fancy",
+"avere voglia di",
+"Do you fancy a drink?",
+"Ti va qualcosa da bere?"
+],
+[
+"to be up for",
+"essere disposto a",
+"I'm up for anything!",
+"Ci sto per qualsiasi cosa!"
+],
+[
+"to hang on",
+"aspettare un attimo",
+"Hang on, I'll check.",
+"Aspetta un attimo, controllo."
+],
+[
+"to look after",
+"prendersi cura di",
+"Can you look after my bag?",
+"Puoi tenere d'occhio la mia borsa?"
+],
+[
+"to turn up",
+"presentarsi, arrivare",
+"He turned up an hour late.",
+"Si è presentato con un'ora di ritardo."
+],
+[
+"to get around",
+"spostarsi",
+"It's easy to get around by tram.",
+"È facile spostarsi in tram."
+],
+[
+"to stop over",
+"fare scalo",
+"We stopped over in Dubai.",
+"Abbiamo fatto scalo a Dubai."
+],
+[
+"to drop off",
+"lasciare (qualcuno o qualcosa)",
+"Can you drop me off at the station?",
+"Mi puoi lasciare alla stazione?"
+],
+[
+"to take part in",
+"partecipare a",
+"I took part in a cooking class.",
+"Ho partecipato a un corso di cucina."
+],
+[
+"experience",
+"esperienza",
+"It was an amazing experience.",
+"È stata un'esperienza incredibile."
+],
+[
+"culture shock",
+"shock culturale",
+"I had a bit of culture shock.",
+"Ho avuto un po' di shock culturale."
+],
+[
+"local",
+"del posto",
+"We ate at a local restaurant.",
+"Abbiamo mangiato in un ristorante del posto."
+],
+[
+"guided tour",
+"visita guidata",
+"We booked a guided tour.",
+"Abbiamo prenotato una visita guidata."
+],
+[
+"accommodation",
+"alloggio",
+"The accommodation was basic.",
+"L'alloggio era essenziale."
+],
+[
+"hostel",
+"ostello",
+"We stayed in a hostel.",
+"Abbiamo dormito in un ostello."
+],
+[
+"deposit",
+"caparra, deposito",
+"There's a fifty-euro deposit.",
+"C'è una caparra di cinquanta euro."
+],
+[
+"fee",
+"tariffa, commissione",
+"Is there a booking fee?",
+"C'è una commissione di prenotazione?"
+],
+[
+"value for money",
+"rapporto qualità-prezzo",
+"It's great value for money.",
+"Ha un ottimo rapporto qualità-prezzo."
+],
+[
+"to be worth visiting",
+"valere la visita",
+"The castle is worth visiting.",
+"Il castello vale la visita."
+],
+[
+"to be packed",
+"essere pieno zeppo",
+"The train was packed.",
+"Il treno era pieno zeppo."
+],
+[
+"to be in a hurry",
+"avere fretta",
+"Sorry, I'm in a bit of a hurry.",
+"Scusa, ho un po' di fretta."
+],
+[
+"to make a mistake",
+"sbagliare",
+"Don't worry about making mistakes.",
+"Non preoccuparti di sbagliare."
+],
+[
+"to make progress",
+"fare progressi",
+"You're making great progress.",
+"Stai facendo grandi progressi."
+],
+[
+"to keep in touch",
+"restare in contatto",
+"Let's keep in touch!",
+"Restiamo in contatto!"
+],
+[
+"to lose touch",
+"perdersi di vista",
+"We lost touch after university.",
+"Ci siamo persi di vista dopo l'università."
+],
+[
+"to get to know",
+"conoscere (meglio)",
+"I'd like to get to know the city.",
+"Vorrei conoscere meglio la città."
+],
+[
+"to feel like",
+"avere voglia di",
+"I feel like staying in tonight.",
+"Stasera ho voglia di restare a casa."
+],
+[
+"it depends",
+"dipende",
+"It depends on the weather.",
+"Dipende dal tempo."
+],
+[
+"anyway",
+"comunque",
+"Anyway, let's go!",
+"Comunque, andiamo!"
+],
+[
+"by the way",
+"a proposito",
+"By the way, where are you staying?",
+"A proposito, dove alloggi?"
+],
+[
+"to be honest",
+"a dire il vero",
+"To be honest, I'm a bit tired.",
+"A dire il vero, sono un po' stanco."
+],
+[
+"as far as I know",
+"per quanto ne so",
+"As far as I know, it's free.",
+"Per quanto ne so, è gratis."
+],
+[
+"in the end",
+"alla fine",
+"In the end, we took a taxi.",
+"Alla fine abbiamo preso un taxi."
+],
+[
+"luckily",
+"per fortuna",
+"Luckily, it stopped raining.",
+"Per fortuna, ha smesso di piovere."
+],
+[
+"unfortunately",
+"sfortunatamente",
+"Unfortunately, it was closed.",
+"Sfortunatamente, era chiuso."
+],
+[
+"instead",
+"invece",
+"Let's go tomorrow instead.",
+"Andiamo domani, invece."
+],
+[
+"otherwise",
+"altrimenti",
+"Hurry up, otherwise we'll be late.",
+"Sbrigati, altrimenti faremo tardi."
+]
+],
+"3": [
+[
+"to cope with",
+"far fronte a",
+"How do you cope with jet lag?",
+"Come affronti il jet lag?"
+],
+[
+"thorough",
+"accurato, scrupoloso",
+"The security check was very thorough.",
+"Il controllo di sicurezza è stato molto accurato."
+],
+[
+"to outweigh",
+"superare in importanza",
+"The benefits outweigh the costs.",
+"I vantaggi superano i costi."
+],
+[
+"to let down",
+"deludere",
+"The hotel really let us down.",
+"L'hotel ci ha proprio deluso."
+],
+[
+"to come across",
+"imbattersi in",
+"We came across a lovely little café.",
+"Ci siamo imbattuti in un delizioso caffè."
+],
+[
+"to figure out",
+"capire, risolvere",
+"I can't figure out this ticket machine.",
+"Non riesco a capire questa biglietteria automatica."
+],
+[
+"to come up with",
+"escogitare, proporre",
+"She came up with a great plan.",
+"Ha proposto un ottimo piano."
+],
+[
+"to look into",
+"esaminare, verificare",
+"We'll look into the problem.",
+"Verificheremo il problema."
+],
+[
+"to end up",
+"finire per",
+"We ended up staying a week.",
+"Abbiamo finito per restare una settimana."
+],
+[
+"to take for granted",
+"dare per scontato",
+"Don't take good weather for granted.",
+"Non dare per scontato il bel tempo."
+],
+[
+"off the beaten track",
+"fuori dai soliti percorsi",
+"We like places off the beaten track.",
+"Ci piacciono i posti fuori dai soliti giri."
+],
+[
+"to make the most of",
+"sfruttare al massimo",
+"Let's make the most of our last day.",
+"Sfruttiamo al massimo l'ultimo giorno."
+],
+[
+"breathtaking",
+"mozzafiato",
+"The sunset was breathtaking.",
+"Il tramonto era mozzafiato."
+],
+[
+"to be stuck",
+"essere bloccato",
+"We were stuck at the airport overnight.",
+"Siamo rimasti bloccati in aeroporto tutta la notte."
+],
+[
+"inconvenience",
+"disagio, disturbo",
+"We apologise for the inconvenience.",
+"Ci scusiamo per il disagio."
+],
+[
+"compensation",
+"risarcimento",
+"We're entitled to compensation.",
+"Abbiamo diritto a un risarcimento."
+],
+[
+"to be entitled to",
+"avere diritto a",
+"You're entitled to a full refund.",
+"Ha diritto a un rimborso completo."
+],
+[
+"to sort out",
+"sistemare, risolvere",
+"Don't worry, we'll sort it out.",
+"Non preoccuparti, lo sistemiamo."
+],
+[
+"to run into",
+"incontrare per caso",
+"I ran into an old friend in London.",
+"Ho incontrato per caso un vecchio amico a Londra."
+],
+[
+"to keep up with",
+"stare al passo con",
+"It's hard to keep up with native speakers.",
+"È difficile stare al passo con i madrelingua."
+],
+[
+"to brush up on",
+"rinfrescare, ripassare",
+"I need to brush up on my English.",
+"Devo rinfrescare il mio inglese."
+],
+[
+"fluent",
+"fluente",
+"I want to become fluent.",
+"Voglio diventare fluente."
+],
+[
+"accent",
+"accento",
+"I love the Irish accent.",
+"Adoro l'accento irlandese."
+],
+[
+"to make small talk",
+"fare conversazione",
+"He's good at making small talk.",
+"È bravo a fare conversazione."
+],
+[
+"awkward",
+"imbarazzante, scomodo",
+"There was an awkward silence.",
+"C'è stato un silenzio imbarazzante."
+],
+[
+"to hesitate",
+"esitare",
+"Don't hesitate to call me.",
+"Non esitare a chiamarmi."
+],
+[
+"to admit",
+"ammettere",
+"I admit I was wrong.",
+"Ammetto di aver sbagliato."
+],
+[
+"to deny",
+"negare",
+"He denied everything.",
+"Ha negato tutto."
+],
+[
+"to blame",
+"incolpare",
+"Don't blame me for the weather!",
+"Non dare la colpa a me per il tempo!"
+],
+[
+"to rely on",
+"contare su",
+"You can rely on me.",
+"Puoi contare su di me."
+],
+[
+"to be keen on",
+"essere appassionato di",
+"I'm not keen on museums.",
+"Non vado matto per i musei."
+],
+[
+"to be fed up with",
+"essere stufo di",
+"I'm fed up with waiting.",
+"Sono stufo di aspettare."
+],
+[
+"to be about to",
+"stare per",
+"The train is about to leave.",
+"Il treno sta per partire."
+],
+[
+"whereas",
+"mentre (invece)",
+"I love the sea, whereas she prefers mountains.",
+"Io amo il mare, mentre lei preferisce la montagna."
+],
+[
+"although",
+"sebbene",
+"Although it rained, we had fun.",
+"Anche se pioveva, ci siamo divertiti."
+],
+[
+"despite",
+"nonostante",
+"Despite the delay, we arrived on time.",
+"Nonostante il ritardo, siamo arrivati in orario."
+],
+[
+"unless",
+"a meno che",
+"We'll walk unless it rains.",
+"Andiamo a piedi a meno che non piova."
+],
+[
+"as long as",
+"purché",
+"You can come as long as you're on time.",
+"Puoi venire purché tu sia puntuale."
+],
+[
+"to tend to",
+"tendere a",
+"Prices tend to rise in summer.",
+"I prezzi tendono a salire d'estate."
+],
+[
+"to be likely to",
+"essere probabile che",
+"It's likely to rain later.",
+"È probabile che piova più tardi."
+],
+[
+"to put off",
+"rimandare",
+"Let's not put off the decision.",
+"Non rimandiamo la decisione."
+],
+[
+"to turn down",
+"rifiutare",
+"She turned down the job offer.",
+"Ha rifiutato l'offerta di lavoro."
+],
+[
+"to go through",
+"attraversare, passare",
+"We had to go through customs.",
+"Abbiamo dovuto passare la dogana."
+],
+[
+"customs",
+"dogana",
+"Do I have to declare this at customs?",
+"Devo dichiararlo in dogana?"
+],
+[
+"to declare",
+"dichiarare",
+"Do you have anything to declare?",
+"Ha qualcosa da dichiarare?"
+],
+[
+"itinerary",
+"itinerario",
+"Let me check our itinerary.",
+"Fammi controllare il nostro itinerario."
+],
+[
+"layover",
+"scalo",
+"We have a long layover in Dubai.",
+"Abbiamo un lungo scalo a Dubai."
+],
+[
+"upgrade",
+"passaggio a categoria superiore",
+"They gave us a free upgrade.",
+"Ci hanno dato un upgrade gratuito."
+],
+[
+"to haggle",
+"contrattare",
+"You can haggle at the market.",
+"Al mercato puoi contrattare."
+],
+[
+"rip-off",
+"fregatura",
+"Ten pounds for a coffee? What a rip-off!",
+"Dieci sterline per un caffè? Che fregatura!"
+],
+[
+"to treat oneself",
+"concedersi",
+"Let's treat ourselves to a nice dinner.",
+"Concediamoci una bella cena."
+],
+[
+"to pull someone's leg",
+"prendere in giro",
+"Relax, I'm just pulling your leg.",
+"Rilassati, ti sto solo prendendo in giro."
+],
+[
+"to be on the same page",
+"essere sulla stessa lunghezza d'onda",
+"Let's make sure we're on the same page.",
+"Assicuriamoci di essere d'accordo."
+],
+[
+"a piece of cake",
+"un gioco da ragazzi",
+"The exam was a piece of cake.",
+"L'esame è stato un gioco da ragazzi."
+],
+[
+"to break the ice",
+"rompere il ghiaccio",
+"A joke helps to break the ice.",
+"Una battuta aiuta a rompere il ghiaccio."
+],
+[
+"straightforward",
+"semplice, diretto",
+"The process is quite straightforward.",
+"La procedura è abbastanza semplice."
+],
+[
+"to be worth",
+"valere",
+"The museum is worth a visit.",
+"Il museo vale una visita."
+],
+[
+"to struggle",
+"fare fatica",
+"I struggle to understand fast speakers.",
+"Faccio fatica a capire chi parla veloce."
+],
+[
+"to stand out",
+"distinguersi",
+"Her accent really stands out.",
+"Il suo accento si nota davvero."
+],
+[
+"drawback",
+"svantaggio",
+"The only drawback is the price.",
+"L'unico svantaggio è il prezzo."
+],
+[
+"to get by",
+"cavarsela",
+"I can get by in English.",
+"Me la cavo in inglese."
+],
+[
+"to take in",
+"assimilare, ammirare",
+"We stopped to take in the view.",
+"Ci siamo fermati ad ammirare la vista."
+],
+[
+"to hold up",
+"trattenere, ritardare",
+"Sorry, I got held up in traffic.",
+"Scusa, sono rimasto bloccato nel traffico."
+],
+[
+"to call off",
+"annullare",
+"They called off the concert.",
+"Hanno annullato il concerto."
+],
+[
+"to back out",
+"tirarsi indietro",
+"He backed out at the last minute.",
+"Si è tirato indietro all'ultimo momento."
+],
+[
+"to fit in",
+"integrarsi",
+"It took me a while to fit in.",
+"Mi ci è voluto un po' per integrarmi."
+],
+[
+"to stand for",
+"significare, tollerare",
+"I won't stand for rudeness.",
+"Non tollero la maleducazione."
+],
+[
+"to look up to",
+"ammirare",
+"I've always looked up to my sister.",
+"Ho sempre ammirato mia sorella."
+],
+[
+"to talk someone into",
+"convincere qualcuno a",
+"She talked me into going.",
+"Mi ha convinto ad andare."
+],
+[
+"to talk someone out of",
+"dissuadere qualcuno da",
+"I talked him out of driving.",
+"L'ho convinto a non guidare."
+],
+[
+"to be on the go",
+"essere sempre in movimento",
+"I've been on the go all day.",
+"Sono stato in giro tutto il giorno."
+],
+[
+"to catch someone's eye",
+"attirare l'attenzione",
+"A little shop caught my eye.",
+"Un negozietto ha attirato la mia attenzione."
+],
+[
+"to have a go",
+"provare",
+"Have a go, it's easy!",
+"Prova, è facile!"
+],
+[
+"to be out of the question",
+"essere fuori discussione",
+"Driving there is out of the question.",
+"Andarci in macchina è fuori discussione."
+],
+[
+"to be up to someone",
+"dipendere da qualcuno",
+"It's up to you.",
+"Dipende da te."
+],
+[
+"to make up one's mind",
+"decidersi",
+"I can't make up my mind.",
+"Non riesco a decidermi."
+],
+[
+"to go out of one's way",
+"fare di tutto",
+"They went out of their way to help.",
+"Hanno fatto di tutto per aiutarci."
+],
+[
+"peace of mind",
+"tranquillità",
+"Insurance gives you peace of mind.",
+"L'assicurazione ti dà tranquillità."
+],
+[
+"hassle",
+"seccatura",
+"Changing trains is a real hassle.",
+"Cambiare treno è una vera seccatura."
+],
+[
+"trade-off",
+"compromesso",
+"It's a trade-off between cost and comfort.",
+"È un compromesso tra costo e comfort."
+],
+[
+"to weigh up",
+"valutare",
+"Let's weigh up the options.",
+"Valutiamo le opzioni."
+],
+[
+"pros and cons",
+"pro e contro",
+"There are pros and cons.",
+"Ci sono pro e contro."
+],
+[
+"on second thoughts",
+"ripensandoci",
+"On second thoughts, I'll stay.",
+"Ripensandoci, resto."
+],
+[
+"to my surprise",
+"con mia sorpresa",
+"To my surprise, it was empty.",
+"Con mia sorpresa, era vuoto."
+],
+[
+"sooner or later",
+"prima o poi",
+"Sooner or later, you'll be fluent.",
+"Prima o poi sarai fluente."
+],
+[
+"at the last minute",
+"all'ultimo minuto",
+"We booked at the last minute.",
+"Abbiamo prenotato all'ultimo minuto."
+],
+[
+"in the long run",
+"a lungo andare",
+"In the long run, it's cheaper.",
+"A lungo andare, conviene."
+],
+[
+"to get used to",
+"abituarsi a",
+"I'm getting used to the accent.",
+"Mi sto abituando all'accento."
+],
+[
+"gripping",
+"avvincente",
+"The film was gripping.",
+"Il film era avvincente."
+],
+[
+"overwhelming",
+"travolgente, schiacciante",
+"The city can be overwhelming.",
+"La città può essere travolgente."
+],
+[
+"laid-back",
+"rilassato, tranquillo",
+"The atmosphere is very laid-back.",
+"L'atmosfera è molto rilassata."
+],
+[
+"down-to-earth",
+"con i piedi per terra",
+"She's very down-to-earth.",
+"È una persona molto semplice e concreta."
+],
+[
+"outgoing",
+"estroverso",
+"He's outgoing and chatty.",
+"È estroverso e chiacchierone."
+],
+[
+"reluctant",
+"riluttante",
+"I was reluctant to speak at first.",
+"All'inizio ero restio a parlare."
+],
+[
+"eager",
+"desideroso",
+"I'm eager to learn.",
+"Ho una gran voglia di imparare."
+],
+[
+"to be bound to",
+"essere destinato a",
+"It's bound to rain.",
+"Pioverà sicuramente."
+],
+[
+"to be supposed to",
+"dovere (per regola o aspettativa)",
+"We're supposed to check in by noon.",
+"Dovremmo fare il check-in entro mezzogiorno."
+],
+[
+"provided that",
+"a condizione che",
+"I'll come, provided that it's not too late.",
+"Vengo, a patto che non sia troppo tardi."
+],
+[
+"even though",
+"anche se",
+"Even though I was tired, I went out.",
+"Anche se ero stanco, sono uscito."
+],
+[
+"nevertheless",
+"tuttavia",
+"It was expensive; nevertheless, we loved it.",
+"Era caro; tuttavia, ci è piaciuto molto."
+]
+],
+"4": [
+[
+"to dwindle",
+"diminuire a poco a poco",
+"Our savings dwindled during the trip.",
+"I nostri risparmi si sono ridotti durante il viaggio."
+],
+[
+"conspicuous",
+"evidente, vistoso",
+"Tourists are always conspicuous here.",
+"Qui i turisti si notano sempre."
+],
+[
+"to relish",
+"gustarsi, assaporare",
+"I relish a quiet morning abroad.",
+"Mi gusto una mattina tranquilla all'estero."
+],
+[
+"to unwind",
+"rilassarsi, staccare",
+"I go to the mountains to unwind.",
+"Vado in montagna per staccare."
+],
+[
+"serendipity",
+"felice casualità",
+"Finding that bar was pure serendipity.",
+"Trovare quel bar è stata pura fortuna."
+],
+[
+"to wander",
+"girovagare",
+"We wandered around the old town.",
+"Abbiamo girovagato per il centro storico."
+],
+[
+"to bustle",
+"brulicare",
+"The market was bustling with people.",
+"Il mercato brulicava di gente."
+],
+[
+"quaint",
+"pittoresco, caratteristico",
+"It's a quaint little village.",
+"È un paesino caratteristico."
+],
+[
+"to soak up",
+"assorbire, godersi",
+"We soaked up the atmosphere.",
+"Ci siamo goduti l'atmosfera."
+],
+[
+"to be taken aback",
+"rimanere spiazzato",
+"I was taken aback by his question.",
+"Sono rimasto spiazzato dalla sua domanda."
+],
+[
+"to put forward",
+"avanzare (una proposta)",
+"She put forward an interesting idea.",
+"Ha avanzato un'idea interessante."
+],
+[
+"to grasp",
+"afferrare, capire",
+"It took me a while to grasp the joke.",
+"Mi ci è voluto un po' per capire la battuta."
+],
+[
+"to convey",
+"trasmettere",
+"It's hard to convey emotions in a new language.",
+"È difficile trasmettere emozioni in una nuova lingua."
+],
+[
+"nuance",
+"sfumatura",
+"English is full of nuances.",
+"L'inglese è pieno di sfumature."
+],
+[
+"to articulate",
+"esprimere chiaramente",
+"He articulated his ideas very well.",
+"Ha espresso le sue idee molto bene."
+],
+[
+"eloquent",
+"eloquente",
+"She gave an eloquent speech.",
+"Ha fatto un discorso eloquente."
+],
+[
+"to ramble",
+"divagare",
+"Sorry, I'm rambling.",
+"Scusa, sto divagando."
+],
+[
+"to get the hang of",
+"prenderci la mano",
+"You'll soon get the hang of it.",
+"Presto ci prenderai la mano."
+],
+[
+"to be at a loss for words",
+"rimanere senza parole",
+"I was at a loss for words.",
+"Sono rimasto senza parole."
+],
+[
+"to beat around the bush",
+"menare il can per l'aia",
+"Stop beating around the bush.",
+"Smettila di girarci intorno."
+],
+[
+"to cut corners",
+"fare le cose in modo approssimativo",
+"The hotel clearly cut corners.",
+"L'hotel ha chiaramente risparmiato sulla qualità."
+],
+[
+"to go the extra mile",
+"fare uno sforzo in più",
+"The staff went the extra mile for us.",
+"Il personale ha fatto di tutto per noi."
+],
+[
+"to be up in the air",
+"essere ancora incerto",
+"Our plans are still up in the air.",
+"I nostri piani sono ancora incerti."
+],
+[
+"to call it a day",
+"finire lì per oggi",
+"Let's call it a day.",
+"Per oggi basta così."
+],
+[
+"to touch base",
+"sentirsi, aggiornarsi",
+"Let's touch base next week.",
+"Sentiamoci la settimana prossima."
+],
+[
+"notwithstanding",
+"nonostante",
+"Notwithstanding the cost, it was worth it.",
+"Nonostante il costo, ne è valsa la pena."
+],
+[
+"albeit",
+"seppure",
+"It was a great trip, albeit a short one.",
+"È stato un gran viaggio, seppur breve."
+],
+[
+"to undermine",
+"minare, indebolire",
+"Constant criticism undermines confidence.",
+"Le critiche continue minano la fiducia."
+],
+[
+"to thrive",
+"prosperare",
+"She thrives under pressure.",
+"Dà il meglio sotto pressione."
+],
+[
+"resilient",
+"resiliente",
+"Travellers have to be resilient.",
+"Chi viaggia deve essere resiliente."
+],
+[
+"to cherish",
+"custodire con affetto",
+"I cherish those memories.",
+"Custodisco quei ricordi."
+],
+[
+"poignant",
+"toccante",
+"It was a poignant moment.",
+"È stato un momento toccante."
+],
+[
+"to dread",
+"temere",
+"I dread long flights.",
+"Temo i voli lunghi."
+],
+[
+"to be daunted",
+"essere intimorito",
+"Don't be daunted by the challenge.",
+"Non lasciarti intimorire dalla sfida."
+],
+[
+"daunting",
+"scoraggiante",
+"Learning a language can seem daunting.",
+"Imparare una lingua può sembrare scoraggiante."
+],
+[
+"to linger",
+"indugiare, attardarsi",
+"We lingered over dinner.",
+"Ci siamo attardati a cena."
+],
+[
+"to savour",
+"assaporare",
+"Savour every moment.",
+"Assapora ogni momento."
+],
+[
+"to rave about",
+"parlare entusiasticamente di",
+"Everyone raves about this restaurant.",
+"Tutti parlano benissimo di questo ristorante."
+],
+[
+"to frown upon",
+"disapprovare",
+"Tipping is frowned upon in Japan.",
+"In Giappone la mancia non è vista bene."
+],
+[
+"etiquette",
+"galateo",
+"Learn the local etiquette before you go.",
+"Impara le usanze locali prima di partire."
+],
+[
+"to blend in",
+"mimetizzarsi",
+"I try to blend in with the locals.",
+"Cerco di confondermi con la gente del posto."
+],
+[
+"to stumble upon",
+"trovare per caso",
+"We stumbled upon a hidden beach.",
+"Abbiamo trovato per caso una spiaggia nascosta."
+],
+[
+"to be swamped",
+"essere sommerso (di lavoro)",
+"I'm swamped at the moment.",
+"Al momento sono sommerso di lavoro."
+],
+[
+"to procrastinate",
+"rimandare",
+"Stop procrastinating and start speaking!",
+"Smetti di rimandare e inizia a parlare!"
+],
+[
+"to bear in mind",
+"tenere a mente",
+"Bear in mind that shops close early.",
+"Tieni presente che i negozi chiudono presto."
+],
+[
+"to take into account",
+"tenere conto di",
+"We took the weather into account.",
+"Abbiamo tenuto conto del meteo."
+],
+[
+"by and large",
+"nel complesso",
+"By and large, the trip went well.",
+"Nel complesso, il viaggio è andato bene."
+],
+[
+"to all intents and purposes",
+"a tutti gli effetti",
+"To all intents and purposes, he's the boss.",
+"A tutti gli effetti, è lui il capo."
+],
+[
+"far-fetched",
+"inverosimile",
+"His story sounds far-fetched.",
+"La sua storia sembra inverosimile."
+],
+[
+"to dispel",
+"dissipare",
+"The guide dispelled some myths.",
+"La guida ha sfatato alcuni miti."
+],
+[
+"to wholeheartedly agree",
+"essere pienamente d'accordo",
+"I wholeheartedly agree with you.",
+"Sono pienamente d'accordo con te."
+],
+[
+"to be second nature",
+"venire naturale",
+"Speaking English will become second nature.",
+"Parlare inglese ti verrà naturale."
+],
+[
+"to pick up (a language)",
+"imparare (una lingua) a orecchio",
+"I picked up some Spanish in Mexico.",
+"Ho imparato un po' di spagnolo in Messico."
+],
+[
+"to bounce back",
+"riprendersi",
+"She bounced back quickly after the setback.",
+"Si è ripresa in fretta dopo la battuta d'arresto."
+],
+[
+"setback",
+"battuta d'arresto",
+"A missed flight is just a minor setback.",
+"Un volo perso è solo un piccolo intoppo."
+],
+[
+"to strike up a conversation",
+"attaccare bottone",
+"I struck up a conversation with a local.",
+"Ho attaccato bottone con una persona del posto."
+],
+[
+"to make ends meet",
+"arrivare a fine mese",
+"It's hard to make ends meet in London.",
+"A Londra è difficile arrivare a fine mese."
+],
+[
+"wanderlust",
+"voglia di viaggiare",
+"My wanderlust never goes away.",
+"La mia voglia di viaggiare non passa mai."
+],
+[
+"to overstay one's welcome",
+"trattenersi troppo",
+"I don't want to overstay my welcome.",
+"Non voglio approfittare dell'ospitalità."
+],
+[
+"to keep one's options open",
+"tenersi aperte le possibilità",
+"I'd rather keep my options open.",
+"Preferisco tenermi aperte le possibilità."
+],
+[
+"to hit it off",
+"andare subito d'accordo",
+"We hit it off straight away.",
+"Siamo andati d'accordo da subito."
+],
+[
+"to be on the fence",
+"essere indeciso",
+"I'm still on the fence about it.",
+"Sono ancora indeciso."
+],
+[
+"to play it by ear",
+"decidere al momento",
+"Let's play it by ear.",
+"Vediamo al momento."
+],
+[
+"to get cold feet",
+"tirarsi indietro per paura",
+"He got cold feet before the trip.",
+"Si è tirato indietro prima del viaggio."
+],
+[
+"to take the plunge",
+"fare il grande passo",
+"I finally took the plunge and moved abroad.",
+"Alla fine ho fatto il grande passo e mi sono trasferito."
+],
+[
+"to be a far cry from",
+"essere tutt'altra cosa rispetto a",
+"This hotel is a far cry from the photos.",
+"Questo hotel è tutt'altra cosa rispetto alle foto."
+],
+[
+"to throw in the towel",
+"gettare la spugna",
+"Don't throw in the towel now.",
+"Non gettare la spugna adesso."
+],
+[
+"to bite off more than one can chew",
+"fare il passo più lungo della gamba",
+"I bit off more than I could chew.",
+"Ho fatto il passo più lungo della gamba."
+],
+[
+"to read between the lines",
+"leggere tra le righe",
+"You have to read between the lines.",
+"Devi leggere tra le righe."
+],
+[
+"to sit on the fence",
+"non prendere posizione",
+"Stop sitting on the fence and decide.",
+"Smettila di non schierarti e decidi."
+],
+[
+"to put one's foot in it",
+"fare una gaffe",
+"I really put my foot in it.",
+"Ho proprio fatto una gaffe."
+],
+[
+"a blessing in disguise",
+"una fortuna inaspettata",
+"Missing the bus was a blessing in disguise.",
+"Perdere l'autobus si è rivelato una fortuna."
+],
+[
+"to be in the same boat",
+"essere nella stessa barca",
+"Don't worry, we're all in the same boat.",
+"Non preoccuparti, siamo tutti nella stessa barca."
+],
+[
+"the last straw",
+"la goccia che fa traboccare il vaso",
+"The cold shower was the last straw.",
+"La doccia fredda è stata la goccia finale."
+],
+[
+"to cut to the chase",
+"venire al dunque",
+"Let me cut to the chase.",
+"Vengo al dunque."
+],
+[
+"food for thought",
+"spunto di riflessione",
+"Your talk gave me food for thought.",
+"Il tuo discorso mi ha dato spunti di riflessione."
+],
+[
+"a steep learning curve",
+"un apprendimento impegnativo",
+"The first month was a steep learning curve.",
+"Il primo mese è stato molto impegnativo."
+],
+[
+"to fall through",
+"andare a monte",
+"Our plans fell through.",
+"I nostri piani sono andati a monte."
+],
+[
+"to iron out",
+"appianare",
+"We need to iron out a few details.",
+"Dobbiamo appianare alcuni dettagli."
+],
+[
+"to go along with",
+"assecondare",
+"I went along with the plan.",
+"Ho assecondato il piano."
+],
+[
+"to come to terms with",
+"accettare",
+"I've come to terms with the change.",
+"Ho accettato il cambiamento."
+],
+[
+"to live up to",
+"essere all'altezza di",
+"It didn't live up to the hype.",
+"Non è stato all'altezza delle aspettative."
+],
+[
+"to stem from",
+"derivare da",
+"His confidence stems from experience.",
+"La sua sicurezza deriva dall'esperienza."
+],
+[
+"to boil down to",
+"ridursi a",
+"It all boils down to practice.",
+"Alla fine tutto si riduce alla pratica."
+],
+[
+"to shed light on",
+"fare luce su",
+"The guide shed light on the city's history.",
+"La guida ha fatto luce sulla storia della città."
+],
+[
+"to be at odds with",
+"essere in contrasto con",
+"His words are at odds with his actions.",
+"Le sue parole sono in contrasto con i suoi fatti."
+],
+[
+"inevitably",
+"inevitabilmente",
+"Inevitably, prices went up.",
+"Inevitabilmente, i prezzi sono saliti."
+],
+[
+"arguably",
+"probabilmente, si potrebbe sostenere",
+"It's arguably the best view in the city.",
+"È probabilmente la vista più bella della città."
+],
+[
+"seemingly",
+"apparentemente",
+"It was a seemingly simple question.",
+"Era una domanda apparentemente semplice."
+],
+[
+"understated",
+"sobrio, discreto",
+"The hotel was elegant but understated.",
+"L'hotel era elegante ma sobrio."
+],
+[
+"overwhelmingly",
+"in modo schiacciante",
+"The reviews were overwhelmingly positive.",
+"Le recensioni erano in stragrande maggioranza positive."
+],
+[
+"meticulous",
+"meticoloso",
+"She's meticulous about planning.",
+"È meticolosa nella pianificazione."
+],
+[
+"spontaneous",
+"spontaneo",
+"I love spontaneous trips.",
+"Adoro i viaggi improvvisati."
+],
+[
+"off-putting",
+"scoraggiante, sgradevole",
+"The smell was a bit off-putting.",
+"L'odore era un po' sgradevole."
+],
+[
+"gratifying",
+"gratificante",
+"It's gratifying to understand jokes.",
+"È gratificante capire le battute."
+],
+[
+"to make headway",
+"fare progressi",
+"I'm finally making headway.",
+"Finalmente sto facendo progressi."
+],
+[
+"to hold one's own",
+"tenere testa",
+"I can hold my own in a debate.",
+"Riesco a tenere testa in un dibattito."
+],
+[
+"to get the gist",
+"capire il senso generale",
+"I didn't get every word, but I got the gist.",
+"Non ho capito ogni parola, ma ho capito il senso."
+],
+[
+"to feel at home",
+"sentirsi a casa",
+"I felt at home straight away.",
+"Mi sono sentito a casa da subito."
+],
+[
+"in hindsight",
+"col senno di poi",
+"In hindsight, we should have stayed longer.",
+"Col senno di poi, avremmo dovuto restare di più."
+]
 ]
 }

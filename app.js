@@ -4,6 +4,9 @@ const SK={vocab:"Parole",listen:"Ascolto",speak:"Parlato"};
 const STEPS=[["review","Ripasso"],["new","Parole nuove"],["listen","Ascolto"],["speak","Parlato"]];
 const INT=[1,2,4,7,14,30,60];
 const KEY="ep2_state";
+const CODES={london:"LHR",edinburgh:"EDI",dublin:"DUB",liverpool:"LPL",newyork:"JFK",sanfrancisco:"SFO",sydney:"SYD",vancouver:"YVR",capetown:"CPT",auckland:"AKL"};
+const RANKS=[[0,"Turista"],[300,"Viaggiatore"],[1000,"Esploratore"],[2500,"Giramondo"],[5000,"Cittadino del mondo"],[10000,"Ambasciatore"]];
+const GOAL=100;
 const app=document.getElementById("app");
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
@@ -16,26 +19,41 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const clampLv=l=>Math.max(0,Math.min(4,l));
 const ICON_PLAY='<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
 const ICON_MIC='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let S=null,C=null,R={};
-const fresh=()=>({v:2,placed:false,lv:{vocab:1,listen:1,speak:1},hist:{vocab:[],listen:[],speak:[]},words:[],known:[],seen:{listen:[],talk:[],shadow:[]},days:{},today:null,set:{key:"",model:"",voice:"",time:"20:00",aiTalk:true}});
+const fresh=()=>({v:3,placed:false,lv:{vocab:1,listen:1,speak:1},hist:{vocab:[],listen:[],speak:[]},words:[],known:[],seen:{listen:[],talk:[],shadow:[]},days:{},today:null,
+  city:{},cur:"",mist:[],xp:0,xpDay:{},freezes:0,freezeAt:0,badges:{},stats:{perfectListen:0,aiTalks:0,fixed:0,cities:0,dict:0},
+  set:{key:"",model:"",voice:"",time:"20:00"}});
 
 /* ---------- storage ---------- */
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Non riesco a salvare: lo spazio del browser è pieno o bloccato.")}}
-function load(){try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);const f=fresh();return Object.assign(f,o,{set:Object.assign(f.set,o.set||{}),seen:Object.assign(f.seen,o.seen||{})})}}catch(e){}return fresh()}
+function merge(o){const f=fresh();const s=Object.assign(f,o,{set:Object.assign(f.set,o.set||{}),seen:Object.assign(f.seen,o.seen||{}),stats:Object.assign(f.stats,o.stats||{})});if((o.v||2)<3){s.seen.listen=[];s.seen.talk=[];s.v=3}return s}
+function load(){try{const t=localStorage.getItem(KEY);if(t)return merge(JSON.parse(t))}catch(e){}return fresh()}
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3800)}
 function download(name,text,type){const b=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+
+/* ---------- sound ---------- */
+let actx=null;
+function thud(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(50,t+.18);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.26)}catch(e){}}
+function ding(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;[660,880].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.18,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.3);o.connect(g).connect(actx.destination);o.start(t+i*.09);o.stop(t+i*.09+.32)})}catch(e){}}
 
 /* ---------- voice out ---------- */
 let voices=[];
 function loadVoices(){try{voices=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang))}catch(e){voices=[]}}
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 function rank(v){let s=0;if(/en[-_]GB/i.test(v.lang))s+=3;if(/en[-_]US/i.test(v.lang))s+=2;if(/google|natural|neural|premium|enhanced|siri|samantha|daniel|serena/i.test(v.name))s+=4;if(v.localService)s+=1;return s}
-function voicePair(){const sorted=[...voices].sort((a,b)=>rank(b)-rank(a));const main=voices.find(v=>v.name===S.set.voice)||sorted[0]||null;const other=sorted.find(v=>v!==main&&v.lang!==main?.lang)||sorted.find(v=>v!==main)||main;return [main,other]}
+const sameLang=(v,l)=>v.lang.replace("_","-").toLowerCase().startsWith(l.toLowerCase());
+function voicePair(accent){
+  const sorted=[...voices].sort((a,b)=>rank(b)-rank(a));
+  let main=voices.find(v=>v.name===S.set.voice)||sorted[0]||null;
+  if(accent){const loc=sorted.filter(v=>sameLang(v,accent));if(loc.length){main=loc[0];return [main,loc[1]||sorted.find(v=>v!==main)||main]}}
+  const other=sorted.find(v=>v!==main&&v.lang!==main?.lang)||sorted.find(v=>v!==main)||main;return [main,other]
+}
 function utter(text,v,rate,pitch){const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-GB";u.rate=rate||1;u.pitch=pitch||1;return u}
 function stopVoice(){try{speechSynthesis.cancel()}catch(e){}}
-function say(text,rate){if(!("speechSynthesis" in window))return toast("La voce non è disponibile su questo browser.");stopVoice();const [v]=voicePair();speechSynthesis.speak(utter(text,v,rate||.95))}
-function sayLines(lines,rate){if(!("speechSynthesis" in window))return toast("La voce non è disponibile su questo browser.");stopVoice();const [a,b]=voicePair();lines.forEach(l=>speechSynthesis.speak(utter(l.text,l.s==="A"?a:b,rate,a===b?(l.s==="A"?1.15:.85):1)))}
+function say(text,rate,accent){if(!("speechSynthesis" in window))return toast("La voce non è disponibile su questo browser.");stopVoice();const [v]=voicePair(accent);speechSynthesis.speak(utter(text,v,rate||.95))}
+function sayLines(lines,rate,accent){if(!("speechSynthesis" in window))return toast("La voce non è disponibile su questo browser.");stopVoice();const [a,b]=voicePair(accent);lines.forEach(l=>speechSynthesis.speak(utter(l.text,l.s==="A"?a:b,rate,a===b?(l.s==="A"?1.15:.85):1)))}
 
 /* ---------- voice in ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -57,12 +75,36 @@ function composer(ph){return `<div class="composer q">${SR?`<button class="mic" 
 function bindComposer(onSend){const m=$("#mic");if(m)m.onclick=micToggle;const ta=$("#say");if(onSend&&ta)ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();onSend()}}}
 function stopMic(){if(listening&&rec){try{rec.stop()}catch(e){}}}
 
+/* ---------- own-voice recorder ---------- */
+const canRec=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder);
+let mrec=null,mstream=null;
+function recorderHTML(){return canRec?`<div class="row recrow"><button class="ghost" id="recb">Registra la tua voce</button><audio id="recp" controls hidden></audio></div>`:""}
+function bindRecorder(){
+  const b=$("#recb");if(!b)return;
+  b.onclick=async()=>{
+    if(mrec&&mrec.state==="recording"){mrec.stop();return}
+    stopMic();stopVoice();
+    try{mstream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return toast("Microfono non consentito per la registrazione.")}
+    const chunks=[];mrec=new MediaRecorder(mstream);
+    mrec.ondataavailable=e=>chunks.push(e.data);
+    mrec.onstop=()=>{mstream.getTracks().forEach(t=>t.stop());const a=$("#recp");if(a){a.src=URL.createObjectURL(new Blob(chunks,{type:mrec.mimeType||"audio/webm"}));a.hidden=false;a.play().catch(()=>{})}const bb=$("#recb");if(bb){bb.textContent="Registra di nuovo";bb.classList.remove("on")}};
+    mrec.start();b.textContent="Stop registrazione";b.classList.add("on");setTimeout(()=>{if(mrec&&mrec.state==="recording")mrec.stop()},9000);
+  };
+}
+
 /* ---------- text matching ---------- */
 const norm=s=>" "+String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim()+" ";
+const words=s=>norm(s).trim().split(" ").filter(Boolean);
 const NUM={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
 function hasKey(text,k){const t=norm(text);const kk=norm(k).trim();if(!kk)return true;if(/^\d+$/.test(kk))return t.includes(" "+kk+" ")||t.replace(/ /g,"").includes(kk)||Object.entries(NUM).some(([w,n])=>String(n)===kk&&t.includes(" "+w+" "));return t.includes(kk.length<=3?" "+kk+" ":kk)}
 function keyScore(text,groups){let hit=0;const miss=[];groups.forEach(g=>{if(g.some(k=>hasKey(text,k)))hit++;else miss.push(g[0])});return{sc:groups.length?hit/groups.length:1,miss}}
-function similarity(said,target){const a=norm(said).trim().split(" ").filter(Boolean),b=norm(target).trim().split(" ").filter(Boolean);if(!b.length)return 0;const dp=Array(a.length+1).fill(0).map(()=>Array(b.length+1).fill(0));for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);const l=dp[a.length][b.length];return Math.round(2*l/(a.length+b.length)*100)}
+function lcsMatch(a,b){const dp=Array(a.length+1).fill(0).map(()=>Array(b.length+1).fill(0));for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);const hit=new Set();let i=a.length,j=b.length;while(i>0&&j>0){if(a[i-1]===b[j-1]){hit.add(j-1);i--;j--}else if(dp[i-1][j]>=dp[i][j-1])i--;else j--}return{l:dp[a.length][b.length],hit}}
+function similarity(said,target){const a=words(said),b=words(target);if(!b.length)return 0;const {l}=lcsMatch(a,b);return Math.round(2*l/(a.length+b.length)*100)}
+function wordDiff(said,target){
+  const raw=String(target).split(/\s+/).filter(Boolean);const b=raw.map(w=>norm(w).trim());const {hit}=lcsMatch(words(said),b);
+  const miss=raw.filter((w,i)=>b[i]&&!hit.has(i)).map(w=>w.replace(/[^\w']/g,""));
+  return{html:raw.map((w,i)=>`<span class="${!b[i]||hit.has(i)?"w-ok":"w-miss"}">${esc(w)}</span>`).join(" "),miss}
+}
 
 /* ---------- optional AI (Gemini, user's own free key) ---------- */
 const MODELS=["gemini-flash-latest","gemini-2.5-flash","gemini-2.0-flash"];
@@ -104,11 +146,129 @@ Format: {"score":0-100 integer (80+ means this level is easy for them),"summary_
 At most 4 corrections (only real mistakes), exactly 3 phrases.`
 };
 
+/* ---------- gamification ---------- */
+const rankOf=xp=>{let r=RANKS[0],n=RANKS[1];for(let i=0;i<RANKS.length;i++){if(xp>=RANKS[i][0]){r=RANKS[i];n=RANKS[i+1]||null}}return{name:r[1],from:r[0],next:n}};
+function addXP(n){if(!n)return;const before=rankOf(S.xp).name;S.xp+=n;S.xpDay[today()]=(S.xpDay[today()]||0)+n;save();floatXP(n);const after=rankOf(S.xp).name;if(after!==before)R.rankUp=after}
+function floatXP(n){const t=document.createElement("div");t.className="xpfly";t.textContent="+"+n;document.body.appendChild(t);setTimeout(()=>t.remove(),1200)}
+const BADGES=[
+ ["first","Primo volo","Completa la prima sessione",s=>Object.values(s.days).some(d=>d.done)],
+ ["streak3","Tre di fila","3 giorni consecutivi",s=>streak(s)>=3],
+ ["streak7","Una settimana","7 giorni consecutivi",s=>streak(s)>=7],
+ ["streak30","Un mese intero","30 giorni consecutivi",s=>streak(s)>=30],
+ ["w50","50 parole","50 parole nel ripasso",s=>s.words.length>=50],
+ ["w200","200 parole","200 parole nel ripasso",s=>s.words.length>=200],
+ ["w500","500 parole","500 parole nel ripasso",s=>s.words.length>=500],
+ ["strong100","Memoria d'acciaio","100 parole consolidate",s=>s.words.filter(w=>w.box>=3).length>=100],
+ ["city1","Primo timbro","Completa la prima città",s=>s.stats.cities>=1],
+ ["city5","Mezzo mondo","Completa 5 città",s=>s.stats.cities>=5],
+ ["city10","Giro del mondo","Completa tutte le 10 città",s=>s.stats.cities>=10],
+ ["ear","Orecchio fino","5 ascolti perfetti",s=>s.stats.perfectListen>=5],
+ ["fix10","Errori battuti","Correggi 10 errori del quaderno",s=>s.stats.fixed>=10],
+ ["ai","Chiacchierone","Prima conversazione con AI",s=>s.stats.aiTalks>=1],
+ ["b1","Livello B1","Arriva a B1 in tutte le abilità",s=>Math.min(s.lv.vocab,s.lv.listen,s.lv.speak)>=2],
+ ["b2","Livello B2","Arriva a B2 in tutte le abilità",s=>Math.min(s.lv.vocab,s.lv.listen,s.lv.speak)>=3],
+ ["dict","Scriba","10 frasi di dettato",s=>s.stats.dict>=10]
+];
+function checkBadges(){const got=[];BADGES.forEach(([id,name,,fn])=>{if(!S.badges[id]&&fn(S)){S.badges[id]=today();got.push(name)}});if(got.length){save();got.forEach((n,i)=>setTimeout(()=>{toast("Nuova medaglia: "+n);ding()},600+i*900))}}
+function celebrate(kicker,title,sub,onClose){
+  const o=document.createElement("div");o.className="overlay";
+  o.innerHTML=`<div class="stampbox"><div class="bigstamp ${reduced?"":"anim"}"><span>${esc(kicker)}</span><b>${esc(title)}</b><span>${esc(today().split("-").reverse().join("."))}</span></div><p class="ex">${esc(sub)}</p><button class="primary" id="ovc">Continua</button></div>`;
+  document.body.appendChild(o);setTimeout(thud,reduced?0:380);
+  o.querySelector("#ovc").onclick=()=>{o.remove();onClose&&onClose()};
+}
+const isActive=d=>!!(S.days[d]?.done||S.days[d]?.frozen);
+function streak(s){s=s||S;let d=today(),n=0;const act=x=>!!(s.days[x]?.done||s.days[x]?.frozen);if(!act(d))d=addDays(d,-1);while(act(d)){if(s.days[d].done)n++;d=addDays(d,-1)}return n}
+function applyFreezes(){
+  const y=addDays(today(),-1);if(isActive(y)||!S.freezes)return;
+  let d=y;const gap=[];while(!isActive(d)&&gap.length<=S.freezes){gap.push(d);d=addDays(d,-1)}
+  if(isActive(d)&&gap.length<=S.freezes){gap.forEach(g=>S.days[g]={frozen:true});S.freezes-=gap.length;save();setTimeout(()=>toast(`Salva-serie usato per ${gap.length} giorn${gap.length>1?"i":"o"}: la tua serie è salva!`),800)}
+}
+function awardFreeze(){const st=streak();if(st>0&&st%7===0&&S.freezeAt!==st&&S.freezes<2){S.freezes++;S.freezeAt=st;save();setTimeout(()=>toast("7 giorni di fila: hai guadagnato un salva-serie!"),1500)}}
+
+/* ---------- missions ---------- */
+const cityById=id=>C.missions.find(c=>c.id===id);
+function cityScenes(c){
+  const L=C.listen.map((x,i)=>i).filter(i=>C.listen[i].lv===c.lv).slice(c.k*3,c.k*3+3);
+  const T=C.talks.map((x,i)=>i).filter(i=>C.talks[i].lv===c.lv).slice(c.k*3,c.k*3+3);
+  const out=[];for(let j=0;j<3;j++){if(L[j]!=null)out.push({t:"listen",i:L[j]});if(T[j]!=null)out.push({t:"talk",i:T[j]})}return out;
+}
+const cityDone=c=>(S.city[c.id]||[]).length>=cityScenes(c).length;
+const targetLv=()=>clampLv(Math.round((S.lv.listen+S.lv.speak)/2));
+function unlocked(c){const i=C.missions.indexOf(c);return c.lv<=targetLv()||c.id===S.cur||cityDone(c)||(i>0&&cityDone(C.missions[i-1]))}
+function currentCity(){
+  const cur=cityById(S.cur);const t=targetLv();
+  if(cur&&!cityDone(cur)&&Math.abs(cur.lv-t)<=1)return cur;
+  const order=C.missions.filter(c=>!cityDone(c)).sort((a,b)=>Math.abs(a.lv-t)-Math.abs(b.lv-t)||(a.lv>t)-(b.lv>t)||a.lv-b.lv||a.k-b.k);
+  const c=order[0]||C.missions[C.missions.length-1];if(S.cur!==c.id){S.cur=c.id;save()}return c;
+}
+function nextScene(c,type){const done=S.city[c.id]||[];return cityScenes(c).map((s,j)=>({...s,j})).find(s=>s.t===type&&!done.includes(s.j))||null}
+function sceneDone(cid,j){const c=cityById(cid);if(!c)return;const a=S.city[cid]=S.city[cid]||[];if(a.includes(j))return;a.push(j);addXP(25);
+  if(cityDone(c)){S.stats.cities++;addXP(200);R.cityJustDone=c.id;pendingCity=c.id}save()}
+let pendingCity=null;
+function skyline(c,h){
+  h=h||140;const [s1,s2]=c.sky;let seed=c.id.length*977+7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  let b="";for(let x=0;x<620;){const w=24+rnd()*40,hh=20+rnd()*50;b+=`<rect x="${x.toFixed(0)}" y="${(h-hh).toFixed(0)}" width="${w.toFixed(0)}" height="${hh.toFixed(0)}" rx="2"/>`;x+=w+4}
+  const L={
+   bigben:`<rect x="282" y="${h-118}" width="30" height="118"/><polygon points="278,${h-118} 297,${h-150} 316,${h-118}"/><circle cx="297" cy="${h-98}" r="9" fill="${s2}"/>`,
+   castle:`<path d="M200 ${h-40} Q300 ${h-70} 400 ${h-40} V${h} H200Z"/><rect x="250" y="${h-100}" width="100" height="45"/>${[0,1,2,3,4].map(i=>`<rect x="${250+i*22}" y="${h-112}" width="12" height="14"/>`).join("")}<rect x="285" y="${h-130}" width="22" height="35"/>`,
+   harp:`<path d="M180 ${h-20} Q300 ${h-80} 420 ${h-20}" fill="none" stroke="currentColor" stroke-width="8"/><rect x="180" y="${h-22}" width="240" height="22"/>`,
+   docks:`<rect x="180" y="${h-90}" width="8" height="90"/><path d="M184 ${h-90} H260 V${h-84} H184Z"/><line x1="250" y1="${h-84}" x2="250" y2="${h-50}" stroke="currentColor" stroke-width="2"/><rect x="380" y="${h-100}" width="8" height="100"/><path d="M384 ${h-100} H460 V${h-94} H384Z"/>`,
+   skyline:`<rect x="260" y="${h-125}" width="34" height="125"/><rect x="268" y="${h-140}" width="18" height="16"/><rect x="275" y="${h-152}" width="4" height="12"/><rect x="310" y="${h-100}" width="40" height="100"/><rect x="220" y="${h-90}" width="30" height="90"/>`,
+   bridge:`<g fill="#c0392b" stroke="#c0392b"><rect x="220" y="${h-120}" width="10" height="120"/><rect x="380" y="${h-120}" width="10" height="120"/><path d="M120 ${h-30} Q225 ${h-30} 225 ${h-118} Q305 ${h-40} 385 ${h-118} Q385 ${h-30} 500 ${h-30}" fill="none" stroke-width="3"/><rect x="100" y="${h-32}" width="420" height="6"/></g>`,
+   opera:`<path d="M220 ${h-16} Q250 ${h-90} 290 ${h-16}Z"/><path d="M270 ${h-16} Q310 ${h-110} 350 ${h-16}Z"/><path d="M330 ${h-16} Q360 ${h-80} 390 ${h-16}Z"/><rect x="200" y="${h-18}" width="210" height="18"/>`,
+   mountains:`<polygon points="120,${h} 260,${h-120} 400,${h}" opacity=".7"/><polygon points="260,${h} 400,${h-100} 540,${h}" opacity=".55"/><polygon points="236,${h-96} 260,${h-120} 284,${h-96}" fill="#fff" opacity=".8"/>`,
+   table:`<polygon points="100,${h} 180,${h-100} 440,${h-100} 520,${h}" opacity=".75"/>`,
+   tower:`<rect x="296" y="${h-150}" width="8" height="150"/><ellipse cx="300" cy="${h-110}" rx="20" ry="8"/><polygon points="292,${h-150} 300,${h-175} 308,${h-150}"/>`
+  }[c.shapes]||"";
+  return `<svg viewBox="0 0 600 ${h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="g-${c.id}-${h}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient></defs><rect width="600" height="${h}" fill="url(#g-${c.id}-${h})"/><circle cx="480" cy="${h*.35}" r="${h*.16}" fill="#fff" opacity=".22"/><g fill="#000" opacity=".22">${b}</g><g fill="#120a10" color="#120a10" opacity=".75">${L}</g></svg>`;
+}
+
+/* ---------- mistakes notebook ---------- */
+function addMistake(kind,en,it,src){
+  en=String(en||"").trim();if(!en)return;const k=en.toLowerCase();
+  const m=S.mist.find(x=>x.en.toLowerCase()===k);
+  if(m){m.n++;m.ok=0;m.fixed=false;m.last=today()}else{S.mist.push({kind,en,it:String(it||""),src,n:1,ok:0,fixed:false,last:today()});if(S.mist.length>300)S.mist.shift()}
+  save();
+}
+const openMistakes=()=>S.mist.filter(m=>!m.fixed);
+function drillQueue(n){return openMistakes().sort((a,b)=>b.n-a.n||(a.last<b.last?-1:1)).slice(0,n)}
+function drillRun(items,onDone,title,stepKey){
+  let k=0,ok=0;
+  const grade=(m,good)=>{if(good){ok++;m.ok++;addXP(5);if(m.ok>=2&&!m.fixed){m.fixed=true;S.stats.fixed++;toast("Errore battuto: "+m.en)}}else{m.ok=0;m.n++}m.last=today();save()};
+  const next=()=>{
+    if(k>=items.length)return onDone(ok,items.length);
+    const m=items[k];
+    if(m.kind==="word"||words(m.en).length<3){
+      const others=shuffle([...new Set([...S.words.map(w=>w.it),...C.words[clampLv(S.lv.vocab)].map(w=>w[1])])].filter(x=>x&&x!==m.it)).slice(0,3);
+      const opts=shuffle([m.it,...others]);
+      shell(title,`<div class="card"><p class="meta">Quaderno degli errori · ${k+1} di ${items.length}</p><div class="word">${esc(m.en)}</div><div class="row"><button class="ghost" id="h">Ascolta</button></div><div class="opts">${opts.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join("")}</div></div>`,stepKey);
+      $("#h").onclick=()=>say(m.en);
+      $$(".opts button").forEach(b=>b.onclick=()=>{const good=opts[+b.dataset.i]===m.it;grade(m,good);b.classList.add(good?"right":"wrong");if(!good)$$(".opts button").find(x=>opts[+x.dataset.i]===m.it)?.classList.add("right");$$(".opts button").forEach(x=>x.disabled=true);setTimeout(()=>{k++;next()},good?700:1600)});
+    }else{
+      const toks=String(m.en).split(/\s+/).filter(Boolean);const pool=shuffle(toks.map((t,i)=>({t,i})));const ans=[];
+      shell(title,`<div class="card"><p class="meta">Quaderno degli errori · ${k+1} di ${items.length} · Ricostruisci la frase</p><p class="tr">${esc(m.it||"Rimetti in ordine la frase corretta")}</p><div class="toks ans q" id="ans"></div><div class="toks q" id="pool"></div><div id="fb"></div><div class="row"><button class="primary" id="chk" disabled>Controlla</button></div></div>`,stepKey);
+      const draw=()=>{$("#ans").innerHTML=ans.length?ans.map((x,i)=>`<button class="tok sel" data-a="${i}">${esc(x.t)}</button>`).join(""):`<span class="meta">Tocca le parole nell'ordine giusto</span>`;$("#pool").innerHTML=pool.map((x,i)=>ans.includes(x)?"":`<button class="tok" data-p="${i}">${esc(x.t)}</button>`).join("");
+        $$("[data-a]").forEach(b=>b.onclick=()=>{if($("#chk").dataset.done)return;ans.splice(+b.dataset.a,1);draw()});$$("[data-p]").forEach(b=>b.onclick=()=>{if($("#chk").dataset.done)return;ans.push(pool[+b.dataset.p]);draw()});if(!$("#chk").dataset.done)$("#chk").disabled=ans.length!==toks.length};
+      draw();
+      $("#chk").onclick=()=>{if($("#chk").dataset.done){k++;return next()}const good=norm(ans.map(x=>x.t).join(" "))===norm(m.en);grade(m,good);$("#fb").innerHTML=`<div class="hint">${good?`<span class="ok-t">Perfetto!</span>`:`<span class="bad-t">Non ancora.</span> Corretto: <b>${esc(m.en)}</b>`}</div>`;say(m.en);$("#chk").textContent="Avanti";$("#chk").dataset.done="1";$("#chk").disabled=false};
+    }
+  };
+  next();
+}
+function notebook(){
+  const open=openMistakes(),fixed=S.mist.filter(m=>m.fixed);
+  shell("Quaderno degli errori",`<div class="card"><h2>Il tuo quaderno degli errori</h2><p class="ex">Qui finiscono le parole che dimentichi, le frasi che ti mancano nelle conversazioni, i dettati sbagliati e le correzioni. Ogni errore sparisce dopo due risposte giuste di fila.</p>
+   <div class="stats q"><div><p class="big-n">${open.length}</p><p class="meta">da allenare</p></div><div><p class="big-n">${fixed.length}</p><p class="meta">battuti</p></div></div>
+   <div class="row"><button class="primary" id="go" ${open.length?"":"disabled"}>Allenati su ${Math.min(6,open.length)||6} errori</button></div>
+   <div class="q">${open.slice().sort((a,b)=>b.n-a.n).slice(0,60).map(m=>`<div class="fix"><p><b>${esc(m.en)}</b> <span class="tag">${m.n}×</span></p><p class="meta">${esc(m.it)} · ${esc(m.src)}</p></div>`).join("")||`<p class="meta">Nessun errore aperto. Ottimo!</p>`}</div>
+   <div class="row"><button class="link" id="hm">← Torna al passaporto</button></div></div>`);
+  $("#hm").onclick=home;if(open.length)$("#go").onclick=()=>drillRun(drillQueue(6),(ok,n)=>{checkBadges();shell("Quaderno",`<div class="card"><h2>${ok} su ${n} giuste</h2><p class="ex">${ok===n?"Perfetto, stai chiudendo i tuoi punti deboli.":"Gli errori rimasti torneranno nei prossimi giorni."}</p><div class="row"><button class="primary" id="nb">Torna al quaderno</button><button id="hm">Passaporto</button></div></div>`);$("#nb").onclick=notebook;$("#hm").onclick=home},"Quaderno");
+}
+
 /* ---------- learning logic ---------- */
 function ensureToday(){if(!S.today||S.today.date!==today())S.today={date:today(),steps:{},scores:{}}}
 const dueWords=()=>S.words.filter(w=>w.due<=today()).sort((a,b)=>a.due<b.due?-1:1);
 const dayDone=()=>!!S.days[today()]?.done;
-function streak(){let d=today(),n=0;if(!S.days[d]?.done)d=addDays(d,-1);while(S.days[d]?.done){n++;d=addDays(d,-1)}return n}
 function adapt(k,score){
   const h=S.hist[k];h.push(score);if(h.length>4)h.shift();
   const l=h.slice(-2);let msg="";
@@ -118,7 +278,9 @@ function adapt(k,score){
 }
 const known=w=>S.words.some(x=>x.w.toLowerCase()===w.toLowerCase())||S.known.some(x=>x.toLowerCase()===w.toLowerCase());
 function addWord(w){if(!w?.w||S.words.some(x=>x.w.toLowerCase()===String(w.w).toLowerCase()))return false;S.words.push({w:String(w.w),it:String(w.it||""),ex:String(w.ex||""),exIt:String(w.exIt||""),box:0,due:addDays(today(),1),added:today()});return true}
-function markStep(k){ensureToday();S.today.steps[k]=true;const n=STEPS.filter(([s])=>S.today.steps[s]).length;S.days[today()]={done:n===4,n};save()}
+function markStep(k){ensureToday();const was=dayDone();S.today.steps[k]=true;addXP(20);const n=STEPS.filter(([s])=>S.today.steps[s]).length;const d=S.days[today()]||{};S.days[today()]={...d,done:n===4||!!d.done,n};save();if(!was&&dayDone())dayComplete()}
+function dayComplete(){addXP(50);awardFreeze();checkBadges();R.celebrateDay=true;pendingDay=true}
+let pendingDay=false;
 function bankWords(lv,n){const out=[];for(const l of [lv,lv+1,lv-1,lv+2].map(clampLv)){for(const a of shuffle(C.words[l]||[])){if(out.length>=n)break;if(!known(a[0])&&!out.some(o=>o.w===a[0]))out.push({w:a[0],it:a[1],ex:a[2],exIt:a[3]})}if(out.length>=n)break}return out}
 function pickFrom(list,kind,lv){
   const ids=list.map((x,i)=>i);const seen=S.seen[kind];
@@ -157,41 +319,60 @@ const loading=t=>`<div class="loader"><div class="spin"></div>${esc(t)}</div>`;
 function home(){
   if(!S.placed)return intro();
   ensureToday();
-  const t=S.today,due=dueWords().length,st=streak(),next=STEPS.find(([k])=>!t.steps[k]);
-  const sub=dayDone()?"Sessione di oggi completata. Se vuoi, allenati ancora con gli extra.":`Oggi ti aspettano circa 15 minuti.${due?` Hai ${due} parol${due==1?"a":"e"} da ripassare.`:""}`;
-  const days=[];const start=addDays(today(),-83);for(let i=0;i<84;i++){const d=addDays(start,i);const r=S.days[d];days.push(`<i class="st ${r?.done?"d":r?.n?"p":""} ${d===today()?"t":""}" title="${d}"></i>`)}
+  let cel=null;
+  if(pendingCity){const c=cityById(pendingCity);pendingCity=null;checkBadges();S.cur="";const nx=currentCity();cel=["Città completata",c.name,`Timbro di ${c.name} sul passaporto, +200 punti. Prossima meta: ${nx.name}.`]}
+  else if(pendingDay){pendingDay=false;cel=["Giorno completato",streak()+" di fila","Timbro di oggi sul passaporto. "+(S.xpDay[today()]||0)+" punti oggi."]}
+  else if(R.rankUp){const r=R.rankUp;R.rankUp=null;cel=["Nuovo grado",r,"Hai raggiunto "+S.xp+" punti. Continua così!"]}
+  const t=S.today,due=dueWords().length,st=streak(),next=STEPS.find(([k])=>!t.steps[k]),c=currentCity(),scs=cityScenes(c),done=S.city[c.id]||[];
+  const rk=rankOf(S.xp),xpT=S.xpDay[today()]||0,pct=Math.min(100,Math.round(xpT/GOAL*100));
+  const sub=dayDone()?"Sessione di oggi completata. Se vuoi, allenati ancora con gli extra.":`Oggi circa 15 minuti, oppure 5 se vai di fretta.${due?` ${due} parol${due==1?"a":"e"} da ripassare.`:""}`;
+  const days=[];const start=addDays(today(),-83);for(let i=0;i<84;i++){const d=addDays(start,i);const r=S.days[d];days.push(`<i class="st ${r?.done?"d":r?.frozen?"f":r?.n?"p":""} ${d===today()?"t":""}" title="${d}"></i>`)}
   app.innerHTML=`
   <section class="band top"><div class="wrap toprow">
-    <div><h1>${st?`${st} giorn${st==1?"o":"i"} di fila`:"Si parte!"}</h1><p class="sub">${esc(sub)}</p></div>
+    <div><h1>${st?`${st} giorn${st==1?"o":"i"} di fila`:"Si parte!"}</h1><p class="sub">${esc(sub)}</p>
+      <div class="xpbar"><div class="ring" style="--p:${pct}"><span>${xpT}</span></div><div><b>${esc(rk.name)}</b> · ${S.xp} punti<br><span>${rk.next?`${rk.next[0]-S.xp} al grado ${esc(rk.next[1])}`:"Grado massimo"} · obiettivo di oggi ${GOAL}${S.freezes?` · salva-serie ${S.freezes}`:""}</span></div></div></div>
     <div class="visas">${Object.keys(SK).map(k=>`<div class="visa"><b>${LV[S.lv[k]]}</b><span>${SK[k]}</span></div>`).join("")}</div>
   </div></section>
   <section class="band"><div class="wrap">
     <div class="pass">
       <div class="main">
+        <div class="sky">${skyline(c)}</div>
         <p class="meta">Carta d'imbarco di oggi · ${new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})}</p>
-        <div class="codes">ITA <i>✈</i> ENG</div>
+        <div class="codes">ITA <i>✈</i> ${CODES[c.id]||"ENG"}</div>
+        <p class="ex cityline"><b>${esc(c.name)}</b>, ${esc(c.country)} · ${LV[c.lv]} · scena ${Math.min(done.length+1,scs.length)} di ${scs.length}</p>
         <div class="route">${STEPS.map(([k,n],i)=>`<div class="stop ${t.steps[k]?"done":next&&next[0]===k?"next":""}"><div class="dot">${t.steps[k]?"✓":i+1}</div><b>${n}</b><span>${k==="review"?`${due} parole`:k==="new"?"5 parole":k==="listen"?LV[S.lv.listen]:LV[S.lv.speak]}</span></div>`).join("")}</div>
       </div>
       <div class="stub">
         <div><p class="meta">Durata</p><p class="big-n">15′</p></div>
         <button class="primary" id="go">${dayDone()?"Fatto per oggi ✓":Object.keys(t.steps).length?"Continua":"Parti"}</button>
+        ${dayDone()?"":`<button id="quick">Ho solo 5 minuti</button>`}
       </div>
     </div>
     <div class="grid2">
-      <div class="panel"><h3>I tuoi timbri</h3><p class="meta">Ultime 12 settimane: un timbro per ogni giorno completato.</p><div class="stamps">${days.join("")}</div></div>
+      <div class="panel"><h3>Il tuo giro del mondo</h3><p class="meta">${S.stats.cities} città su ${C.missions.length} · 6 scene per città</p>
+        <div class="minimap">${C.missions.map(m=>`<button class="mm ${cityDone(m)?"done":m.id===c.id?"cur":unlocked(m)?"":"lock"}" data-c="${m.id}"><b>${CODES[m.id]}</b><span>${LV[m.lv]}</span></button>`).join("")}</div>
+        <div class="row"><button id="x-map">Apri la mappa</button></div>
+        <h3 class="q">I tuoi timbri</h3><p class="meta">Ultime 12 settimane. Azzurro = salva-serie.</p><div class="stamps">${days.join("")}</div></div>
       <div class="panel"><h3>Allenamento extra</h3>
         <div class="extras">
+          <button id="x-nb">Quaderno degli errori <span class="meta">${openMistakes().length} da allenare</span></button>
           <button id="x-talk">Conversazione <span class="meta">${aiOn()?"con AI":"guidata"}</span></button>
           <button id="x-shadow">Ripeti dopo di me <span class="meta">Pronuncia</span></button>
+          <button id="x-dict">Dettato <span class="meta">Scrivi ciò che senti</span></button>
           <button id="x-listen">Un altro ascolto <span class="meta">${LV[S.lv.listen]}</span></button>
-          <button id="x-prog">Progressi e parole <span class="meta">${S.words.length}</span></button>
+          <button id="x-prog">Progressi e medaglie <span class="meta">${Object.keys(S.badges).length}/${BADGES.length}</span></button>
           <button id="x-set">Impostazioni, AI e backup <span class="meta">${aiOn()?"AI attiva":"AI spenta"}</span></button>
         </div>
       </div>
     </div>
   </div></section>`;
   $("#go").onclick=()=>{if(dayDone())return toast("Hai già finito la sessione di oggi. Prova un extra!");runStep(next[0])};
-  $("#x-talk").onclick=talkMenu;$("#x-shadow").onclick=()=>shadowRun(false);$("#x-listen").onclick=()=>stepListen(true);$("#x-prog").onclick=progress;$("#x-set").onclick=settings;
+  if($("#quick"))$("#quick").onclick=quickRun;
+  $$(".mm").forEach(b=>b.onclick=()=>cityView(b.dataset.c));
+  $("#x-map").onclick=mapView;$("#x-nb").onclick=notebook;$("#x-talk").onclick=talkMenu;$("#x-shadow").onclick=()=>{R={};shadowRun(false)};$("#x-dict").onclick=()=>dictRun(false);
+  $("#x-listen").onclick=()=>stepListen(true);$("#x-prog").onclick=progress;$("#x-set").onclick=settings;
+  window.scrollTo(0,0);
+  if(cel)celebrate(cel[0],cel[1],cel[2],()=>{if(pendingCity||pendingDay||R.rankUp)home()});
 }
 function runStep(k){({review:stepReview,new:stepNew,listen:()=>stepListen(false),speak:stepSpeak})[k]()}
 function finishStep(k,html,skill){
@@ -199,19 +380,37 @@ function finishStep(k,html,skill){
   const next=STEPS.find(([s])=>!S.today.steps[s]);
   shell("Tappa completata",`<div class="card"><h2>${dayDone()?"Sessione completata!":"Tappa completata"}</h2><div class="ex">${html}</div>
    ${skill?`<p class="q meta">Com'era la difficoltà?</p><div class="chips" id="fb"><button data-v="95">Troppo facile</button><button data-v="70">Giusta</button><button data-v="40">Troppo difficile</button></div>`:""}
-   <div class="row">${next?`<button class="primary" id="nx">Avanti: ${next[1]}</button>`:""}<button id="hm">Torna al passaporto</button></div></div>`,k);
+   <div class="row">${next?`<button class="primary" id="nx">Avanti: ${next[1]}</button>`:""}<button id="hm" class="${next?"":"primary"}">${next?"Torna al passaporto":"Timbra il passaporto"}</button></div></div>`,k);
   if(skill)$$("#fb button").forEach(b=>b.onclick=()=>{const v=+b.dataset.v;$("#fb").innerHTML=`<span class="meta">Grazie, ne terrò conto.</span>`;if(v!==70){const m=adapt(skill,v);if(m)toast(m)}});
   if(next)$("#nx").onclick=()=>runStep(next[0]);
   $("#hm").onclick=home;
 }
 
+/* ---------- map ---------- */
+function mapView(){
+  const cur=currentCity();
+  shell("Giro del mondo",`<h2>Il tuo giro del mondo</h2><p class="ex">Ogni città ha 6 scene: ascolti e conversazioni. Le città si sbloccano con il tuo livello o completando quella prima.</p>
+  <div class="cities q">${C.missions.map(m=>{const n=(S.city[m.id]||[]).length,tot=cityScenes(m).length,ul=unlocked(m);return `<button class="city ${ul?"":"lock"} ${m.id===cur.id?"cur":""}" data-c="${m.id}"><div class="sky">${skyline(m,110)}</div><div class="cb"><b>${esc(m.name)}</b><span class="meta">${esc(m.country)} · ${LV[m.lv]}</span><div class="dots">${Array.from({length:tot},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>${cityDone(m)?`<span class="tag">Timbrata</span>`:!ul?`<span class="tag">Bloccata</span>`:m.id===cur.id?`<span class="tag">In corso</span>`:""}</div></button>`}).join("")}</div>`);
+  $$(".city").forEach(b=>b.onclick=()=>cityView(b.dataset.c));
+}
+function cityView(id){
+  const c=cityById(id);const ul=unlocked(c);const done=S.city[c.id]||[];
+  shell(c.name,`<div class="card"><div class="sky big">${skyline(c,160)}</div><h2 class="q">${esc(c.name)} <span class="meta">${LV[c.lv]}</span></h2><p class="ex">${esc(c.intro)}</p>
+  ${ul?"":`<p class="hint">Si sblocca quando arrivi al livello ${LV[c.lv]} o completi la città precedente.</p>`}
+  <div class="q">${cityScenes(c).map((s,j)=>{const x=s.t==="listen"?C.listen[s.i]:C.talks[s.i];return `<div class="fix scene"><div><b>${j+1}. ${esc(x.title)}</b><p class="meta">${s.t==="listen"?"Ascolto":"Conversazione"}${done.includes(j)?" · fatta ✓":""}</p></div>${ul?`<button data-j="${j}">${done.includes(j)?"Rifai":"Gioca"}</button>`:""}</div>`}).join("")}</div>
+  <div class="row">${ul&&!cityDone(c)&&S.cur!==c.id?`<button class="primary" id="setc">Rendila la mia meta attuale</button>`:""}<button id="bk">← Mappa</button></div></div>`);
+  $("#bk").onclick=mapView;
+  if($("#setc"))$("#setc").onclick=()=>{S.cur=c.id;save();toast("Nuova meta: "+c.name);home()};
+  $$("[data-j]").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;const s=cityScenes(c)[j];R={};if(s.t==="listen"){const d=prepListen(C.listen[s.i],c.accent);d.city=c.name;R.scene={cid:c.id,j};playListen(d,true)}else{guidedStart(false,s.i,{cid:c.id,j})}});
+}
+
 /* ---------- placement ---------- */
 function intro(){
-  app.innerHTML=`<section class="band top"><div class="wrap"><h1>Il tuo passaporto per l'inglese</h1><p class="sub">Prima di partire capiamo il tuo livello: parole, ascolto e parlato. Ci vogliono circa 8 minuti. Non c'è niente da sbagliare: serve solo a darti esercizi né troppo facili né troppo difficili.</p></div></section>
-  <section class="band"><div class="wrap"><div class="pass"><div class="main"><div class="route">${[["Parole","15 domande"],["Ascolto","4 frasi"],["Parlato","4 frasi"],["Visto","il tuo livello"]].map((s,i)=>`<div class="stop"><div class="dot">${i+1}</div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div>
+  app.innerHTML=`<section class="band top"><div class="wrap"><h1>Il tuo passaporto per l'inglese</h1><p class="sub">Prima di partire capiamo il tuo livello: parole, ascolto e parlato. Da qui nasce tutto: la città da cui parti, le parole che impari, i dialoghi e le conversazioni. Ci vogliono circa 8 minuti.</p></div></section>
+  <section class="band"><div class="wrap"><div class="pass"><div class="main"><div class="route">${[["Parole","15 domande"],["Ascolto","4 frasi"],["Parlato","4 frasi"],["Visto","la tua partenza"]].map((s,i)=>`<div class="stop"><div class="dot">${i+1}</div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div>
   <div class="stub"><button class="primary" id="go">Inizia il test</button><button class="link" id="skip">Salta, parto da A2</button><button class="link" id="imp">Ho un backup da importare</button></div></div></div></section>`;
   $("#go").onclick=()=>{R={i:0,score:[0,0,0,0,0],qs:VQ.map(q=>({lv:q[0],w:q[1],right:q[2][0],opts:shuffle(q[2])}))};testVocab()};
-  $("#skip").onclick=()=>{S.placed=true;save();home()};
+  $("#skip").onclick=()=>{S.placed=true;S.cur="";save();home()};
   $("#imp").onclick=settings;
 }
 function testVocab(){
@@ -237,30 +436,39 @@ function testSpeak(){
 }
 function testDone(sp){
   sp=Math.min(sp,Math.max(R.vocab,R.listen));
-  S.lv={vocab:R.vocab,listen:R.listen,speak:sp};S.placed=true;save();
-  shell("Il tuo visto",`<div class="card"><h2>Ecco il tuo punto di partenza</h2><div class="visas q">${Object.keys(SK).map(k=>`<div class="visa" style="border-color:var(--pass);color:var(--ink)"><b>${LV[S.lv[k]]}</b><span style="color:var(--mute)">${SK[k]}</span></div>`).join("")}</div><p class="meta q">I livelli si aggiornano da soli mentre ti alleni: salgono quando va tutto liscio, scendono se fai fatica.</p><div class="row"><button class="primary" id="go">Inizia la prima sessione</button></div></div>`);
+  S.lv={vocab:R.vocab,listen:R.listen,speak:sp};S.placed=true;S.cur="";save();
+  const c=currentCity();
+  shell("Il tuo visto",`<div class="card"><h2>Ecco il tuo punto di partenza</h2><div class="visas q">${Object.keys(SK).map(k=>`<div class="visa" style="border-color:var(--pass);color:var(--ink)"><b>${LV[S.lv[k]]}</b><span style="color:var(--mute)">${SK[k]}</span></div>`).join("")}</div>
+  <div class="sky big q">${skyline(c,150)}</div><h3 class="q">Si parte da ${esc(c.name)}</h3><p class="ex">${esc(c.intro)}</p>
+  <p class="meta q">Parole, dialoghi e conversazioni sono scelti in base a questi livelli, che si aggiornano da soli: salgono quando va tutto liscio, scendono se fai fatica.</p><div class="row"><button class="primary" id="go">Inizia la prima sessione</button></div></div>`);
   $("#go").onclick=()=>{ensureToday();runStep("review")};
 }
 
-/* ---------- step 1: review ---------- */
+/* ---------- step 1: review (+ mistakes) ---------- */
 function stepReview(){
   ensureToday();const q=dueWords().slice(0,25);
-  if(!q.length){S.today.scores.review=null;return finishStep("review",`<p>Nessuna parola da ripassare oggi${S.words.length?": la tua memoria è in pari":". Le parole nuove di oggi torneranno qui domani"}.</p>`)}
+  if(!q.length){R={};return reviewMistakes(null)}
   R={q:q.map(w=>w.w),i:0,ok:0,n:0,again:new Set()};reviewCard();
 }
+function reviewMistakes(sc){
+  const items=drillQueue(3);const okW=R.ok,nW=R.n;
+  const fin=extra=>{S.today.scores.review=sc;save();finishStep("review",(sc==null?`<p>Nessuna parola da ripassare oggi${S.words.length?": la tua memoria è in pari":". Le parole nuove di oggi torneranno qui domani"}.</p>`:`<p>Hai ricordato bene <b>${Math.round(okW)}</b> parole su ${nW} (${sc}%). Quelle difficili torneranno presto, quelle facili più avanti.</p>`)+(extra||""))};
+  if(!items.length)return fin();
+  drillRun(items,(ok,n)=>fin(`<p>Dal quaderno degli errori: ${ok} su ${n} giuste.</p>`),"Ripasso","review");
+}
 function reviewCard(){
-  if(R.i>=R.q.length){const sc=R.n?Math.round(R.ok/R.n*100):100;S.today.scores.review=sc;save();return finishStep("review",`<p>Hai ricordato bene <b>${Math.round(R.ok)}</b> parole su ${R.n} (${sc}%). Quelle difficili torneranno presto, quelle facili più avanti.</p>`)}
+  if(R.i>=R.q.length){const sc=R.n?Math.round(R.ok/R.n*100):100;return reviewMistakes(sc)}
   const w=S.words.find(x=>x.w===R.q[R.i]);if(!w){R.i++;return reviewCard()}
   const rev=Math.random()<.35&&w.box>=2;
   shell("Ripasso",`<div class="card"><p class="meta">${R.i+1} di ${R.q.length}${R.again.has(w.w)?" · di nuovo":""}${rev?" · come si dice in inglese?":""}</p><div class="word">${esc(rev?w.it:w.w)}</div>${rev?"":`<div class="row"><button class="ghost" id="hear">Ascolta</button></div>`}
    <div id="back" hidden>${rev?`<p class="tr">${esc(w.w)}</p>`:`<p class="tr">${esc(w.it)}</p>`}<p class="ex">${esc(w.ex)}</p><p class="exit">${esc(w.exIt)}</p><div class="row"><button class="ghost" id="hear2">Ascolta la frase</button></div></div>
    <div class="row" id="front"><button class="primary" id="show">Mostra</button></div>
    <div class="row" id="grade" hidden><button class="bad" data-g="0">Non la sapevo</button><button class="mid" data-g="1">Più o meno</button><button class="good" data-g="2">La sapevo</button></div></div>`,"review");
-  $("#hear")&&($("#hear").onclick=()=>say(w.w));$("#hear2").onclick=()=>say(w.ex);
+  if($("#hear"))$("#hear").onclick=()=>say(w.w);$("#hear2").onclick=()=>say(w.ex);
   $("#show").onclick=()=>{$("#back").hidden=false;$("#front").hidden=true;$("#grade").hidden=false;if(rev)say(w.w)};
   $$("#grade button").forEach(b=>b.onclick=()=>{const g=+b.dataset.g;
     if(!R.again.has(w.w)){R.n++;R.ok+=g===2?1:g===1?.5:0;
-      if(g===2){w.box=Math.min(6,w.box+1);w.due=addDays(today(),INT[w.box])}else if(g===1){w.due=addDays(today(),1)}else{w.box=0;w.due=addDays(today(),1)}
+      if(g===2){w.box=Math.min(6,w.box+1);w.due=addDays(today(),INT[w.box]);addXP(3)}else if(g===1){w.due=addDays(today(),1);addXP(1)}else{w.box=0;w.due=addDays(today(),1);addMistake("word",w.w,w.it,"ripasso")}
       if(g===0){R.again.add(w.w);R.q.push(w.w)}save()}
     R.i++;reviewCard()});
 }
@@ -289,83 +497,110 @@ function newCard(){
 function newQuiz(){
   const ws=S.today.newWords,fr=ws.filter(w=>!R.known.includes(w.w));
   if(fr.length<2)return newDone(null,fr);
-  R.qq=shuffle(fr);R.qi=0;R.qok=0;quizQ();
-  function quizQ(){
+  R.qq=shuffle(fr);R.qi=0;R.qok=0;
+  const quizQ=()=>{
     if(R.qi>=R.qq.length)return newDone(Math.round(R.qok/R.qq.length*100),fr);
     const w=R.qq[R.qi];const others=shuffle(ws.filter(x=>x!==w).map(x=>x.it));const opts=shuffle([w.it,...others.slice(0,3)]);
     shell("Verifica veloce",`<div class="card"><p class="meta">Verifica ${R.qi+1} di ${R.qq.length} · Cosa significa?</p><div class="word">${esc(w.w)}</div><div class="opts">${opts.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join("")}</div></div>`,"new");
-    $$(".opts button").forEach(b=>b.onclick=()=>{const ok=opts[+b.dataset.i]===w.it;if(ok)R.qok++;b.classList.add(ok?"right":"wrong");if(!ok)$$(".opts button").find(x=>opts[+x.dataset.i]===w.it)?.classList.add("right");$$(".opts button").forEach(x=>x.disabled=true);setTimeout(()=>{R.qi++;quizQ()},ok?600:1500)});
-  }
+    $$(".opts button").forEach(b=>b.onclick=()=>{const ok=opts[+b.dataset.i]===w.it;if(ok){R.qok++;addXP(3)}else addMistake("word",w.w,w.it,"parole nuove");b.classList.add(ok?"right":"wrong");if(!ok)$$(".opts button").find(x=>opts[+x.dataset.i]===w.it)?.classList.add("right");$$(".opts button").forEach(x=>x.disabled=true);setTimeout(()=>{R.qi++;quizQ()},ok?600:1500)});
+  };
+  quizQ();
 }
 function newDone(sc,fr){
   fr.forEach(addWord);R.known.forEach(k=>{if(!S.known.includes(k))S.known.push(k)});let msg="";
   if(R.known.length>=4&&S.lv.vocab<5){S.lv.vocab++;S.hist.vocab=[];msg=`Le conoscevi quasi tutte: livello Parole salito a ${LV[S.lv.vocab]}.`}
   else if(S.today.scores.review!=null)msg=adapt("vocab",S.today.scores.review);
-  save();
+  save();checkBadges();
   finishStep("new",`<p>${fr.length} parole nuove aggiunte al tuo ripasso${sc!=null?`, verifica al ${sc}%`:""}. Le rivedrai domani.</p>${msg?`<p class="q"><b>${esc(msg)}</b></p>`:""}`,"vocab");
 }
 
 /* ---------- step 3: listening ---------- */
-function prepListen(raw){return{title:String(raw.title||"Dialogo"),lines:(raw.lines||[]).filter(l=>l&&l[1]).map(l=>({s:l[0]==="B"?"B":"A",text:String(l[1])})),qs:(raw.qs||[]).slice(0,3).map(q=>{const o=(q[1]||[]).map(String);const opts=shuffle(o);return{q:String(q[0]||""),opts,a:opts.indexOf(o[0])}})}}
+function prepListen(raw,accent){return{title:String(raw.title||"Dialogo"),accent:accent||"",lines:(raw.lines||[]).filter(l=>l&&l[1]).map(l=>({s:l[0]==="B"?"B":"A",text:String(l[1])})),qs:(raw.qs||[]).slice(0,3).map(q=>{const o=(q[1]||[]).map(String);const opts=shuffle(o);return{q:String(q[0]||""),opts,a:opts.indexOf(o[0])}})}}
 async function stepListen(extra){
-  ensureToday();let data=extra?null:S.today.listen;
+  ensureToday();let data=extra?null:S.today.listen;let scene=extra?null:(S.today.listenScene||null);
   if(!data){
-    const lv=S.lv.listen;const unseen=C.listen.some((x,i)=>Math.abs(x.lv-clampLv(lv))<=0&&!S.seen.listen.includes(i));
-    if(aiOn()&&(!unseen||lv>4||(extra&&Math.random()<.5))){shell("Ascolto",loading(`Preparo un dialogo di livello ${LV[lv]}…`),extra?null:"listen");try{const r=await ask(P.listen());const d=prepListen(r);if(d.lines.length&&d.qs.length)data=d}catch(e){console.warn(e)}}
-    if(!data){const i=pickFrom(C.listen,"listen",lv);markSeen("listen",i);data=prepListen(C.listen[i])}
-    if(!extra){S.today.listen=data;save()}
+    const c=currentCity();const ns=extra?null:nextScene(c,"listen");
+    if(ns){data=prepListen(C.listen[ns.i],c.accent);data.city=c.name;scene={cid:c.id,j:ns.j}}
+    else{
+      const lv=S.lv.listen;const unseen=C.listen.some((x,i)=>x.lv===clampLv(lv)&&!S.seen.listen.includes(i));
+      if(aiOn()&&(!unseen||lv>4||(extra&&Math.random()<.5))){shell("Ascolto",loading(`Preparo un dialogo di livello ${LV[lv]}…`),extra?null:"listen");try{const r=await ask(P.listen());const d=prepListen(r,pick(["en-GB","en-US","en-AU","en-IE"]));if(d.lines.length&&d.qs.length)data=d}catch(e){console.warn(e)}}
+      if(!data){const i=pickFrom(C.listen,"listen",lv);markSeen("listen",i);data=prepListen(C.listen[i],pick(["en-GB","en-US","en-AU","en-IE","en-CA"]))}
+    }
+    if(!extra){S.today.listen=data;S.today.listenScene=scene;save()}
   }
-  R={d:data,ans:{},rate:1,extra,checked:false};listenView();
+  R={scene};playListen(data,extra);
 }
-function listenView(){
-  const d=R.d;
-  shell(R.extra?"Ascolto extra":"Ascolto",`<div class="card"><p class="meta">Livello ${LV[S.lv.listen]} · Ascolta il dialogo e rispondi</p><h2>${esc(d.title)}</h2>
+function playListen(d,extra){
+  R.d=d;R.ans={};R.rate=1;R.extra=extra;R.checked=false;
+  const acc={"en-GB":"britannico","en-US":"americano","en-AU":"australiano","en-IE":"irlandese","en-CA":"canadese","en-ZA":"sudafricano","en-NZ":"neozelandese"}[d.accent];
+  shell(extra?"Ascolto extra":"Ascolto",`<div class="card"><p class="meta">Livello ${LV[S.lv.listen]}${d.city?` · ${esc(d.city)}`:""}${acc?` · accento ${acc}`:""}</p><h2>${esc(d.title)}</h2>
    <div class="player q"><button class="play" id="pl" aria-label="Ascolta il dialogo">${ICON_PLAY}</button><div><div class="chips" id="rt"><button data-r="1" class="pick">Normale</button><button data-r="0.8">Più lento</button></div><p class="meta" style="margin-top:6px">Puoi riascoltarlo quante volte vuoi.</p></div></div>
    ${d.qs.map((q,i)=>`<div class="q"><h3>${i+1}. ${esc(q.q)}</h3><div class="opts" data-q="${i}">${q.opts.map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join("")}</div></div>`).join("")}
-   <div class="row"><button class="primary" id="chk" disabled>Controlla le risposte</button></div><div id="tr"></div></div>`,R.extra?null:"listen");
-  $("#pl").onclick=()=>sayLines(d.lines,R.rate);
+   <div class="row"><button class="primary" id="chk" disabled>Controlla le risposte</button></div><div id="tr"></div></div>`,extra?null:"listen");
+  $("#pl").onclick=()=>sayLines(d.lines,R.rate,d.accent);
   $$("#rt button").forEach(b=>b.onclick=()=>{R.rate=+b.dataset.r;$$("#rt button").forEach(x=>x.classList.toggle("pick",x===b))});
   $$(".opts[data-q] button").forEach(b=>b.onclick=()=>{if(R.checked)return;const qi=+b.parentNode.dataset.q;R.ans[qi]=+b.dataset.j;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("pick",x===b));$("#chk").disabled=Object.keys(R.ans).length<d.qs.length});
   $("#chk").onclick=()=>{
-    if(R.checked){stopVoice();if(R.extra)return home();const m=adapt("listen",R.sc);return finishStep("listen",`<p>Hai risposto bene a <b>${R.ok}</b> domande su ${d.qs.length}.</p>${m?`<p class="q"><b>${esc(m)}</b></p>`:""}`,"listen")}
+    if(R.checked){stopVoice();if(R.scene)sceneDone(R.scene.cid,R.scene.j);if(R.extra)return R.scene?(pendingCity?home():cityView(R.scene.cid)):home();const m=adapt("listen",R.sc);return finishStep("listen",`<p>Hai risposto bene a <b>${R.ok}</b> domande su ${d.qs.length}.</p>${m?`<p class="q"><b>${esc(m)}</b></p>`:""}`,"listen")}
     R.checked=true;R.ok=0;
     d.qs.forEach((q,i)=>{$$(`.opts[data-q="${i}"] button`).forEach(b=>{b.classList.remove("pick");const j=+b.dataset.j;if(j===q.a)b.classList.add("right");else if(j===R.ans[i])b.classList.add("wrong")});if(R.ans[i]===q.a)R.ok++});
-    R.sc=Math.round(R.ok/d.qs.length*100);
+    R.sc=Math.round(R.ok/d.qs.length*100);addXP(R.ok*5);if(R.ok===d.qs.length){S.stats.perfectListen++;save()}
     $("#tr").innerHTML=`<div class="q"><h3>Trascrizione</h3>${d.lines.map((l,i)=>`<p class="ex"><b>${l.s}:</b> ${esc(l.text)} <button class="link" data-l="${i}">ascolta</button></p>`).join("")}</div>`;
-    $$("[data-l]").forEach(b=>b.onclick=()=>say(d.lines[+b.dataset.l].text,R.rate));
-    $("#chk").textContent=R.extra?"Torna al passaporto":"Concludi la tappa";
+    $$("[data-l]").forEach(b=>b.onclick=()=>say(d.lines[+b.dataset.l].text,R.rate,d.accent));
+    $("#chk").textContent=R.extra?"Fatto":"Concludi la tappa";
   };
 }
 
-/* ---------- step 4: speaking = shadowing + conversation ---------- */
+/* ---------- dictation ---------- */
+function dictRun(counted,onDone,n){
+  const lv=clampLv(S.lv.listen);const pool=C.shadow[lv]||[];const items=shuffle(pool).slice(0,n||3);let k=0;const scores=[];
+  const next=()=>{
+    if(k>=items.length){const avg=Math.round(scores.reduce((a,b)=>a+b,0)/Math.max(1,scores.length));S.stats.dict+=items.length;save();checkBadges();if(onDone)return onDone(avg);
+      shell("Dettato",`<div class="card"><h2>Dettato: ${avg}%</h2><p class="ex">${avg>=80?"Orecchio finissimo!":"Riascolta le frasi sbagliate: è così che l'orecchio si allena."}</p><div class="row"><button class="primary" id="ag">Altre 3 frasi</button><button id="hm">Torna al passaporto</button></div></div>`);$("#ag").onclick=()=>dictRun(false);$("#hm").onclick=home;return}
+    const [en,it]=items[k];
+    shell(onDone?"5 minuti":"Dettato",`<div class="card"><p class="meta">Dettato · ${k+1} di ${items.length} · Scrivi esattamente ciò che senti</p><div class="player q"><button class="play" id="pl" aria-label="Ascolta">${ICON_PLAY}</button><button class="ghost" id="sl">Più lento</button></div><textarea id="dt" class="q" placeholder="Scrivi qui in inglese…" autocapitalize="sentences" autocorrect="off" spellcheck="false"></textarea><div id="fb"></div><div class="row"><button class="primary" id="chk">Controlla</button></div></div>`);
+    $("#pl").onclick=()=>say(en,.95);$("#sl").onclick=()=>say(en,.7);
+    $("#chk").onclick=()=>{if($("#chk").dataset.done){k++;return next()}const v=$("#dt").value.trim();if(!v)return toast("Ascolta e scrivi la frase.");const s=similarity(v,en);scores.push(s);const d=wordDiff(v,en);
+      if(s<70)addMistake("phrase",en,it,"dettato");else addXP(5);
+      $("#fb").innerHTML=`<div class="hint"><span class="sim">${s}%</span><p class="ex">${d.html}</p><p class="meta">${esc(it)}</p></div>`;$("#chk").textContent="Avanti";$("#chk").dataset.done="1"};
+  };
+  next();
+}
+
+/* ---------- step 4: speaking ---------- */
 function stepSpeak(){
-  ensureToday();
-  shell("Parlato",`<div class="card"><h2>Ultima tappa: parlare</h2><p class="ex">Prima ripeti 3 frasi per scaldare la voce, poi una conversazione.</p>
-  <div class="opts q"><button id="g">Conversazione guidata <span class="meta">· situazione con suggerimenti</span></button>${aiOn()?`<button id="a">Conversazione libera con AI <span class="meta">· risposte e correzioni su misura</span></button>`:""}</div>
+  ensureToday();const c=currentCity();const ns=nextScene(c,"talk");const t=ns?C.talks[ns.i]:null;
+  shell("Parlato",`<div class="card">${t?`<div class="sky">${skyline(c,110)}</div><p class="meta q">${esc(c.name)} · scena ${ns.j+1}</p><h2>${esc(t.title)}</h2>`:`<h2>Ultima tappa: parlare</h2>`}<p class="ex">Prima ripeti 3 frasi per scaldare la voce, poi la conversazione.</p>
+  <div class="opts q"><button id="g">Conversazione guidata <span class="meta">· con suggerimenti</span></button>${aiOn()?`<button id="a">Conversazione libera con AI <span class="meta">· risposte e correzioni su misura</span></button>`:""}</div>
   ${aiOn()?"":`<p class="meta q">Puoi attivare la conversazione libera con AI, gratis, dalle Impostazioni.</p>`}</div>`,"speak");
-  $("#g").onclick=()=>{R.mode="guided";shadowRun(true)};
-  if($("#a"))$("#a").onclick=()=>{R.mode="ai";shadowRun(true)};
+  $("#g").onclick=()=>{R={mode:"guided"};shadowRun(true)};
+  if($("#a"))$("#a").onclick=()=>{R={mode:"ai"};shadowRun(true)};
 }
 function shadowRun(counted){
   const lv=clampLv(S.lv.speak);const pool=C.shadow[lv]||[];
-  const mode=R.mode;R={mode,counted,items:shuffle(pool.map((x,i)=>i).filter(i=>!S.seen.shadow.includes(lv*100+i))).concat(shuffle(pool.map((x,i)=>i))).slice(0,3).map(i=>({i,en:pool[i][0],it:pool[i][1]})),k:0,scores:[]};
+  const mode=R.mode;const ids=pool.map((x,i)=>i);
+  R={mode,counted,items:[...new Set(shuffle(ids.filter(i=>!S.seen.shadow.includes(lv*100+i))).concat(shuffle(ids)))].slice(0,3).map(i=>({i,en:pool[i][0],it:pool[i][1]})),k:0,scores:[]};
   shadowCard();
 }
 function shadowCard(){
   const lv=clampLv(S.lv.speak);
   if(R.k>=R.items.length){const avg=Math.round(R.scores.reduce((a,b)=>a+b,0)/Math.max(1,R.scores.length));R.shadowAvg=avg;
-    if(!R.counted){shell("Ripeti dopo di me",`<div class="card"><h2>Pronuncia: ${avg}%</h2><p class="ex">${avg>=80?"Ottimo, suoni molto naturale.":avg>=55?"Bene! Riascolta le frasi e cura il ritmo.":"Continua così: rallenta e ripeti a pezzi."}</p><div class="row"><button class="primary" id="ag">Altre 3 frasi</button><button id="hm">Torna al passaporto</button></div></div>`);$("#ag").onclick=()=>shadowRun(false);$("#hm").onclick=home;return}
-    return R.mode==="ai"?talkStart(null,true):guidedStart(true)}
+    if(R.onDone)return R.onDone(avg);
+    if(!R.counted){shell("Ripeti dopo di me",`<div class="card"><h2>Pronuncia: ${avg}%</h2><p class="ex">${avg>=80?"Ottimo, suoni molto naturale.":avg>=55?"Bene! Riascolta le frasi e cura il ritmo.":"Continua così: rallenta e ripeti a pezzi."}</p><div class="row"><button class="primary" id="ag">Altre 3 frasi</button><button id="hm">Torna al passaporto</button></div></div>`);$("#ag").onclick=()=>{R={};shadowRun(false)};$("#hm").onclick=home;return}
+    const c=currentCity();const ns=nextScene(c,"talk");const scene=ns?{cid:c.id,j:ns.j}:null;
+    if(R.mode==="ai")return talkStart(ns?`${C.talks[ns.i].title} (scene set in ${c.name}); you are the ${C.talks[ns.i].role}`:null,true,scene);
+    return guidedStart(true,ns?ns.i:undefined,scene)}
   const it=R.items[R.k];
-  shell(R.counted?"Parlato":"Ripeti dopo di me",`<div class="card"><p class="meta">Frase ${R.k+1} di ${R.items.length} · Ascolta e ripeti</p><h2 class="q">${esc(it.en)}</h2><p class="exit">${esc(it.it)}</p>
-   <div class="row"><button class="ghost" id="h">Ascolta</button><button class="ghost" id="hs">Più lenta</button></div>${composer("Quello che dici apparirà qui")}
+  shell(R.counted?"Parlato":"Ripeti dopo di me",`<div class="card"><p class="meta">Frase ${R.k+1} di ${R.items.length} · Ascolta e ripeti</p><h2 class="q" id="tgt">${esc(it.en)}</h2><p class="exit">${esc(it.it)}</p>
+   <div class="row"><button class="ghost" id="h">Ascolta</button><button class="ghost" id="hs">Più lenta</button></div>${composer("Quello che dici apparirà qui")}${recorderHTML()}
    <div id="res"></div><div class="row"><button class="primary" id="chk">Controlla</button><button class="link" id="sk">Salta</button></div></div>`,R.counted?"speak":null);
-  $("#h").onclick=()=>say(it.en,.95);$("#hs").onclick=()=>say(it.en,.7);bindComposer(null);
+  $("#h").onclick=()=>say(it.en,.95);$("#hs").onclick=()=>say(it.en,.7);bindComposer(null);bindRecorder();
   $("#sk").onclick=()=>{stopMic();R.scores.push(40);R.k++;shadowCard()};
-  $("#chk").onclick=()=>{stopMic();const v=$("#say").value.trim();if(!v)return toast("Prima ripeti la frase a voce o scrivila.");
-    if($("#chk").dataset.done){R.k++;return shadowCard()}
-    const s=similarity(v,it.en);R.scores.push(s);S.seen.shadow.push(lv*100+it.i);if(S.seen.shadow.length>200)S.seen.shadow.shift();save();
-    $("#res").innerHTML=`<div class="hint"><span class="sim">${s}%</span> <span class="${s>=80?"ok-t":s>=55?"":"bad-t"}">${s>=80?"Perfetto!":s>=55?"Quasi, riascolta e riprova.":"Riascolta con calma e riprova."}</span></div>`;
+  $("#chk").onclick=()=>{stopMic();if($("#chk").dataset.done){R.k++;return shadowCard()}const v=$("#say").value.trim();if(!v)return toast("Prima ripeti la frase a voce o scrivila.");
+    const s=similarity(v,it.en);R.scores.push(s);S.seen.shadow.push(lv*100+it.i);if(S.seen.shadow.length>200)S.seen.shadow.shift();if(s<60)addMistake("phrase",it.en,it.it,"pronuncia");else addXP(s>=85?6:3);save();
+    const d=wordDiff(v,it.en);$("#tgt").innerHTML=d.html;
+    $("#res").innerHTML=`<div class="hint"><span class="sim">${s}%</span> <span class="${s>=80?"ok-t":s>=55?"":"bad-t"}">${s>=80?"Perfetto!":s>=55?"Quasi! Le parole in rosso non sono state capite.":"Riascolta con calma: le parole in rosso non sono state capite."}</span>${d.miss.length?`<p class="meta" style="margin-top:8px">Tocca una parola per sentirla da sola:</p><div class="chips">${d.miss.slice(0,6).map(w=>`<button data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>`:""}</div>`;
+    $$("[data-w]").forEach(b=>b.onclick=()=>say(b.dataset.w,.75));
     $("#chk").textContent="Avanti";$("#chk").dataset.done="1"};
 }
 function speakDone(convScore,html){
@@ -375,11 +610,11 @@ function speakDone(convScore,html){
 }
 
 /* guided conversation (no AI) */
-function guidedStart(counted,idx){
+function guidedStart(counted,idx,scene){
   const lv=S.lv.speak;const i=idx??pickFrom(C.talks,"talk",lv);markSeen("talk",i);
-  const shadowAvg=R.shadowAvg;
-  R={t:C.talks[i],k:0,scores:[],tries:0,counted,shadowAvg,log:[]};
-  guidedView();say(R.t.turns[0].bot);
+  const shadowAvg=R.shadowAvg;const c=scene?cityById(scene.cid):null;
+  R={t:C.talks[i],k:0,scores:[],tries:0,counted,shadowAvg,log:[],scene,accent:c?.accent||""};
+  guidedView();say(R.t.turns[0].bot,null,R.accent);
 }
 function guidedView(fb){
   const t=R.t,tu=t.turns[R.k];
@@ -387,22 +622,23 @@ function guidedView(fb){
    <div class="chat">${R.log.map(x=>`<div class="msg ${x.c?"c":"u"}">${esc(x.t)}</div>`).join("")}<div class="msg c">${esc(tu.bot)}<br><button class="say" id="rb">Riascolta</button></div></div>
    <div class="hint"><b>Tocca a te:</b> ${esc(tu.hint)}</div>${composer("Rispondi in inglese…")}<div id="fb">${fb||""}</div>
    <div class="row"><button class="primary" id="send">Invia</button><button class="link" id="help">Mostrami un esempio</button></div></div>`,R.counted?"speak":null);
-  $("#rb").onclick=()=>say(tu.bot);bindComposer(()=>$("#send").click());
+  $("#rb").onclick=()=>say(tu.bot,null,R.accent);bindComposer(()=>$("#send").click());
   $("#help").onclick=()=>{$("#fb").innerHTML=`<div class="hint">Per esempio: <b>${esc(tu.model)}</b> <button class="link" id="hm2">ascolta</button></div>`;$("#hm2").onclick=()=>say(tu.model);R.helped=true};
   $("#send").onclick=()=>{stopMic();const v=$("#say").value.trim();if(!v)return toast("Rispondi a voce o per iscritto.");
     const {sc,miss}=keyScore(v,tu.keys);
     if(sc<1&&R.tries<1){R.tries++;return guidedView(`<div class="hint"><span class="bad-t">Quasi!</span> Prova a includere: <b>${miss.map(esc).join(", ")}</b>. Esempio: <i>${esc(tu.model)}</i></div>`)}
-    R.scores.push(Math.round(sc*100*(R.helped?.8:1)));R.tries=0;R.helped=false;
-    R.log.push({c:1,t:tu.bot},{c:0,t:v});R.k++;
+    const pts=Math.round(sc*100*(R.helped?.8:1));R.scores.push(pts);if(pts<70)addMistake("phrase",tu.model,tu.hint,"conversazione");else addXP(pts>=100?8:4);
+    R.tries=0;R.helped=false;R.log.push({c:1,t:tu.bot},{c:0,t:v});R.k++;
     if(R.k>=t.turns.length)return guidedEnd();
-    guidedView(sc>=1?`<div class="hint ok-t">Perfetto!</div>`:`<div class="hint">Si poteva dire: <b>${esc(tu.model)}</b></div>`);say(t.turns[R.k].bot)};
+    guidedView(sc>=1?`<div class="hint ok-t">Perfetto!</div>`:`<div class="hint">Si poteva dire: <b>${esc(tu.model)}</b></div>`);say(t.turns[R.k].bot,null,R.accent)};
 }
 function guidedEnd(){
-  const t=R.t;const sc=Math.round(R.scores.reduce((a,b)=>a+b,0)/R.scores.length);say(t.end);
+  const t=R.t;const sc=Math.round(R.scores.reduce((a,b)=>a+b,0)/R.scores.length);say(t.end,null,R.accent);
+  if(R.scene)sceneDone(R.scene.cid,R.scene.j);
   const html=`<div class="hint"><i>${esc(t.end)}</i></div><h3 class="q">Le frasi modello di questa scena</h3>${t.turns.map((u,i)=>`<div class="fix"><p><b>${esc(u.model)}</b></p><div class="chips"><button data-h="${i}">Ascolta</button><button data-a="${i}">Aggiungi al ripasso</button></div></div>`).join("")}`;
   const bind=()=>{$$("[data-h]").forEach(b=>b.onclick=()=>say(t.turns[+b.dataset.h].model));$$("[data-a]").forEach(b=>b.onclick=()=>{const u=t.turns[+b.dataset.a];if(addWord({w:u.model,it:u.hint,ex:u.model,exIt:u.hint}))save();b.textContent="Aggiunta ✓";b.disabled=true})};
   if(R.counted){speakDone(sc,html);bind()}
-  else{shell("Conversazione guidata",`<div class="card"><h2>Scena completata: ${sc}%</h2>${html}<div class="row"><button class="primary" id="again">Un'altra conversazione</button><button id="hm">Torna al passaporto</button></div></div>`);bind();$("#again").onclick=talkMenu;$("#hm").onclick=home}
+  else{const sc2=R.scene;shell("Conversazione guidata",`<div class="card"><h2>Scena completata: ${sc}%</h2>${html}<div class="row"><button class="primary" id="again">${sc2?"Torna alla città":"Un'altra conversazione"}</button><button id="hm">Torna al passaporto</button></div></div>`);bind();$("#again").onclick=()=>sc2&&!pendingCity?cityView(sc2.cid):sc2?home():talkMenu();$("#hm").onclick=home}
 }
 
 /* AI conversation */
@@ -411,19 +647,20 @@ function talkMenu(){
   shell("Conversazione",`<div class="card"><h2>Dove andiamo oggi?</h2><p class="meta">Questa conversazione non cambia i tuoi livelli.</p>
   ${aiOn()?`<h3 class="q">Con AI, risposte libere</h3><div class="opts">${SCEN.map((s,i)=>`<button data-i="${i}">${esc(s[0])}</button>`).join("")}</div><h3 class="q">Oppure una situazione tua</h3><input id="own" placeholder="Es. compro un biglietto per un concerto a Dublino"><div class="row"><button class="primary" id="ownb">Inizia</button></div>`:`<p class="hint">Per conversare liberamente attiva la modalità AI gratuita nelle Impostazioni. <button class="link" id="toset">Vai alle impostazioni</button></p>`}
   <h3 class="q">Conversazioni guidate</h3><div class="opts">${C.talks.map((t,i)=>`<button data-g="${i}">${esc(t.title)} <span class="meta">· ${LV[t.lv]}${S.seen.talk.includes(i)?" · già fatta":""}</span></button>`).join("")}</div></div>`);
-  $$("[data-i]").forEach(b=>b.onclick=()=>talkStart(SCEN[+b.dataset.i][1],false));
-  $$("[data-g]").forEach(b=>b.onclick=()=>guidedStart(false,+b.dataset.g));
-  if($("#ownb"))$("#ownb").onclick=()=>{const v=$("#own").value.trim();if(v)talkStart(v,false)};
+  $$("[data-i]").forEach(b=>b.onclick=()=>{R={};talkStart(SCEN[+b.dataset.i][1],false)});
+  $$("[data-g]").forEach(b=>b.onclick=()=>{R={};guidedStart(false,+b.dataset.g)});
+  if($("#ownb"))$("#ownb").onclick=()=>{const v=$("#own").value.trim();if(v){R={};talkStart(v,false)}};
   if($("#toset"))$("#toset").onclick=settings;
 }
-async function talkStart(sc,counted){
+async function talkStart(sc,counted,scene){
   ensureToday();sc=sc||pick(SCEN)[1];const lv=S.lv.speak;const shadowAvg=R.shadowAvg;
   shell("Parlato",loading("Preparo la scena…"),counted?"speak":null);
   let r;try{r=await ask(P.start(sc,lv))}catch(e){
-    if(counted){toast(aiErr(e)+" Passo alla conversazione guidata.");R.shadowAvg=shadowAvg;return guidedStart(true)}
-    return aiFail(e,()=>talkStart(sc,counted))}
-  R={m:{sc,lv,role:String(r.role_it||"l'altra persona"),title:String(r.title_it||"Role-play"),goal:String(r.goal_it||"")},tr:[{c:1,t:String(r.line||"Hello!")}],turns:0,max:5,counted,busy:false,shadowAvg};
-  talkView();say(R.tr[0].t);
+    if(counted){toast(aiErr(e)+" Passo alla conversazione guidata.");R.shadowAvg=shadowAvg;const c=currentCity();const ns=nextScene(c,"talk");return guidedStart(true,ns?ns.i:undefined,scene)}
+    return aiFail(e,()=>talkStart(sc,counted,scene))}
+  const c=scene?cityById(scene.cid):null;
+  R={m:{sc,lv,role:String(r.role_it||"l'altra persona"),title:String(r.title_it||"Role-play"),goal:String(r.goal_it||"")},tr:[{c:1,t:String(r.line||"Hello!")}],turns:0,max:5,counted,busy:false,shadowAvg,scene,accent:c?.accent||""};
+  talkView();say(R.tr[0].t,null,R.accent);
 }
 function aiFail(e,retry){shell("Un attimo",`<div class="card"><h3>Qualcosa non è andato</h3><p class="ex">${esc(aiErr(e))}</p><div class="row"><button class="primary" id="retry">Riprova</button><button id="hm">Torna al passaporto</button></div></div>`);$("#retry").onclick=retry;$("#hm").onclick=home}
 const transcript=()=>R.tr.map(x=>(x.c?"PARTNER: ":"LEARNER: ")+x.t).join("\n");
@@ -431,11 +668,11 @@ function talkView(){
   shell("Parlato",`<div class="card"><p class="meta">Livello ${LV[R.m.lv]} · Battuta ${Math.min(R.turns+1,R.max)} di ${R.max}</p><h2>${esc(R.m.title)}</h2><p class="ex">Io sono: ${esc(R.m.role)}. <b>${esc(R.m.goal)}</b></p>
    <div class="chat" id="chat">${R.tr.map((x,i)=>`<div class="msg ${x.c?"c":"u"}">${esc(x.t)}${x.c?`<br><button class="say" data-i="${i}">Riascolta</button>`:""}</div>`).join("")}${R.busy?`<div class="msg c meta">…</div>`:""}</div>
    ${R.turns<R.max&&!R.ended?composer("Rispondi in inglese…")+`<div class="row"><button class="primary send" id="send" ${R.busy?"disabled":""}>Invia</button><button id="end" ${R.busy||R.turns<1?"disabled":""}>Ho finito, correggimi</button></div>`:`<div class="row"><button class="primary" id="end">Vedi le correzioni</button></div>`}</div>`,R.counted?"speak":null);
-  $$(".say").forEach(b=>b.onclick=()=>say(R.tr[+b.dataset.i].t));
+  $$(".say").forEach(b=>b.onclick=()=>say(R.tr[+b.dataset.i].t,null,R.accent));
   const send=async()=>{const ta=$("#say");const v=ta?.value.trim();if(!v||R.busy)return;stopMic();
     R.tr.push({c:0,t:v});R.turns++;R.busy=true;talkView();
     try{const r=await ask(P.turn(R.m,transcript(),R.turns>=R.max));R.tr.push({c:1,t:String(r.line||"")});if(R.turns>=R.max)R.ended=true}catch(e){toast(aiErr(e));R.tr.pop();R.turns--}
-    R.busy=false;talkView();const last=R.tr[R.tr.length-1];if(last.c)say(last.t)};
+    R.busy=false;talkView();const last=R.tr[R.tr.length-1];if(last.c)say(last.t,null,R.accent)};
   if($("#send"))$("#send").onclick=send;bindComposer(send);
   $("#end").onclick=talkFeedback;
   $("#chat").lastElementChild?.scrollIntoView({block:"nearest"});
@@ -445,21 +682,43 @@ async function talkFeedback(){
   shell("Parlato",loading("Rileggo quello che hai detto…"),R.counted?"speak":null);
   let r;try{r=await ask(P.feedback(R.m,transcript()))}catch(e){return aiFail(e,talkFeedback)}
   const sc=Math.max(0,Math.min(100,Math.round(+r.score||0)));const cor=(r.corrections||[]).slice(0,4),ph=(r.phrases||[]).slice(0,3);
+  cor.forEach(c=>addMistake("phrase",c.better,c.why_it,"conversazione AI"));S.stats.aiTalks++;addXP(30);if(R.scene)sceneDone(R.scene.cid,R.scene.j);save();checkBadges();
   R.ph=ph;
   const html=`<div class="player q"><div class="score">${sc}</div><p class="ex" style="margin:0">${esc(r.summary_it||"")}</p></div>
-   ${cor.length?`<h3 class="q">Come dirlo meglio</h3>${cor.map(c=>`<div class="fix"><p><s>${esc(c.you)}</s></p><p><b>${esc(c.better)}</b></p><p class="meta">${esc(c.why_it)}</p></div>`).join("")}`:`<p class="q">Nessun errore da segnalare, ottimo!</p>`}
+   ${cor.length?`<h3 class="q">Come dirlo meglio</h3><p class="meta">Le ho aggiunte al tuo quaderno degli errori.</p>${cor.map(c=>`<div class="fix"><p><s>${esc(c.you)}</s></p><p><b>${esc(c.better)}</b></p><p class="meta">${esc(c.why_it)}</p></div>`).join("")}`:`<p class="q">Nessun errore da segnalare, ottimo!</p>`}
    ${ph.length?`<h3 class="q">Frasi utili per questa situazione</h3>${ph.map((p,i)=>`<div class="fix"><p><b>${esc(p.en)}</b> · <span class="meta">${esc(p.it)}</span></p><div class="chips"><button data-h="${i}">Ascolta</button><button data-a="${i}">Aggiungi al ripasso</button></div></div>`).join("")}`:""}`;
   const bind=()=>{$$("[data-h]").forEach(b=>b.onclick=()=>say(R.ph[+b.dataset.h].en));$$("[data-a]").forEach(b=>b.onclick=()=>{const p=R.ph[+b.dataset.a];if(addWord({w:p.en,it:p.it,ex:p.en,exIt:p.it}))save();b.textContent="Aggiunta ✓";b.disabled=true})};
   if(R.counted){speakDone(sc,html);bind()}
   else{shell("Conversazione",`<div class="card"><h2>Com'è andata</h2><div class="ex">${html}</div><div class="row"><button class="primary" id="again">Un'altra conversazione</button><button id="hm">Torna al passaporto</button></div></div>`);bind();$("#again").onclick=talkMenu;$("#hm").onclick=home}
 }
 
+/* ---------- 5-minute mode ---------- */
+function quickRun(){
+  ensureToday();
+  const due=dueWords().slice(0,4);const mist=drillQueue(3);
+  const afterReview=()=>dictRun(true,dsc=>{const lv=clampLv(S.lv.speak);const pool=C.shadow[lv]||[];const i=Math.floor(Math.random()*pool.length);R={mode:"quick",counted:false,items:[{i,en:pool[i][0],it:pool[i][1]}],k:0,scores:[],onDone:ssc=>quickDone(dsc,ssc)};shadowCard()},1);
+  const doMist=()=>mist.length?drillRun(mist,()=>afterReview(),"5 minuti"):afterReview();
+  if(!due.length)return doMist();
+  let k=0;const card=()=>{if(k>=due.length)return doMist();const w=due[k];
+    shell("5 minuti",`<div class="card"><p class="meta">5 minuti · parola ${k+1} di ${due.length}</p><div class="word">${esc(w.w)}</div><div id="back" hidden><p class="tr">${esc(w.it)}</p><p class="ex">${esc(w.ex)}</p></div><div class="row" id="front"><button class="primary" id="show">Mostra</button></div><div class="row" id="grade" hidden><button class="bad" data-g="0">Non la sapevo</button><button class="good" data-g="2">La sapevo</button></div></div>`);
+    $("#show").onclick=()=>{$("#back").hidden=false;$("#front").hidden=true;$("#grade").hidden=false;say(w.w)};
+    $$("#grade button").forEach(b=>b.onclick=()=>{const g=+b.dataset.g;if(g===2){w.box=Math.min(6,w.box+1);w.due=addDays(today(),INT[w.box]);addXP(3)}else{w.box=0;w.due=addDays(today(),1);addMistake("word",w.w,w.it,"ripasso")}save();k++;card()})};
+  card();
+}
+function quickDone(dsc,ssc){
+  const was=dayDone();const d=S.days[today()]||{};S.days[today()]={...d,done:true,quick:true,n:d.n||0};save();addXP(15);
+  if(!was)dayComplete();
+  shell("5 minuti",`<div class="card"><h2>5 minuti fatti!</h2><p class="ex">Dettato ${dsc}%, pronuncia ${ssc}%. La tua serie è salva. Domani, se hai tempo, fai la sessione completa per avanzare nella tua città.</p><div class="row"><button class="primary" id="hm">Timbra il passaporto</button></div></div>`);
+  $("#hm").onclick=home;
+}
+
 /* ---------- progress ---------- */
 function progress(){
-  const strong=S.words.filter(w=>w.box>=3).length,due=dueWords().length,done=Object.values(S.days).filter(d=>d.done).length;
+  const strong=S.words.filter(w=>w.box>=3).length,done=Object.values(S.days).filter(d=>d.done).length,rk=rankOf(S.xp);
   shell("Progressi",`<div class="card"><h2>Il tuo viaggio finora</h2>
-   <div class="stats q"><div><p class="big-n">${done}</p><p class="meta">giorni completati</p></div><div><p class="big-n">${S.words.length}</p><p class="meta">parole nel ripasso</p></div><div><p class="big-n">${strong}</p><p class="meta">parole consolidate</p></div><div><p class="big-n">${due}</p><p class="meta">da ripassare oggi</p></div></div>
+   <div class="stats q"><div><p class="big-n">${S.xp}</p><p class="meta">punti · ${esc(rk.name)}</p></div><div><p class="big-n">${done}</p><p class="meta">giorni completati</p></div><div><p class="big-n">${S.words.length}</p><p class="meta">parole nel ripasso</p></div><div><p class="big-n">${strong}</p><p class="meta">consolidate</p></div><div><p class="big-n">${S.stats.cities}</p><p class="meta">città timbrate</p></div></div>
    ${Object.keys(SK).map(k=>`<div class="q"><h3>${SK[k]} · ${LV[S.lv[k]]}</h3><div class="lvbar">${LV.map((_,i)=>`<i class="${i<=S.lv[k]?"on":""}"></i>`).join("")}</div><div class="lvl">${LV.map(l=>`<span>${l}</span>`).join("")}</div></div>`).join("")}
+   <h3 class="q">Medaglie</h3><div class="badges">${BADGES.map(([id,name,desc])=>`<div class="badge ${S.badges[id]?"on":""}"><b>${esc(name)}</b><span>${esc(desc)}</span></div>`).join("")}</div>
    <h3 class="q">Le tue parole</h3><input id="find" class="q" placeholder="Cerca una parola"><div class="wl q" id="wl"></div>
    <div class="row"><button id="retest">Rifai il test di livello</button><button id="hm">Torna al passaporto</button></div></div>`);
   const draw=()=>{const f=$("#find").value.trim().toLowerCase();const ws=S.words.filter(w=>!f||w.w.toLowerCase().includes(f)||w.it.toLowerCase().includes(f)).slice().reverse().slice(0,300);$("#wl").innerHTML=ws.length?ws.map(w=>`<div><b>${esc(w.w)}</b> <span>${esc(w.it)}</span></div><span>${w.box>=3?"consolidata":"ripasso "+esc(w.due.slice(8)+"/"+w.due.slice(5,7))}</span>`).join(""):`<p class="meta">Ancora nessuna parola: arriveranno con la prima sessione.</p>`};
@@ -476,7 +735,7 @@ function settings(){
    <p class="meta">La chiave resta solo su questo dispositivo. Nel piano gratuito Google può usare i testi inviati per migliorare i suoi servizi: non scrivere dati personali nelle conversazioni.</p>
    <div class="field"><label for="k">Chiave Gemini</label><input id="k" type="password" autocomplete="off" value="${esc(S.set.key)}" placeholder="AIza…"></div>
    <div class="row"><button class="primary" id="ks">Salva e prova</button>${S.set.key?`<button id="kd">Rimuovi chiave</button>`:""}</div><p class="meta" id="kr"></p>
-   <h3 class="q">Voce inglese</h3>
+   <h3 class="q">Voce inglese</h3><p class="meta">Negli ascolti delle città l'app usa, se il telefono le ha, voci con l'accento del posto.</p>
    <div class="field"><select id="vs">${voices.length?[...voices].sort((a,b)=>rank(b)-rank(a)).map(x=>`<option value="${esc(x.name)}" ${v&&x.name===v.name?"selected":""}>${esc(x.name)} (${esc(x.lang)})</option>`).join(""):`<option>Voce predefinita</option>`}</select></div>
    <div class="row"><button id="vt">Prova la voce</button></div>
    <h3 class="q">Promemoria giornaliero</h3>
@@ -497,16 +756,17 @@ function settings(){
     download("promemoria-inglese.ics",ics,"text/calendar")};
   $("#ex").onclick=()=>download("english-passport-backup-"+today()+".json",JSON.stringify({...S,set:{...S.set,key:""}},null,1),"application/json");
   $("#im").onclick=()=>$("#imf").click();
-  $("#imf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!o.lv||!Array.isArray(o.words))throw 0;const key=S.set.key;S=Object.assign(fresh(),o);S.set=Object.assign(fresh().set,o.set||{},{key});S.seen=Object.assign(fresh().seen,o.seen||{});save();toast("Backup importato!");home()}catch(err){toast("Questo file non sembra un backup di English Passport.")}};
+  $("#imf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!o.lv||!Array.isArray(o.words))throw 0;const key=S.set.key;S=merge(o);S.set.key=key;save();toast("Backup importato!");home()}catch(err){toast("Questo file non sembra un backup di English Passport.")}};
 }
 
 /* ---------- boot ---------- */
 async function boot(){
   S=load();
   try{
-    const [w,l,t,s]=await Promise.all(["words","listen","talks","shadow"].map(n=>fetch("content/"+n+".json").then(r=>{if(!r.ok)throw new Error(n);return r.json()})));
-    C={words:w,listen:l,talks:t,shadow:s};
+    const [w,l,t,s,m]=await Promise.all(["words","listen","talks","shadow","missions"].map(n=>fetch("content/"+n+".json").then(r=>{if(!r.ok)throw new Error(n);return r.json()})));
+    C={words:w,listen:l,talks:t,shadow:s,missions:m};
   }catch(e){app.innerHTML=`<div class="stage"><div class="card"><h3>Non riesco a caricare i contenuti</h3><p class="ex">Controlla la connessione e ricarica la pagina.</p></div></div>`;return}
+  applyFreezes();
   home();
   if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }

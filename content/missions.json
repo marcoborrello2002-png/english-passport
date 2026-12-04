@@ -1,0 +1,12 @@
+[
+{"id":"london","name":"Londra","country":"Inghilterra","lv":0,"k":0,"accent":"en-GB","sky":["#7b1e3a","#c84b5a"],"intro":"Primo viaggio: atterri a Londra. Bar, musei e autobus rossi: le basi per cavartela.","shapes":"bigben"},
+{"id":"edinburgh","name":"Edimburgo","country":"Scozia","lv":0,"k":1,"accent":"en-GB","sky":["#2d3b55","#6b7fa8"],"intro":"Castelli, vento e pub accoglienti. Ti presenti, fai la spesa e prendi il taxi.","shapes":"castle"},
+{"id":"dublin","name":"Dublino","country":"Irlanda","lv":1,"k":0,"accent":"en-IE","sky":["#0f6b4a","#3aa37a"],"intro":"Gli irlandesi chiacchierano con tutti. Ristoranti, treni e negozi, tra un pub e l'altro.","shapes":"harp"},
+{"id":"liverpool","name":"Liverpool","country":"Inghilterra","lv":1,"k":1,"accent":"en-GB","sky":["#8a2432","#d8735a"],"intro":"Porto, musica e un tempo che cambia ogni ora. Medici, visite guidate e prenotazioni al telefono.","shapes":"docks"},
+{"id":"newyork","name":"New York","country":"Stati Uniti","lv":2,"k":0,"accent":"en-US","sky":["#1d2a5c","#4f6fd1"],"intro":"La città veloce. Problemi in hotel, voli cancellati e nuovi amici: qui devi reagire.","shapes":"skyline"},
+{"id":"sanfrancisco","name":"San Francisco","country":"Stati Uniti","lv":2,"k":1,"accent":"en-US","sky":["#b5452b","#f0a04b"],"intro":"Colline, nebbia e il Golden Gate. Resi, palestra e programmi per l'estate.","shapes":"bridge"},
+{"id":"sydney","name":"Sydney","country":"Australia","lv":3,"k":0,"accent":"en-AU","sky":["#0b6e8f","#47b8d6"],"intro":"Accento nuovo, ritmo rilassato. Lamentele educate, colloqui e auto a noleggio.","shapes":"opera"},
+{"id":"vancouver","name":"Vancouver","country":"Canada","lv":3,"k":1,"accent":"en-CA","sky":["#245c3a","#6fae7c"],"intro":"Montagne sull'oceano. Cambi un volo, dai consigli e vivi come un locale.","shapes":"mountains"},
+{"id":"capetown","name":"Città del Capo","country":"Sudafrica","lv":4,"k":0,"accent":"en-ZA","sky":["#6b2d5c","#d0708a"],"intro":"Opinioni, trattative e storie da raccontare. Qui l'inglese diventa tuo.","shapes":"table"},
+{"id":"auckland","name":"Auckland","country":"Nuova Zelanda","lv":4,"k":1,"accent":"en-NZ","sky":["#16324f","#3f7fb5"],"intro":"L'ultima tappa del giro del mondo. Idee da presentare, malintesi da risolvere e il tuo viaggio ideale.","shapes":"tower"}
+]
