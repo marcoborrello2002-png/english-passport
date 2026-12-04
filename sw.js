@@ -1,5 +1,5 @@
-const V="ep-v2";
-const FILES=["./","index.html","style.css","app.js","manifest.webmanifest","icons/icon.svg","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png","content/words.json","content/listen.json","content/talks.json","content/shadow.json","content/missions.json"];
+const V="ep-v3";
+const FILES=["./","index.html","style.css","app.js","manifest.webmanifest","icons/icon.svg","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png","content/words.json","content/listen.json","content/talks.json","content/shadow.json","content/missions.json","content/phrases.json"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{

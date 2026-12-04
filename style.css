@@ -162,3 +162,18 @@ select{font:16px Inter,sans-serif;width:100%;padding:12px;border-radius:12px;bor
 .recrow{align-items:center}
 .recrow audio{height:40px;max-width:100%}
 #recb.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+/* v4: phrase of the day, weekly review, AI guide */
+.phrase .pen{font:800 clamp(22px,4vw,28px) Archivo,sans-serif;letter-spacing:-.01em;margin:6px 0 2px}
+.phrase .chips{margin-top:10px}
+.weekcard{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-color:var(--sky);border-width:2px}
+.wrow{display:grid;grid-template-columns:70px minmax(0,1fr) 44px 36px;gap:10px;align-items:center;margin:8px 0}
+.wbar{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.wbar i{display:block;height:100%;background:var(--pass);border-radius:999px}
+.whist{display:flex;gap:10px;align-items:flex-end;margin-top:10px;overflow-x:auto}
+.whist>div{display:flex;flex-direction:column-reverse;align-items:center;gap:4px}
+.wcols{display:flex;gap:3px;align-items:flex-end;height:80px}
+.wcols i{width:9px;border-radius:3px 3px 0 0}
+.c-vocab{background:var(--pass)}.c-listen{background:var(--sky)}.c-speak{background:var(--ok)}
+.lg{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle}
+a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none}
+a.btn.primary{background:var(--pass);color:#fff}

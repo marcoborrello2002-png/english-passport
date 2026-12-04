@@ -22,13 +22,13 @@ const ICON_MIC='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stro
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let S=null,C=null,R={};
-const fresh=()=>({v:3,placed:false,lv:{vocab:1,listen:1,speak:1},hist:{vocab:[],listen:[],speak:[]},words:[],known:[],seen:{listen:[],talk:[],shadow:[]},days:{},today:null,
+const fresh=()=>({v:4,weekly:[],placedAt:"",placed:false,lv:{vocab:1,listen:1,speak:1},hist:{vocab:[],listen:[],speak:[]},words:[],known:[],seen:{listen:[],talk:[],shadow:[]},days:{},today:null,
   city:{},cur:"",mist:[],xp:0,xpDay:{},freezes:0,freezeAt:0,badges:{},stats:{perfectListen:0,aiTalks:0,fixed:0,cities:0,dict:0},
   set:{key:"",model:"",voice:"",time:"20:00"}});
 
 /* ---------- storage ---------- */
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Non riesco a salvare: lo spazio del browser è pieno o bloccato.")}}
-function merge(o){const f=fresh();const s=Object.assign(f,o,{set:Object.assign(f.set,o.set||{}),seen:Object.assign(f.seen,o.seen||{}),stats:Object.assign(f.stats,o.stats||{})});if((o.v||2)<3){s.seen.listen=[];s.seen.talk=[];s.v=3}return s}
+function merge(o){const f=fresh();const s=Object.assign(f,o,{set:Object.assign(f.set,o.set||{}),seen:Object.assign(f.seen,o.seen||{}),stats:Object.assign(f.stats,o.stats||{})});if((o.v||2)<4){s.seen.listen=[];s.seen.talk=[];s.v=4}if(!s.placedAt&&s.placed)s.placedAt=Object.keys(s.days).sort()[0]||today();return s}
 function load(){try{const t=localStorage.getItem(KEY);if(t)return merge(JSON.parse(t))}catch(e){}return fresh()}
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3800)}
 function download(name,text,type){const b=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
@@ -167,7 +167,9 @@ const BADGES=[
  ["ai","Chiacchierone","Prima conversazione con AI",s=>s.stats.aiTalks>=1],
  ["b1","Livello B1","Arriva a B1 in tutte le abilità",s=>Math.min(s.lv.vocab,s.lv.listen,s.lv.speak)>=2],
  ["b2","Livello B2","Arriva a B2 in tutte le abilità",s=>Math.min(s.lv.vocab,s.lv.listen,s.lv.speak)>=3],
- ["dict","Scriba","10 frasi di dettato",s=>s.stats.dict>=10]
+ ["dict","Scriba","10 frasi di dettato",s=>s.stats.dict>=10],
+ ["week1","Primo bilancio","Completa il ripasso settimanale",s=>(s.weekly||[]).length>=1],
+ ["week4","Un mese di bilanci","4 ripassi settimanali",s=>(s.weekly||[]).length>=4]
 ];
 function checkBadges(){const got=[];BADGES.forEach(([id,name,,fn])=>{if(!S.badges[id]&&fn(S)){S.badges[id]=today();got.push(name)}});if(got.length){save();got.forEach((n,i)=>setTimeout(()=>{toast("Nuova medaglia: "+n);ding()},600+i*900))}}
 function celebrate(kicker,title,sub,onClose){
@@ -348,6 +350,8 @@ function home(){
         ${dayDone()?"":`<button id="quick">Ho solo 5 minuti</button>`}
       </div>
     </div>
+    ${weeklyDue()?`<div class="panel weekcard q"><div><h3>Il bilancio della settimana è pronto</h3><p class="meta">Mini-test di 5 minuti: parole, ascolto e parlato. Vedi quanto sei migliorato.</p></div><button class="primary" id="wk">Fai il bilancio</button></div>`:""}
+    ${phraseCard()}
     <div class="grid2">
       <div class="panel"><h3>Il tuo giro del mondo</h3><p class="meta">${S.stats.cities} città su ${C.missions.length} · 6 scene per città</p>
         <div class="minimap">${C.missions.map(m=>`<button class="mm ${cityDone(m)?"done":m.id===c.id?"cur":unlocked(m)?"":"lock"}" data-c="${m.id}"><b>${CODES[m.id]}</b><span>${LV[m.lv]}</span></button>`).join("")}</div>
@@ -361,6 +365,7 @@ function home(){
           <button id="x-dict">Dettato <span class="meta">Scrivi ciò che senti</span></button>
           <button id="x-listen">Un altro ascolto <span class="meta">${LV[S.lv.listen]}</span></button>
           <button id="x-prog">Progressi e medaglie <span class="meta">${Object.keys(S.badges).length}/${BADGES.length}</span></button>
+          ${aiOn()?"":`<button id="x-ai">Attiva l'AI gratis <span class="meta">Guida in 4 passi</span></button>`}
           <button id="x-set">Impostazioni, AI e backup <span class="meta">${aiOn()?"AI attiva":"AI spenta"}</span></button>
         </div>
       </div>
@@ -371,6 +376,7 @@ function home(){
   $$(".mm").forEach(b=>b.onclick=()=>cityView(b.dataset.c));
   $("#x-map").onclick=mapView;$("#x-nb").onclick=notebook;$("#x-talk").onclick=talkMenu;$("#x-shadow").onclick=()=>{R={};shadowRun(false)};$("#x-dict").onclick=()=>dictRun(false);
   $("#x-listen").onclick=()=>stepListen(true);$("#x-prog").onclick=progress;$("#x-set").onclick=settings;
+  if($("#x-ai"))$("#x-ai").onclick=()=>aiGuide(0);if($("#wk"))$("#wk").onclick=weeklyRun;bindPhrase();
   window.scrollTo(0,0);
   if(cel)celebrate(cel[0],cel[1],cel[2],()=>{if(pendingCity||pendingDay||R.rankUp)home()});
 }
@@ -410,7 +416,7 @@ function intro(){
   <section class="band"><div class="wrap"><div class="pass"><div class="main"><div class="route">${[["Parole","15 domande"],["Ascolto","4 frasi"],["Parlato","4 frasi"],["Visto","la tua partenza"]].map((s,i)=>`<div class="stop"><div class="dot">${i+1}</div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div>
   <div class="stub"><button class="primary" id="go">Inizia il test</button><button class="link" id="skip">Salta, parto da A2</button><button class="link" id="imp">Ho un backup da importare</button></div></div></div></section>`;
   $("#go").onclick=()=>{R={i:0,score:[0,0,0,0,0],qs:VQ.map(q=>({lv:q[0],w:q[1],right:q[2][0],opts:shuffle(q[2])}))};testVocab()};
-  $("#skip").onclick=()=>{S.placed=true;S.cur="";save();home()};
+  $("#skip").onclick=()=>{S.placed=true;S.placedAt=today();S.cur="";save();home()};
   $("#imp").onclick=settings;
 }
 function testVocab(){
@@ -436,7 +442,7 @@ function testSpeak(){
 }
 function testDone(sp){
   sp=Math.min(sp,Math.max(R.vocab,R.listen));
-  S.lv={vocab:R.vocab,listen:R.listen,speak:sp};S.placed=true;S.cur="";save();
+  S.lv={vocab:R.vocab,listen:R.listen,speak:sp};S.placed=true;if(!S.placedAt)S.placedAt=today();S.cur="";save();
   const c=currentCity();
   shell("Il tuo visto",`<div class="card"><h2>Ecco il tuo punto di partenza</h2><div class="visas q">${Object.keys(SK).map(k=>`<div class="visa" style="border-color:var(--pass);color:var(--ink)"><b>${LV[S.lv[k]]}</b><span style="color:var(--mute)">${SK[k]}</span></div>`).join("")}</div>
   <div class="sky big q">${skyline(c,150)}</div><h3 class="q">Si parte da ${esc(c.name)}</h3><p class="ex">${esc(c.intro)}</p>
@@ -541,7 +547,7 @@ function playListen(d,extra){
   $$("#rt button").forEach(b=>b.onclick=()=>{R.rate=+b.dataset.r;$$("#rt button").forEach(x=>x.classList.toggle("pick",x===b))});
   $$(".opts[data-q] button").forEach(b=>b.onclick=()=>{if(R.checked)return;const qi=+b.parentNode.dataset.q;R.ans[qi]=+b.dataset.j;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("pick",x===b));$("#chk").disabled=Object.keys(R.ans).length<d.qs.length});
   $("#chk").onclick=()=>{
-    if(R.checked){stopVoice();if(R.scene)sceneDone(R.scene.cid,R.scene.j);if(R.extra)return R.scene?(pendingCity?home():cityView(R.scene.cid)):home();const m=adapt("listen",R.sc);return finishStep("listen",`<p>Hai risposto bene a <b>${R.ok}</b> domande su ${d.qs.length}.</p>${m?`<p class="q"><b>${esc(m)}</b></p>`:""}`,"listen")}
+    if(R.checked){stopVoice();if(R.onFinish)return R.onFinish(R.sc);if(R.scene)sceneDone(R.scene.cid,R.scene.j);if(R.extra)return R.scene?(pendingCity?home():cityView(R.scene.cid)):home();const m=adapt("listen",R.sc);return finishStep("listen",`<p>Hai risposto bene a <b>${R.ok}</b> domande su ${d.qs.length}.</p>${m?`<p class="q"><b>${esc(m)}</b></p>`:""}`,"listen")}
     R.checked=true;R.ok=0;
     d.qs.forEach((q,i)=>{$$(`.opts[data-q="${i}"] button`).forEach(b=>{b.classList.remove("pick");const j=+b.dataset.j;if(j===q.a)b.classList.add("right");else if(j===R.ans[i])b.classList.add("wrong")});if(R.ans[i]===q.a)R.ok++});
     R.sc=Math.round(R.ok/d.qs.length*100);addXP(R.ok*5);if(R.ok===d.qs.length){S.stats.perfectListen++;save()}
@@ -712,17 +718,99 @@ function quickDone(dsc,ssc){
   $("#hm").onclick=home;
 }
 
+
+/* ---------- phrase of the day ---------- */
+function dayNum(){const [y,m,d]=today().split("-").map(Number);return Math.floor(Date.UTC(y,m-1,d)/864e5)}
+function phraseToday(){const lv=clampLv(S.lv.speak);let pool=C.phrases.filter(p=>p[0]===lv||p[0]===clampLv(lv+1));if(!pool.length)pool=C.phrases;return pool[dayNum()%pool.length]}
+function phraseCard(){const p=phraseToday();const has=S.words.some(w=>w.w===p[1]);return `<div class="panel phrase q"><p class="meta">Frase di viaggio del giorno · ${esc(p[3])}</p><p class="pen">${esc(p[1])}</p><p class="exit">${esc(p[2])}</p><div class="chips"><button id="ph-h">Ascolta</button><button id="ph-s">Più lenta</button><button id="ph-a" ${has?"disabled":""}>${has?"Nel ripasso ✓":"Aggiungi al ripasso"}</button></div></div>`}
+function bindPhrase(){const p=phraseToday();if(!$("#ph-h"))return;$("#ph-h").onclick=()=>say(p[1]);$("#ph-s").onclick=()=>say(p[1],.7);$("#ph-a").onclick=e=>{if(addWord({w:p[1],it:p[2],ex:p[1],exIt:p[2]})){save();addXP(2)}e.target.textContent="Nel ripasso ✓";e.target.disabled=true}}
+
+/* ---------- weekly review ---------- */
+function weekStart(){return S.weekly.length?S.weekly[S.weekly.length-1].date:(S.placedAt||Object.keys(S.days).sort()[0]||today())}
+function activeSince(d){return Object.keys(S.days).filter(k=>k>d&&S.days[k].done).length}
+function weeklyDue(){if(!S.placed)return false;const st=weekStart();return addDays(st,7)<=today()&&activeSince(st)>=3}
+function weekStats(){const from=addDays(today(),-7);let xp=0;for(const [d,n] of Object.entries(S.xpDay))if(d>from)xp+=n;return{days:Object.keys(S.days).filter(d=>d>from&&S.days[d].done).length,words:S.words.filter(w=>w.added>from).length,xp,fixed:S.stats.fixed}}
+function weeklyRun(){
+  const from=addDays(today(),-7);
+  let pool=S.words.filter(w=>w.added>from);if(pool.length<8)pool=pool.concat(shuffle(S.words.filter(w=>!pool.includes(w))));
+  let qs=shuffle(pool).slice(0,8).map(w=>({w:w.w,it:w.it}));
+  if(qs.length<6)qs=qs.concat(bankWords(S.lv.vocab,8-qs.length).map(w=>({w:w.w,it:w.it})));
+  const W={qs,i:0,ok:0,res:{}};
+  const vocab=()=>{
+    if(W.i>=W.qs.length){W.res.vocab=Math.round(W.ok/W.qs.length*100);return listen()}
+    const q=W.qs[W.i];const others=shuffle([...new Set([...S.words.map(x=>x.it),...C.words[clampLv(S.lv.vocab)].map(x=>x[1])])].filter(x=>x&&x!==q.it)).slice(0,3);const opts=shuffle([q.it,...others]);
+    shell("Bilancio settimanale",`<div class="card"><p class="meta">Bilancio · 1 di 3 · Parole · ${W.i+1} di ${W.qs.length}</p><div class="word">${esc(q.w)}</div><div class="opts">${opts.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join("")}<button class="ghost" data-i="-1">Non lo so</button></div></div>`);
+    $$(".opts button").forEach(b=>b.onclick=()=>{const good=+b.dataset.i>=0&&opts[+b.dataset.i]===q.it;if(good)W.ok++;else addMistake("word",q.w,q.it,"bilancio");W.i++;vocab()});
+  };
+  const listen=()=>{
+    const lv=S.lv.listen;const i=pickFrom(C.listen,"listen",lv);markSeen("listen",i);
+    const d=prepListen(C.listen[i],pick(["en-GB","en-US","en-AU","en-IE","en-CA"]));d.title="Bilancio · 2 di 3 · "+d.title;
+    R={onFinish:sc=>{W.res.listen=sc;speak()}};playListen(d,true);
+  };
+  const speak=()=>{
+    const lv=clampLv(S.lv.speak);const pool=C.shadow[lv]||[];const ids=shuffle(pool.map((x,i)=>i)).slice(0,2);
+    R={mode:"weekly",counted:false,items:ids.map(i=>({i,en:pool[i][0],it:pool[i][1]})),k:0,scores:[],onDone:avg=>{W.res.speak=avg;weeklyDone(W.res)}};
+    shadowCard();
+  };
+  vocab();
+}
+function weeklyDone(res){
+  const prev=S.weekly[S.weekly.length-1]||null;const ws=weekStats();
+  const msgs=[];Object.keys(SK).forEach(k=>{const m=adapt(k,res[k]);if(m)msgs.push(m)});
+  const rec={date:today(),vocab:res.vocab,listen:res.listen,speak:res.speak,lv:{...S.lv},days:ws.days,words:ws.words,xp:ws.xp};
+  S.weekly.push(rec);if(S.weekly.length>60)S.weekly.shift();save();addXP(40);checkBadges();
+  const delta=(k)=>prev?res[k]-prev[k]:null;
+  const avg=Math.round((res.vocab+res.listen+res.speak)/3);
+  shell("Bilancio settimanale",`<div class="card"><h2>${avg>=80?"Settimana da campione!":avg>=60?"Bella settimana!":"Settimana di allenamento"}</h2><p class="ex">${prev?"Ecco come sei andato rispetto al bilancio precedente.":"Questo è il tuo primo bilancio: da qui misureremo i progressi."}</p>
+   <div class="q">${Object.keys(SK).map(k=>{const dl=delta(k);return `<div class="wrow"><b>${SK[k]}</b><div class="wbar"><i style="width:${res[k]}%"></i></div><span>${res[k]}%</span><span class="${dl==null?"meta":dl>=0?"ok-t":"bad-t"}">${dl==null?"":(dl>=0?"+":"")+dl}</span></div>`}).join("")}</div>
+   <div class="stats q"><div><p class="big-n">${ws.days}/7</p><p class="meta">giorni di studio</p></div><div><p class="big-n">${ws.words}</p><p class="meta">parole nuove</p></div><div><p class="big-n">${ws.xp}</p><p class="meta">punti</p></div></div>
+   <p class="q ex">Livelli ora: ${Object.keys(SK).map(k=>`${SK[k]} <b>${LV[S.lv[k]]}</b>`).join(" · ")}</p>
+   ${msgs.length?`<div class="hint">${msgs.map(m=>`<p><b>${esc(m)}</b></p>`).join("")}</div>`:""}
+   <p class="meta q">${ws.days<5?"Consiglio per la prossima settimana: punta ad almeno 5 giorni, anche con la sessione da 5 minuti.":"Costanza ottima: continua così."} ${res.listen<res.vocab-20?"Il tuo punto debole è l'ascolto: prova gli ascolti extra.":res.speak<res.vocab-20?"Il tuo punto debole è il parlato: prova «Ripeti dopo di me».":""}</p>
+   <div class="row"><button class="primary" id="hm">Torna al passaporto</button></div></div>`);
+  $("#hm").onclick=home;
+}
+function weeklyHistory(){
+  if(!S.weekly.length)return `<p class="meta">Il primo bilancio arriva dopo 7 giorni e almeno 3 sessioni.</p>`;
+  return `<div class="whist">${S.weekly.slice(-8).map(w=>`<div><span class="meta">${w.date.slice(8)}/${w.date.slice(5,7)}</span><div class="wcols">${Object.keys(SK).map(k=>`<i title="${SK[k]} ${w[k]}%" style="height:${Math.max(4,w[k])}%" class="c-${k}"></i>`).join("")}</div></div>`).join("")}</div><p class="meta">Barre: <span class="c-vocab lg"></span> Parole · <span class="c-listen lg"></span> Ascolto · <span class="c-speak lg"></span> Parlato</p>`;
+}
+
+/* ---------- AI setup guide ---------- */
+function aiGuide(step){
+  const N=4;
+  const steps=[
+   [`Cosa ottieni`,`<p class="ex">Con una chiave gratuita di Google Gemini l'app diventa un insegnante che risponde davvero:</p><ul class="ex"><li>conversazioni libere su qualsiasi situazione, con correzioni su misura;</li><li>parole e dialoghi sempre nuovi, anche oltre il livello C1.</li></ul><p class="ex">Costa zero: serve solo un account Google, non la carta di credito. La chiave resta solo su questo telefono.</p><p class="meta">Nel piano gratuito Google può usare i testi inviati per migliorare i suoi servizi: non scrivere dati personali nelle conversazioni.</p>`],
+   [`Apri Google AI Studio`,`<p class="ex">Tocca il pulsante qui sotto: si apre la pagina di Google in una nuova scheda.</p><div class="row"><a class="btn primary" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Apri aistudio.google.com</a></div><p class="ex q">Accedi con il tuo account Google. Se è la prima volta, accetta i termini d'uso. Poi torna qui e premi Avanti.</p>`],
+   [`Crea e copia la chiave`,`<ol class="ex"><li>Nella pagina, premi <b>"Create API key"</b> (o "Crea chiave API").</li><li>Se ti chiede un progetto, accetta quello proposto.</li><li>Comparirà una chiave lunga che inizia con <b>AIza</b>. Premi l'icona per copiarla.</li></ol><p class="meta">Se vedi già una chiave nell'elenco, puoi copiare quella.</p>`],
+   [`Incolla e prova`,`<div class="field"><label for="gk">La tua chiave</label><input id="gk" type="password" autocomplete="off" placeholder="AIza…" value="${esc(S.set.key)}"></div><div class="row">${navigator.clipboard?.readText?`<button id="paste">Incolla</button>`:""}<button class="primary" id="test">Attiva e prova</button></div><p class="ex" id="gr"></p>`]
+  ];
+  const [t,body]=steps[step];
+  shell("Attiva l'AI",`<div class="card"><p class="meta">Passo ${step+1} di ${N}</p><div class="pips" style="margin:6px 0 12px">${steps.map((_,i)=>`<i class="pip ${i<step?"ok":i===step?"on":""}"></i>`).join("")}</div><h2>${t}</h2><div class="q">${body}</div>
+   <div class="row">${step>0?`<button id="bk">← Indietro</button>`:""}${step<N-1?`<button class="primary" id="nx">Avanti</button>`:""}</div></div>`);
+  if($("#bk"))$("#bk").onclick=()=>aiGuide(step-1);if($("#nx"))$("#nx").onclick=()=>aiGuide(step+1);
+  if($("#paste"))$("#paste").onclick=async()=>{try{$("#gk").value=(await navigator.clipboard.readText()).trim()}catch(e){toast("Tieni premuto nel campo e scegli Incolla.")}};
+  if($("#test"))$("#test").onclick=async()=>{
+    const k=$("#gk").value.trim();if(!k)return toast("Incolla prima la chiave.");if(!/^AIza/.test(k))$("#gr").textContent="Di solito la chiave inizia con AIza: controlla di averla copiata tutta.";
+    S.set.key=k;S.set.model="";save();$("#gr").textContent="Provo la chiave…";
+    try{const r=await ask('Say hello to an Italian learner of English in one short English sentence. Format: {"line":"..."}');
+      shell("AI attiva",`<div class="card"><h2>Fatto, l'AI è attiva!</h2><p class="ex">Ti ha appena scritto: <b>${esc(r.line||"Hello!")}</b></p><p class="ex q">Da ora nel Parlato trovi la <b>conversazione libera</b>, e parole e dialoghi si rinnovano da soli. Se un giorno raggiungi il limite gratuito, aspetta qualche minuto: l'app passa da sola ai contenuti inclusi.</p><div class="row"><button class="primary" id="tk">Prova una conversazione</button><button id="hm">Torna al passaporto</button></div></div>`);
+      $("#tk").onclick=talkMenu;$("#hm").onclick=home;
+    }catch(e){if(e?.code==="key"){S.set.key="";save()}$("#gr").innerHTML=esc(e?.code==="key"?"Google dice che questa chiave non è valida.":aiErr(e))+(e?.message?` <span class="meta">(${esc(e.message)})</span>`:"")+`<br><span class="meta">Se non funziona, ricontrolla di aver copiato tutta la chiave o creane una nuova.</span>`}
+  };
+}
+
 /* ---------- progress ---------- */
 function progress(){
   const strong=S.words.filter(w=>w.box>=3).length,done=Object.values(S.days).filter(d=>d.done).length,rk=rankOf(S.xp);
   shell("Progressi",`<div class="card"><h2>Il tuo viaggio finora</h2>
    <div class="stats q"><div><p class="big-n">${S.xp}</p><p class="meta">punti · ${esc(rk.name)}</p></div><div><p class="big-n">${done}</p><p class="meta">giorni completati</p></div><div><p class="big-n">${S.words.length}</p><p class="meta">parole nel ripasso</p></div><div><p class="big-n">${strong}</p><p class="meta">consolidate</p></div><div><p class="big-n">${S.stats.cities}</p><p class="meta">città timbrate</p></div></div>
    ${Object.keys(SK).map(k=>`<div class="q"><h3>${SK[k]} · ${LV[S.lv[k]]}</h3><div class="lvbar">${LV.map((_,i)=>`<i class="${i<=S.lv[k]?"on":""}"></i>`).join("")}</div><div class="lvl">${LV.map(l=>`<span>${l}</span>`).join("")}</div></div>`).join("")}
+   <h3 class="q">Bilanci settimanali</h3>${weeklyHistory()}<div class="row"><button id="wk2">${weeklyDue()?"Fai il bilancio della settimana":"Rifai il mini-test ora"}</button></div>
    <h3 class="q">Medaglie</h3><div class="badges">${BADGES.map(([id,name,desc])=>`<div class="badge ${S.badges[id]?"on":""}"><b>${esc(name)}</b><span>${esc(desc)}</span></div>`).join("")}</div>
    <h3 class="q">Le tue parole</h3><input id="find" class="q" placeholder="Cerca una parola"><div class="wl q" id="wl"></div>
    <div class="row"><button id="retest">Rifai il test di livello</button><button id="hm">Torna al passaporto</button></div></div>`);
   const draw=()=>{const f=$("#find").value.trim().toLowerCase();const ws=S.words.filter(w=>!f||w.w.toLowerCase().includes(f)||w.it.toLowerCase().includes(f)).slice().reverse().slice(0,300);$("#wl").innerHTML=ws.length?ws.map(w=>`<div><b>${esc(w.w)}</b> <span>${esc(w.it)}</span></div><span>${w.box>=3?"consolidata":"ripasso "+esc(w.due.slice(8)+"/"+w.due.slice(5,7))}</span>`).join(""):`<p class="meta">Ancora nessuna parola: arriveranno con la prima sessione.</p>`};
-  $("#find").oninput=draw;draw();$("#hm").onclick=home;$("#retest").onclick=()=>{S.placed=false;save();intro()};
+  $("#find").oninput=draw;draw();$("#wk2").onclick=weeklyRun;$("#hm").onclick=home;$("#retest").onclick=()=>{S.placed=false;save();intro()};
 }
 
 /* ---------- settings ---------- */
@@ -731,7 +819,7 @@ function settings(){
   shell("Impostazioni",`<div class="card"><h2>Impostazioni</h2>
    <h3 class="q">Modalità AI (facoltativa, gratis)</h3>
    <p class="ex">Con una chiave gratuita di Google Gemini l'app ti propone conversazioni libere con correzioni su misura e contenuti sempre nuovi. Senza chiave funziona tutto lo stesso, con i contenuti già inclusi.</p>
-   <ol class="ex"><li>Apri <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> e accedi con Google.</li><li>Premi "Create API key" e copiala.</li><li>Incollala qui sotto e premi Prova.</li></ol>
+   <div class="row"><button class="primary" id="guide">Guida passo passo</button></div>
    <p class="meta">La chiave resta solo su questo dispositivo. Nel piano gratuito Google può usare i testi inviati per migliorare i suoi servizi: non scrivere dati personali nelle conversazioni.</p>
    <div class="field"><label for="k">Chiave Gemini</label><input id="k" type="password" autocomplete="off" value="${esc(S.set.key)}" placeholder="AIza…"></div>
    <div class="row"><button class="primary" id="ks">Salva e prova</button>${S.set.key?`<button id="kd">Rimuovi chiave</button>`:""}</div><p class="meta" id="kr"></p>
@@ -746,7 +834,7 @@ function settings(){
    <p class="ex">I progressi sono salvati in questo browser. Esporta un backup ogni tanto, o per passare a un altro dispositivo.</p>
    <div class="row"><button id="ex">Esporta backup</button><button id="im">Importa backup</button><input id="imf" type="file" accept="application/json,.json" hidden></div>
    <div class="row"><button class="link" id="hm">← Torna al passaporto</button></div></div>`);
-  $("#hm").onclick=home;
+  $("#hm").onclick=home;$("#guide").onclick=()=>aiGuide(0);
   $("#ks").onclick=async()=>{S.set.key=$("#k").value.trim();S.set.model="";save();if(!S.set.key){$("#kr").textContent="Chiave rimossa.";return}$("#kr").textContent="Provo la chiave…";try{const r=await ask('Say hello to an Italian learner of English in one short English sentence. Format: {"line":"..."}');$("#kr").textContent="Funziona! "+String(r.line||"")}catch(e){$("#kr").textContent=aiErr(e)+(e?.message?" ("+e.message+")":"")}};
   if($("#kd"))$("#kd").onclick=()=>{S.set.key="";S.set.model="";save();settings()};
   $("#vs").onchange=e=>{S.set.voice=e.target.value;save()};
@@ -763,8 +851,8 @@ function settings(){
 async function boot(){
   S=load();
   try{
-    const [w,l,t,s,m]=await Promise.all(["words","listen","talks","shadow","missions"].map(n=>fetch("content/"+n+".json").then(r=>{if(!r.ok)throw new Error(n);return r.json()})));
-    C={words:w,listen:l,talks:t,shadow:s,missions:m};
+    const [w,l,t,s,m,ph]=await Promise.all(["words","listen","talks","shadow","missions","phrases"].map(n=>fetch("content/"+n+".json").then(r=>{if(!r.ok)throw new Error(n);return r.json()})));
+    C={words:w,listen:l,talks:t,shadow:s,missions:m,phrases:ph};
   }catch(e){app.innerHTML=`<div class="stage"><div class="card"><h3>Non riesco a caricare i contenuti</h3><p class="ex">Controlla la connessione e ricarica la pagina.</p></div></div>`;return}
   applyFreezes();
   home();
