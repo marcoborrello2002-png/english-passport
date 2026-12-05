@@ -185,3 +185,8 @@ a.btn.primary{background:var(--pass);color:#fff}
 input[type=range]{width:100%;accent-color:var(--pass)}
 details summary{cursor:pointer}
 details .ex{margin-top:8px}
+.band.top{position:relative}
+.gear{position:absolute;right:max(5vw,16px);top:calc(14px + env(safe-area-inset-top,0px));background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);color:#fff;display:flex;align-items:center;gap:6px;padding:6px 12px;min-height:40px;font-size:14px;border-radius:999px;z-index:1}
+.gear:hover{border-color:#fff}
+.band.top h1{padding-right:0}
+@media(max-width:760px){.band.top .toprow{padding-top:34px}}

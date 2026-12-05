@@ -339,7 +339,7 @@ function home(){
   const sub=dayDone()?"Sessione di oggi completata. Se vuoi, allenati ancora con gli extra.":`Oggi circa 15 minuti, oppure 5 se vai di fretta.${due?` ${due} parol${due==1?"a":"e"} da ripassare.`:""}`;
   const days=[];const start=addDays(today(),-83);for(let i=0;i<84;i++){const d=addDays(start,i);const r=S.days[d];days.push(`<i class="st ${r?.done?"d":r?.frozen?"f":r?.n?"p":""} ${d===today()?"t":""}" title="${d}"></i>`)}
   app.innerHTML=`
-  <section class="band top"><div class="wrap toprow">
+  <section class="band top"><button class="gear" id="gear" aria-label="Impostazioni"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Impostazioni</span></button><div class="wrap toprow">
     <div><h1>${st?`${st} giorn${st==1?"o":"i"} di fila`:"Si parte!"}</h1><p class="sub">${esc(sub)}</p>
       <div class="xpbar"><div class="ring" style="--p:${pct}"><span>${xpT}</span></div><div><b>${esc(rk.name)}</b> · ${S.xp} punti<br><span>${rk.next?`${rk.next[0]-S.xp} al grado ${esc(rk.next[1])}`:"Grado massimo"} · obiettivo di oggi ${GOAL}${S.freezes?` · salva-serie ${S.freezes}`:""}</span></div></div></div>
     <div class="visas">${Object.keys(SK).map(k=>`<div class="visa"><b>${LV[S.lv[k]]}</b><span>${SK[k]}</span></div>`).join("")}</div>
@@ -384,7 +384,7 @@ function home(){
   if($("#quick"))$("#quick").onclick=quickRun;
   $$(".mm").forEach(b=>b.onclick=()=>cityView(b.dataset.c));
   $("#x-map").onclick=mapView;$("#x-nb").onclick=notebook;$("#x-talk").onclick=talkMenu;$("#x-shadow").onclick=()=>{R={};shadowRun(false)};$("#x-dict").onclick=()=>dictRun(false);
-  $("#x-listen").onclick=()=>stepListen(true);$("#x-prog").onclick=progress;$("#x-set").onclick=settings;
+  $("#x-listen").onclick=()=>stepListen(true);$("#x-prog").onclick=progress;$("#x-set").onclick=settings;$("#gear").onclick=settings;
   if($("#x-ai"))$("#x-ai").onclick=()=>aiGuide(0);if($("#wk"))$("#wk").onclick=weeklyRun;bindPhrase();
   window.scrollTo(0,0);
   if(cel)celebrate(cel[0],cel[1],cel[2],()=>{if(pendingCity||pendingDay||R.rankUp)home()});
