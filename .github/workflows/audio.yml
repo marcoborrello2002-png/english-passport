@@ -1,0 +1,31 @@
+name: Generate natural audio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["content/**", "tools/gen_audio.py", ".github/workflows/audio.yml"]
+permissions:
+  contents: write
+concurrency: { group: audio, cancel-in-progress: false }
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+          pip install -q kokoro-onnx soundfile
+          curl -sL -o tools/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          curl -sL -o tools/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+      - name: Generate
+        run: python tools/gen_audio.py
+      - name: Commit
+        run: |
+          git config user.name "audio-bot"
+          git config user.email "audio-bot@users.noreply.github.com"
+          git add audio
+          git diff --cached --quiet || (git commit -m "Update natural audio" && git pull --rebase && git push)

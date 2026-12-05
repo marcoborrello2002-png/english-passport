@@ -62,10 +62,14 @@ function voicePair(accent){
 }
 function chunks(text){const parts=String(text).match(/[^.!?;]+[.!?;]*\s*/g)||[String(text)];const out=[];let cur="";for(const p of parts){if((cur+p).length>180&&cur){out.push(cur);cur=p}else cur+=p}if(cur.trim())out.push(cur);return out}
 function utter(text,v,rate,pitch){const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-GB";u.rate=Math.max(.5,Math.min(1.5,(rate||1)*(S.set.rate||1)));u.pitch=pitch||1;return u}
-function stopVoice(){try{speechSynthesis.cancel()}catch(e){}}
+let AUD=null;const player=new Audio();player.preload="auto";let playSeq=0;
+const natOn=()=>AUD&&S.set.natural!==false;
+function stopVoice(){playSeq++;try{player.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function playFiles(files,rate){const seq=++playSeq;try{speechSynthesis.cancel()}catch(e){}let i=0;
+  const next=()=>{if(seq!==playSeq||i>=files.length)return;player.src="audio/"+files[i++];player.playbackRate=Math.max(.5,Math.min(1.5,(rate||1)/.95*(S.set.rate||1)));try{player.preservesPitch=true;player.webkitPreservesPitch=true}catch(e){}player.onended=()=>setTimeout(next,files.length>1?250:0);player.play().catch(()=>{})};next();return true}
 function speakQ(list){try{speechSynthesis.cancel();if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}setTimeout(()=>list.forEach(u=>speechSynthesis.speak(u)),60)}
-function say(text,rate,accent){if(!("speechSynthesis" in window))return toast("La voce non è disponibile su questo browser.");loadVoices();const [v]=voicePair(accent);speakQ(chunks(text).map(t=>utter(t,v,rate||.95)))}
-function sayLines(lines,rate,accent){if(!("speechSynthesis" in window))return toast("La voce non è disponibile su questo browser.");loadVoices();const [a,b]=voicePair(accent);const same=!b||a===b;speakQ(lines.flatMap(l=>chunks(l.text).map(t=>utter(t,l.s==="A"?a:b,rate,same?(l.s==="A"?1.08:.92):1))))}
+function say(text,rate,accent){const f=natOn()&&AUD["t|"+String(text).trim()];if(f)return playFiles([f],rate||.95);if(!("speechSynthesis" in window))return toast("La voce non è disponibile su questo browser.");loadVoices();const [v]=voicePair(accent);speakQ(chunks(text).map(t=>utter(t,v,rate||.95)))}
+function sayLines(lines,rate,accent){if(natOn()){const fs=lines.map(l=>AUD[(l.s==="B"?"B|":"A|")+String(l.text).trim()]);if(fs.length&&fs.every(Boolean))return playFiles(fs,rate)}if(!("speechSynthesis" in window))return toast("La voce non è disponibile su questo browser.");loadVoices();const [a,b]=voicePair(accent);const same=!b||a===b;speakQ(lines.flatMap(l=>chunks(l.text).map(t=>utter(t,l.s==="A"?a:b,rate,same?(l.s==="A"?1.08:.92):1))))}
 
 /* ---------- voice in ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -891,7 +895,7 @@ function settings(){
    <p class="meta">La chiave resta solo su questo dispositivo. Nel piano gratuito Google può usare i testi inviati per migliorare i suoi servizi: non scrivere dati personali nelle conversazioni.</p>
    <div class="field"><label for="k">Chiave Gemini</label><input id="k" type="password" autocomplete="off" value="${esc(S.set.key)}" placeholder="AQ.… oppure AIza…"></div>
    <div class="row"><button class="primary" id="ks">Salva e prova</button>${S.set.key?`<button id="kd">Rimuovi chiave</button>`:""}</div><p class="meta" id="kr"></p>
-   <h3 class="q">Voce inglese</h3><p class="ex">La voce è quella del tuo telefono. Qui sotto trovi le voci inglesi, dalla migliore. Tocca una voce per sentirla e sceglierla.</p>
+   <h3 class="q">Voce inglese</h3><label class="chk"><input type="checkbox" id="vnat" ${S.set.natural!==false?"checked":""} ${AUD?"":"disabled"}> <span><b>Voci naturali registrate</b> (consigliato)<br><span class="meta">${AUD?"Parole, frasi e dialoghi dell'app hanno un audio naturale già registrato. La voce del telefono si usa solo per i testi nuovi dell'AI.":"Audio naturale non ancora disponibile: arriva a breve."}</span></span></label><p class="ex q">Voce del telefono, usata per il resto: Qui sotto trovi le voci inglesi, dalla migliore. Tocca una voce per sentirla e sceglierla.</p>
    <div class="vlist" id="vl"></div>
    <div class="field q"><label for="vr">Velocità: <span id="vrv">${Math.round((S.set.rate||1)*100)}%</span></label><input id="vr" type="range" min="0.7" max="1.2" step="0.05" value="${S.set.rate||1}"></div>
    <label class="chk"><input type="checkbox" id="vacc" ${S.set.accents!==false?"checked":""}> Usa gli accenti locali nelle città (solo se la voce è di buona qualità)</label>
@@ -914,6 +918,7 @@ function settings(){
   $("#vr").oninput=e=>{S.set.rate=+e.target.value;$("#vrv").textContent=Math.round(S.set.rate*100)+"%";save()};
   $("#vr").onchange=()=>say("This is my new speed.");
   $("#vacc").onchange=e=>{S.set.accents=e.target.checked;save()};
+  $("#vnat").onchange=e=>{S.set.natural=e.target.checked;save();say("Hello! Shall we practise some English today?")};
   $("#ics").onclick=()=>{const t=$("#tm").value||"20:00";S.set.time=t;save();const [h,m]=t.split(":");const d=today().replace(/-/g,"");const url=location.href.split("#")[0];
     const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//English Passport//IT","BEGIN:VEVENT","UID:ep-daily-"+Date.now()+"@english-passport","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+d+"T"+h+m+"00","DURATION:PT15M","RRULE:FREQ=DAILY","SUMMARY:Inglese: sessione di 15 minuti","DESCRIPTION:Apri English Passport: "+url,"URL:"+url,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:È ora di inglese!","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
     download("promemoria-inglese.ics",ics,"text/calendar")};
@@ -929,6 +934,7 @@ async function boot(){
     const [w,l,t,s,m,ph]=await Promise.all(["words","listen","talks","shadow","missions","phrases"].map(n=>fetch("content/"+n+".json").then(r=>{if(!r.ok)throw new Error(n);return r.json()})));
     C={words:w,listen:l,talks:t,shadow:s,missions:m,phrases:ph};
   }catch(e){app.innerHTML=`<div class="stage"><div class="card"><h3>Non riesco a caricare i contenuti</h3><p class="ex">Controlla la connessione e ricarica la pagina.</p></div></div>`;return}
+  fetch("audio/index.json").then(r=>r.ok?r.json():null).then(j=>{if(j&&Object.keys(j).length)AUD=j}).catch(()=>{});
   applyFreezes();
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   home();
