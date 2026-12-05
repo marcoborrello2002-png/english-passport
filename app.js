@@ -872,7 +872,11 @@ async function boot(){
   }catch(e){app.innerHTML=`<div class="stage"><div class="card"><h3>Non riesco a caricare i contenuti</h3><p class="ex">Controlla la connessione e ricarica la pagina.</p></div></div>`;return}
   applyFreezes();
   home();
-  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  if("serviceWorker" in navigator){
+    let had=!!navigator.serviceWorker.controller,reloaded=false;
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;location.reload()}had=true});
+    navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{reg.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{})})}).catch(()=>{});
+  }
 }
 boot();
 }
