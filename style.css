@@ -105,8 +105,8 @@ textarea{min-height:96px;resize:vertical}
 @media(max-width:760px){.toprow{grid-template-columns:1fr}.pass{grid-template-columns:1fr}.pass .stub{border-left:0;border-top:2px dashed var(--line)}.grid2{grid-template-columns:1fr}}
 @media(max-width:480px){.visa{width:82px;height:82px}.visa b{font-size:24px}.stop b{font-size:13px}.stop span{display:none}.composer{grid-template-columns:auto minmax(0,1fr)}.composer .send{grid-column:1/-1}}
 .safe{padding-top:env(safe-area-inset-top,0px)}
-.top{padding-top:max(clamp(24px,4vw,48px),env(safe-area-inset-top,0px))}
-.head{padding-top:max(12px,env(safe-area-inset-top,0px))}
+.top{padding-top:calc(clamp(24px,4vw,48px) + env(safe-area-inset-top,0px))}
+.head{padding-top:calc(12px + env(safe-area-inset-top,0px))}
 .field{margin-top:16px}.field label{display:block;font-weight:600;margin-bottom:6px}
 select{font:16px Inter,sans-serif;width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 .tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--ink)}
@@ -177,3 +177,11 @@ select{font:16px Inter,sans-serif;width:100%;padding:12px;border-radius:12px;bor
 .lg{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle}
 a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none}
 a.btn.primary{background:var(--pass);color:#fff}
+.vlist{display:grid;gap:8px;margin-top:10px}
+.vopt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:0}
+.vopt.pick{border-color:var(--pass);border-width:2px;background:color-mix(in srgb,var(--pass) 7%,var(--bg))}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--pass)}
+input[type=range]{width:100%;accent-color:var(--pass)}
+details summary{cursor:pointer}
+details .ex{margin-top:8px}

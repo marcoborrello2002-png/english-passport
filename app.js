@@ -24,7 +24,7 @@ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let S=null,C=null,R={};
 const fresh=()=>({v:4,weekly:[],placedAt:"",placed:false,lv:{vocab:1,listen:1,speak:1},hist:{vocab:[],listen:[],speak:[]},words:[],known:[],seen:{listen:[],talk:[],shadow:[]},days:{},today:null,
   city:{},cur:"",mist:[],xp:0,xpDay:{},freezes:0,freezeAt:0,badges:{},stats:{perfectListen:0,aiTalks:0,fixed:0,cities:0,dict:0},
-  set:{key:"",model:"",voice:"",time:"20:00"}});
+  set:{key:"",model:"",voice:"",time:"20:00",rate:1,accents:true}});
 
 /* ---------- storage ---------- */
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Non riesco a salvare: lo spazio del browser è pieno o bloccato.")}}
@@ -40,20 +40,29 @@ function ding(){try{actx=actx||new (window.AudioContext||window.webkitAudioConte
 
 /* ---------- voice out ---------- */
 let voices=[];
-function loadVoices(){try{voices=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang))}catch(e){voices=[]}}
-try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
-function rank(v){let s=0;if(/en[-_]GB/i.test(v.lang))s+=3;if(/en[-_]US/i.test(v.lang))s+=2;if(/google|natural|neural|premium|enhanced|siri|samantha|daniel|serena/i.test(v.name))s+=4;if(v.localService)s+=1;return s}
+const NOVELTY=/\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley|pipe organ|hysterical|deranged)\b/i;
+function loadVoices(){try{voices=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang)&&!NOVELTY.test(v.name))}catch(e){voices=[]}}
+try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices;let tries=0;const iv=setInterval(()=>{loadVoices();if(voices.length||++tries>20)clearInterval(iv)},250)}catch(e){}
+function tier(v){const n=v.name;
+  if(/premium|neural|natural|online/i.test(n))return 3;
+  if(/enhanced|siri|google/i.test(n))return 2;
+  if(/compact|espeak|e-speak|mbrola/i.test(n))return 0;
+  return 1}
+function rank(v){let s=tier(v)*10;if(/en[-_]GB/i.test(v.lang))s+=3;else if(/en[-_]US/i.test(v.lang))s+=2;if(/samantha|daniel|serena|ava|zoe|evan|libby|sonia|ryan|aria|jenny|guy|kate|oliver/i.test(v.name))s+=2;if(v.localService)s+=1;return s}
+const TIER_LABEL=["base","standard","buona","ottima"];
 const sameLang=(v,l)=>v.lang.replace("_","-").toLowerCase().startsWith(l.toLowerCase());
 function voicePair(accent){
   const sorted=[...voices].sort((a,b)=>rank(b)-rank(a));
   let main=voices.find(v=>v.name===S.set.voice)||sorted[0]||null;
-  if(accent){const loc=sorted.filter(v=>sameLang(v,accent));if(loc.length){main=loc[0];return [main,loc[1]||sorted.find(v=>v!==main)||main]}}
-  const other=sorted.find(v=>v!==main&&v.lang!==main?.lang)||sorted.find(v=>v!==main)||main;return [main,other]
+  if(accent&&S.set.accents!==false&&main){const loc=sorted.filter(v=>sameLang(v,accent)&&tier(v)>=tier(main));if(loc.length){const m=loc[0];return [m,loc[1]||sorted.find(v=>v!==m&&tier(v)>=tier(m)-1)||m]}}
+  const other=sorted.find(v=>v!==main&&v.lang!==main?.lang&&tier(v)>=tier(main||{name:""})-1)||sorted.find(v=>v!==main)||main;return [main,other]
 }
-function utter(text,v,rate,pitch){const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-GB";u.rate=rate||1;u.pitch=pitch||1;return u}
+function chunks(text){const parts=String(text).match(/[^.!?;]+[.!?;]*\s*/g)||[String(text)];const out=[];let cur="";for(const p of parts){if((cur+p).length>180&&cur){out.push(cur);cur=p}else cur+=p}if(cur.trim())out.push(cur);return out}
+function utter(text,v,rate,pitch){const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-GB";u.rate=Math.max(.5,Math.min(1.5,(rate||1)*(S.set.rate||1)));u.pitch=pitch||1;return u}
 function stopVoice(){try{speechSynthesis.cancel()}catch(e){}}
-function say(text,rate,accent){if(!("speechSynthesis" in window))return toast("La voce non è disponibile su questo browser.");stopVoice();const [v]=voicePair(accent);speechSynthesis.speak(utter(text,v,rate||.95))}
-function sayLines(lines,rate,accent){if(!("speechSynthesis" in window))return toast("La voce non è disponibile su questo browser.");stopVoice();const [a,b]=voicePair(accent);lines.forEach(l=>speechSynthesis.speak(utter(l.text,l.s==="A"?a:b,rate,a===b?(l.s==="A"?1.15:.85):1)))}
+function speakQ(list){try{speechSynthesis.cancel();if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}setTimeout(()=>list.forEach(u=>speechSynthesis.speak(u)),60)}
+function say(text,rate,accent){if(!("speechSynthesis" in window))return toast("La voce non è disponibile su questo browser.");loadVoices();const [v]=voicePair(accent);speakQ(chunks(text).map(t=>utter(t,v,rate||.95)))}
+function sayLines(lines,rate,accent){if(!("speechSynthesis" in window))return toast("La voce non è disponibile su questo browser.");loadVoices();const [a,b]=voicePair(accent);const same=!b||a===b;speakQ(lines.flatMap(l=>chunks(l.text).map(t=>utter(t,l.s==="A"?a:b,rate,same?(l.s==="A"?1.08:.92):1))))}
 
 /* ---------- voice in ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -815,7 +824,6 @@ function progress(){
 
 /* ---------- settings ---------- */
 function settings(){
-  const [v]=voicePair();
   shell("Impostazioni",`<div class="card"><h2>Impostazioni</h2>
    <h3 class="q">Modalità AI (facoltativa, gratis)</h3>
    <p class="ex">Con una chiave gratuita di Google Gemini l'app ti propone conversazioni libere con correzioni su misura e contenuti sempre nuovi. Senza chiave funziona tutto lo stesso, con i contenuti già inclusi.</p>
@@ -823,9 +831,11 @@ function settings(){
    <p class="meta">La chiave resta solo su questo dispositivo. Nel piano gratuito Google può usare i testi inviati per migliorare i suoi servizi: non scrivere dati personali nelle conversazioni.</p>
    <div class="field"><label for="k">Chiave Gemini</label><input id="k" type="password" autocomplete="off" value="${esc(S.set.key)}" placeholder="AIza…"></div>
    <div class="row"><button class="primary" id="ks">Salva e prova</button>${S.set.key?`<button id="kd">Rimuovi chiave</button>`:""}</div><p class="meta" id="kr"></p>
-   <h3 class="q">Voce inglese</h3><p class="meta">Negli ascolti delle città l'app usa, se il telefono le ha, voci con l'accento del posto.</p>
-   <div class="field"><select id="vs">${voices.length?[...voices].sort((a,b)=>rank(b)-rank(a)).map(x=>`<option value="${esc(x.name)}" ${v&&x.name===v.name?"selected":""}>${esc(x.name)} (${esc(x.lang)})</option>`).join(""):`<option>Voce predefinita</option>`}</select></div>
-   <div class="row"><button id="vt">Prova la voce</button></div>
+   <h3 class="q">Voce inglese</h3><p class="ex">La voce è quella del tuo telefono. Qui sotto trovi le voci inglesi, dalla migliore. Tocca una voce per sentirla e sceglierla.</p>
+   <div class="vlist" id="vl"></div>
+   <div class="field q"><label for="vr">Velocità: <span id="vrv">${Math.round((S.set.rate||1)*100)}%</span></label><input id="vr" type="range" min="0.7" max="1.2" step="0.05" value="${S.set.rate||1}"></div>
+   <label class="chk"><input type="checkbox" id="vacc" ${S.set.accents!==false?"checked":""}> Usa gli accenti locali nelle città (solo se la voce è di buona qualità)</label>
+   <details class="hint q"><summary><b>Voci molto più naturali, gratis</b></summary><p class="ex">Il telefono può scaricare voci di qualità superiore, che poi l'app usa da sola:</p><p class="ex"><b>iPhone:</b> Impostazioni › Accessibilità › Contenuti letti ad alta voce › Voci › Inglese. Scarica una voce <b>Premium</b> o <b>Migliorata</b>, per esempio Ava, Zoe, Evan (USA), Serena o Daniel (UK).</p><p class="ex"><b>Android:</b> Impostazioni › Accessibilità › Sintesi vocale › Motore Google › Installa dati vocali › Inglese, e scegli una voce.</p><p class="ex">Poi chiudi e riapri l'app e scegli la nuova voce qui sopra.</p></details>
    <h3 class="q">Promemoria giornaliero</h3>
    <p class="ex">Scarica un evento ricorrente per il calendario del telefono: ti avvisa ogni giorno all'ora che scegli.</p>
    <div class="field"><label for="tm">Orario</label><input id="tm" type="time" value="${esc(S.set.time)}"></div>
@@ -837,8 +847,13 @@ function settings(){
   $("#hm").onclick=home;$("#guide").onclick=()=>aiGuide(0);
   $("#ks").onclick=async()=>{S.set.key=$("#k").value.trim();S.set.model="";save();if(!S.set.key){$("#kr").textContent="Chiave rimossa.";return}$("#kr").textContent="Provo la chiave…";try{const r=await ask('Say hello to an Italian learner of English in one short English sentence. Format: {"line":"..."}');$("#kr").textContent="Funziona! "+String(r.line||"")}catch(e){$("#kr").textContent=aiErr(e)+(e?.message?" ("+e.message+")":"")}};
   if($("#kd"))$("#kd").onclick=()=>{S.set.key="";S.set.model="";save();settings()};
-  $("#vs").onchange=e=>{S.set.voice=e.target.value;save()};
-  $("#vt").onclick=()=>say("Hi! This is how I sound. Shall we practise some English today?");
+  const drawV=()=>{loadVoices();const cur=voicePair()[0];const list=[...voices].sort((a,b)=>rank(b)-rank(a)).slice(0,14);
+    $("#vl").innerHTML=list.length?list.map((x,i)=>`<button class="vopt ${cur&&x.name===cur.name?"pick":""}" data-v="${i}"><b>${esc(x.name.replace(/\s*\(.*?\)\s*/g," ").trim()||x.name)}</b><span class="meta">${esc(x.lang.replace("_","-"))} · qualità ${TIER_LABEL[tier(x)]}</span></button>`).join(""):`<p class="meta">Il telefono non ha ancora caricato le voci. Riprova tra un attimo.</p>`;
+    $$(".vopt").forEach(b=>b.onclick=()=>{const x=list[+b.dataset.v];S.set.voice=x.name;save();drawV();say("Hi! This is how I sound. Shall we practise some English today?")})};
+  drawV();setTimeout(drawV,800);
+  $("#vr").oninput=e=>{S.set.rate=+e.target.value;$("#vrv").textContent=Math.round(S.set.rate*100)+"%";save()};
+  $("#vr").onchange=()=>say("This is my new speed.");
+  $("#vacc").onchange=e=>{S.set.accents=e.target.checked;save()};
   $("#ics").onclick=()=>{const t=$("#tm").value||"20:00";S.set.time=t;save();const [h,m]=t.split(":");const d=today().replace(/-/g,"");const url=location.href.split("#")[0];
     const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//English Passport//IT","BEGIN:VEVENT","UID:ep-daily-"+Date.now()+"@english-passport","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+d+"T"+h+m+"00","DURATION:PT15M","RRULE:FREQ=DAILY","SUMMARY:Inglese: sessione di 15 minuti","DESCRIPTION:Apri English Passport: "+url,"URL:"+url,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:È ora di inglese!","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
     download("promemoria-inglese.ics",ics,"text/calendar")};
