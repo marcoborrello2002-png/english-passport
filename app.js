@@ -328,6 +328,7 @@ const SPQ=[[0,"I would like a coffee, please."],[1,"Could you tell me where the 
 
 /* ---------- shell ---------- */
 function shell(title,inner,stepKey){
+  try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}
   const pips=stepKey?`<div class="pips">${STEPS.map(([k])=>`<i class="pip ${S.today?.steps[k]?"ok":k===stepKey?"on":""}"></i>`).join("")}</div>`:"";
   app.innerHTML=`<div class="head"><button class="link" id="out">← Passaporto</button>${pips}<span class="meta">${esc(title)}</span></div><div class="stage" id="stage">${inner}</div>`;
   $("#out").onclick=()=>{stopVoice();stopMic();home()};

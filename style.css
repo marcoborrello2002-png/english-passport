@@ -15,11 +15,11 @@ h2{font-size:clamp(24px,3.4vw,32px);font-weight:800}
 h3{font-size:19px;font-weight:600}
 p{margin:0}
 button{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--mute)}
+@media (hover:hover){button:hover{border-color:var(--mute)}}
 button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 button:disabled{opacity:.45;cursor:default}
 .primary{background:var(--pass);border-color:var(--pass);color:#fff}
-.primary:hover{background:var(--pass2);border-color:var(--pass2)}
+@media (hover:hover){.primary:hover{background:var(--pass2);border-color:var(--pass2)}}
 .sky{background:var(--sky);border-color:var(--sky);color:#fff}
 .good{border-color:var(--ok);color:var(--ok)}.bad{border-color:var(--bad);color:var(--bad)}.mid{border-color:var(--mid);color:var(--mid)}
 .ghost{background:transparent}
@@ -187,7 +187,8 @@ details summary{cursor:pointer}
 details .ex{margin-top:8px}
 .band.top{position:relative}
 .gear{position:absolute;right:max(5vw,16px);top:calc(14px + env(safe-area-inset-top,0px));background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);color:#fff;display:flex;align-items:center;gap:6px;padding:6px 12px;min-height:40px;font-size:14px;border-radius:999px;z-index:1}
-.gear:hover{border-color:#fff}
+@media (hover:hover){.gear:hover{border-color:#fff}}
 .band.top h1{padding-right:0}
 @media(max-width:760px){.band.top .toprow{padding-top:34px}}
 @media(max-width:760px){.intro-top{padding-top:34px}}
+button{-webkit-tap-highlight-color:transparent}
