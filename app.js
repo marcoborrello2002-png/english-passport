@@ -70,18 +70,25 @@ function sayLines(lines,rate,accent){if(!("speechSynthesis" in window))return to
 /* ---------- voice in ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=null,listening=false;
+function micMsg(t){const p=$("#partial");if(p)p.textContent=t}
 function micToggle(){
   if(!SR)return;
-  if(listening&&rec){rec.stop();return}
+  if(listening&&rec){try{rec.stop()}catch(e){}return}
   stopVoice();
   try{
     rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
-    const ta=$("#say");const base=ta?ta.value.trim():"";
-    rec.onresult=e=>{let fin="",tmp="";for(const r of e.results){if(r.isFinal)fin+=r[0].transcript;else tmp+=r[0].transcript}const t=$("#say");if(t)t.value=(base+" "+fin).trim();const p=$("#partial");if(p)p.textContent=tmp};
-    rec.onend=()=>{listening=false;$("#mic")?.classList.remove("on");const p=$("#partial");if(p)p.textContent=""};
-    rec.onerror=e=>{listening=false;$("#mic")?.classList.remove("on");if(e.error==="not-allowed"||e.error==="service-not-allowed")toast("Microfono non consentito. Puoi usare il microfono della tastiera.");else if(e.error!=="no-speech"&&e.error!=="aborted")toast("Non ho sentito bene, riprova.")};
+    const ta=$("#say");const base=ta?ta.value.trim():"";let fin="",tmp="",got=false,err="";
+    const put=()=>{const t=$("#say");if(t)t.value=(base+" "+fin+" "+tmp).replace(/\s+/g," ").trim()};
+    rec.onstart=()=>micMsg("Ti ascolto… parla in inglese, poi tocca di nuovo il microfono.");
+    rec.onresult=e=>{fin="";tmp="";for(const r of e.results){if(r.isFinal)fin+=r[0].transcript+" ";else tmp+=r[0].transcript+" "}got=true;put()};
+    rec.onend=()=>{listening=false;$("#mic")?.classList.remove("on");put();
+      if(got)micMsg("Fatto. Se vuoi correggi il testo, poi premi il pulsante.");
+      else if(!err)micMsg("Non ho ricevuto niente. Riprova parlando subito dopo il tocco, oppure tocca il riquadro e usa il microfono della tastiera (impostala in inglese).")};
+    rec.onerror=e=>{err=e.error;listening=false;$("#mic")?.classList.remove("on");
+      const m={"not-allowed":"Il microfono non è consentito per questo sito. Controlla i permessi del browser, oppure usa il microfono della tastiera.","service-not-allowed":"Il riconoscimento vocale non è disponibile qui (su iPhone serve Siri attivo). Tocca il riquadro e usa il microfono della tastiera.","no-speech":"Non ho sentito niente. Tocca il microfono e parla subito.","network":"Serve internet per il riconoscimento vocale.","audio-capture":"Non trovo il microfono."}[e.error];
+      if(e.error!=="aborted")micMsg(m||"Non ho capito, riprova o usa il microfono della tastiera.")};
     rec.start();listening=true;$("#mic")?.classList.add("on");
-  }catch(e){toast("Il riconoscimento vocale non parte su questo browser.")}
+  }catch(e){micMsg("Il riconoscimento vocale non parte su questo browser: tocca il riquadro e usa il microfono della tastiera.")}
 }
 function composer(ph){return `<div class="composer q">${SR?`<button class="mic" id="mic" aria-label="Parla">${ICON_MIC}</button>`:""}<textarea id="say" placeholder="${esc(ph)}" autocapitalize="sentences"></textarea><span></span></div><p class="partial" id="partial">${SR?"Premi il microfono e parla in inglese. Puoi anche scrivere.":"Tocca il campo e usa il microfono della tastiera (impostala in inglese) oppure scrivi."}</p>`}
 function bindComposer(onSend){const m=$("#mic");if(m)m.onclick=micToggle;const ta=$("#say");if(onSend&&ta)ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();onSend()}}}
