@@ -96,19 +96,30 @@ function stopMic(){if(listening&&rec){try{rec.stop()}catch(e){}}}
 
 /* ---------- own-voice recorder ---------- */
 const canRec=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder);
-let mrec=null,mstream=null;
+let mrec=null,mstream=null,lastRec=null;
 function recorderHTML(){return canRec?`<div class="row recrow"><button class="ghost" id="recb">Registra la tua voce</button><audio id="recp" controls hidden></audio></div>`:""}
-function bindRecorder(){
-  const b=$("#recb");if(!b)return;
+function bindRecorder(onRec){
+  const b=$("#recb");if(!b)return;lastRec=null;
   b.onclick=async()=>{
     if(mrec&&mrec.state==="recording"){mrec.stop();return}
     stopMic();stopVoice();
     try{mstream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return toast("Microfono non consentito per la registrazione.")}
     const chunks=[];mrec=new MediaRecorder(mstream);
     mrec.ondataavailable=e=>chunks.push(e.data);
-    mrec.onstop=()=>{mstream.getTracks().forEach(t=>t.stop());const a=$("#recp");if(a){a.src=URL.createObjectURL(new Blob(chunks,{type:mrec.mimeType||"audio/webm"}));a.hidden=false;a.play().catch(()=>{})}const bb=$("#recb");if(bb){bb.textContent="Registra di nuovo";bb.classList.remove("on")}};
+    mrec.onstop=()=>{mstream.getTracks().forEach(t=>t.stop());lastRec=new Blob(chunks,{type:mrec.mimeType||"audio/webm"});const a=$("#recp");if(a){a.src=URL.createObjectURL(lastRec);a.hidden=false;a.play().catch(()=>{})}if(onRec)onRec(lastRec);const bb=$("#recb");if(bb){bb.textContent="Registra di nuovo";bb.classList.remove("on")}};
     mrec.start();b.textContent="Stop registrazione";b.classList.add("on");setTimeout(()=>{if(mrec&&mrec.state==="recording")mrec.stop()},9000);
   };
+}
+
+async function blobToWav64(blob){
+  const buf=await blob.arrayBuffer();const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC();
+  const dec=await new Promise((res,rej)=>{const p=ac.decodeAudioData(buf,res,rej);if(p&&p.then)p.then(res,rej)});
+  const rate=16000,len=Math.ceil(dec.duration*rate);const off=new OfflineAudioContext(1,len,rate);const src=off.createBufferSource();src.buffer=dec;src.connect(off.destination);src.start();
+  const out=await off.startRendering();ac.close&&ac.close();const d=out.getChannelData(0);
+  const ab=new ArrayBuffer(44+d.length*2),v=new DataView(ab);const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,"RIFF");v.setUint32(4,36+d.length*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,d.length*2,true);
+  for(let i=0;i<d.length;i++){const x=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}
+  const bytes=new Uint8Array(ab);let bin="";for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin);
 }
 
 /* ---------- text matching ---------- */
@@ -129,13 +140,13 @@ function wordDiff(said,target){
 const MODELS=["gemini-flash-latest","gemini-3.8-flash","gemini-3.6-flash","gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-2.5-flash"];
 const aiOn=()=>!!S.set.key;
 const cleanKey=k=>String(k||"").replace(/[\s"'“”‘’]/g,"");
-async function ask(prompt){
+async function ask(prompt,extra){
   if(!aiOn())throw{code:"no_ai"};
   const list=S.set.model?[S.set.model,...MODELS.filter(m=>m!==S.set.model)]:MODELS;
   let last=null,keyErr=null;
   for(const m of list){
     let r;
-    try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":cleanKey(S.set.key)},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt+"\nReply with valid JSON only."}]}],generationConfig:{responseMimeType:"application/json",temperature:.9}})})}
+    try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":cleanKey(S.set.key)},body:JSON.stringify({contents:[{role:"user",parts:[...(extra||[]),{text:prompt+"\nReply with valid JSON only."}]}],generationConfig:{responseMimeType:"application/json",temperature:.9}})})}
     catch(e){throw{code:"network"}}
     if(!r.ok){
       const j=await r.json().catch(()=>({}));const msg=j?.error?.message||"";const st=j?.error?.status||"";
@@ -622,18 +633,38 @@ function shadowCard(){
     const c=currentCity();const ns=nextScene(c,"talk");const scene=ns?{cid:c.id,j:ns.j}:null;
     if(R.mode==="ai")return talkStart(ns?`${C.talks[ns.i].title} (scene set in ${c.name}); you are the ${C.talks[ns.i].role}`:null,true,scene);
     return guidedStart(true,ns?ns.i:undefined,scene)}
-  const it=R.items[R.k];
+  const it=R.items[R.k];R.aiScore=null;
   shell(R.counted?"Parlato":"Ripeti dopo di me",`<div class="card"><p class="meta">Frase ${R.k+1} di ${R.items.length} · Ascolta e ripeti</p><h2 class="q" id="tgt">${esc(it.en)}</h2><p class="exit">${esc(it.it)}</p>
-   <div class="row"><button class="ghost" id="h">Ascolta</button><button class="ghost" id="hs">Più lenta</button></div>${composer("Quello che dici apparirà qui")}${recorderHTML()}
+   <div class="row"><button class="ghost" id="h">Ascolta</button><button class="ghost" id="hs">Più lenta</button></div>${composer("Quello che dici apparirà qui")}${recorderHTML()}${canRec?`<div class="row" id="aiprow" hidden><button class="primary" id="aip">${aiOn()?"Valuta la mia pronuncia":"Valuta la pronuncia con l'AI"}</button></div><div id="aifb"></div>`:""}
    <div id="res"></div><div class="row"><button class="primary" id="chk">Controlla</button><button class="link" id="sk">Salta</button></div></div>`,R.counted?"speak":null);
-  $("#h").onclick=()=>say(it.en,.95);$("#hs").onclick=()=>say(it.en,.7);bindComposer(null);bindRecorder();
+  $("#h").onclick=()=>say(it.en,.95);$("#hs").onclick=()=>say(it.en,.7);bindComposer(null);
+  bindRecorder(()=>{const r=$("#aiprow");if(r)r.hidden=false;if(aiOn())aiPron(it)});
+  if($("#aip"))$("#aip").onclick=()=>aiOn()?aiPron(it):aiGuide(0);
   $("#sk").onclick=()=>{stopMic();R.scores.push(40);R.k++;shadowCard()};
   $("#chk").onclick=()=>{stopMic();if($("#chk").dataset.done){R.k++;return shadowCard()}const v=$("#say").value.trim();if(!v)return toast("Prima ripeti la frase a voce o scrivila.");
-    const s=similarity(v,it.en);R.scores.push(s);S.seen.shadow.push(lv*100+it.i);if(S.seen.shadow.length>200)S.seen.shadow.shift();if(s<60)addMistake("phrase",it.en,it.it,"pronuncia");else addXP(s>=85?6:3);save();
+    const s0=similarity(v,it.en);const s=R.aiScore!=null?Math.round((s0+R.aiScore)/2):s0;R.aiScore=null;R.scores.push(s);S.seen.shadow.push(lv*100+it.i);if(S.seen.shadow.length>200)S.seen.shadow.shift();if(s<60)addMistake("phrase",it.en,it.it,"pronuncia");else addXP(s>=85?6:3);save();
     const d=wordDiff(v,it.en);$("#tgt").innerHTML=d.html;
     $("#res").innerHTML=`<div class="hint"><span class="sim">${s}%</span> <span class="${s>=80?"ok-t":s>=55?"":"bad-t"}">${s>=80?"Perfetto!":s>=55?"Quasi! Le parole in rosso non sono state capite.":"Riascolta con calma: le parole in rosso non sono state capite."}</span>${d.miss.length?`<p class="meta" style="margin-top:8px">Tocca una parola per sentirla da sola:</p><div class="chips">${d.miss.slice(0,6).map(w=>`<button data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>`:""}</div>`;
     $$("[data-w]").forEach(b=>b.onclick=()=>say(b.dataset.w,.75));
     $("#chk").textContent="Avanti";$("#chk").dataset.done="1"};
+}
+async function aiPron(it){
+  if(!lastRec)return toast("Prima registra la tua voce.");
+  const fb=$("#aifb");if(!fb)return;fb.innerHTML=loading("Ascolto la tua registrazione…");$("#aip")&&($("#aip").disabled=true);
+  try{
+    const b64=await blobToWav64(lastRec);
+    const r=await ask(`You are a friendly English pronunciation coach for an Italian learner (level ${LV[S.lv.speak]}). The attached audio is the learner reading this target sentence aloud: "${it.en}".
+Listen carefully to the AUDIO (not the text). Transcribe exactly what you hear, then judge pronunciation, rhythm and intonation compared with natural English.
+Format: {"heard":"exact transcription of what was said","score":0-100 integer,"words":[{"w":"word from the target sentence","ok":true or false,"tip_it":"if not ok: short Italian tip on how to pronounce it, e.g. sounds like..."}],"overall_it":"two short Italian sentences: what was good, the main thing to improve"}
+Include every word of the target sentence in "words", in order. Be honest but encouraging; typical Italian accent alone is not an error if the word is clearly understandable.`,[{inline_data:{mime_type:"audio/wav",data:b64}}]);
+    const sc=Math.max(0,Math.min(100,Math.round(+r.score||0)));const ws=Array.isArray(r.words)?r.words:[];
+    if(r.heard&&$("#say")&&!$("#say").value.trim())$("#say").value=String(r.heard);
+    R.aiScore=sc;
+    fb.innerHTML=`<div class="hint"><p><span class="sim">${sc}</span> <b>Pronuncia valutata dall'AI</b></p><p class="ex q">${ws.length?ws.map(x=>`<span class="${x.ok===false?"w-miss":"w-ok"}">${esc(x.w)}</span>`).join(" "):""}</p><p class="ex">${esc(r.overall_it||"")}</p>${ws.filter(x=>x.ok===false&&x.tip_it).slice(0,5).map(x=>`<div class="fix"><p><b>${esc(x.w)}</b> <button class="link" data-pw="${esc(x.w)}">ascolta</button></p><p class="meta">${esc(x.tip_it)}</p></div>`).join("")}<p class="meta q">Ho sentito: “${esc(r.heard||"")}”</p></div>`;
+    $$("[data-pw]").forEach(b=>b.onclick=()=>say(b.dataset.pw,.7));
+    if(sc>=85)addXP(5);
+  }catch(e){fb.innerHTML=`<div class="hint">${esc(e?.code?aiErr(e):"Non riesco a leggere la registrazione su questo browser.")}</div>`}
+  $("#aip")&&($("#aip").disabled=false);
 }
 function speakDone(convScore,html){
   const sc=Math.round(((R.shadowAvg??convScore)+convScore)/2);
