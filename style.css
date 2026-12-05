@@ -105,7 +105,7 @@ textarea{min-height:96px;resize:vertical}
 @media(max-width:760px){.toprow{grid-template-columns:1fr}.pass{grid-template-columns:1fr}.pass .stub{border-left:0;border-top:2px dashed var(--line)}.grid2{grid-template-columns:1fr}}
 @media(max-width:480px){.visa{width:82px;height:82px}.visa b{font-size:24px}.stop b{font-size:13px}.stop span{display:none}.composer{grid-template-columns:auto minmax(0,1fr)}.composer .send{grid-column:1/-1}}
 .safe{padding-top:env(safe-area-inset-top,0px)}
-.top{padding-top:calc(clamp(24px,4vw,48px) + env(safe-area-inset-top,0px))}
+.top{padding-top:calc(clamp(24px,4vw,48px) + 16px + env(safe-area-inset-top,0px))}
 .head{padding-top:calc(12px + env(safe-area-inset-top,0px))}
 .field{margin-top:16px}.field label{display:block;font-weight:600;margin-bottom:6px}
 select{font:16px Inter,sans-serif;width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
@@ -190,3 +190,4 @@ details .ex{margin-top:8px}
 .gear:hover{border-color:#fff}
 .band.top h1{padding-right:0}
 @media(max-width:760px){.band.top .toprow{padding-top:34px}}
+@media(max-width:760px){.intro-top{padding-top:34px}}

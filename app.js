@@ -7,6 +7,7 @@ const KEY="ep2_state";
 const CODES={london:"LHR",edinburgh:"EDI",dublin:"DUB",liverpool:"LPL",newyork:"JFK",sanfrancisco:"SFO",sydney:"SYD",vancouver:"YVR",capetown:"CPT",auckland:"AKL"};
 const RANKS=[[0,"Turista"],[300,"Viaggiatore"],[1000,"Esploratore"],[2500,"Giramondo"],[5000,"Cittadino del mondo"],[10000,"Ambasciatore"]];
 const GOAL=100;
+const GEAR=`<button class="gear" id="gear" aria-label="Impostazioni"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Impostazioni</span></button>`;
 const app=document.getElementById("app");
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
@@ -339,7 +340,7 @@ function home(){
   const sub=dayDone()?"Sessione di oggi completata. Se vuoi, allenati ancora con gli extra.":`Oggi circa 15 minuti, oppure 5 se vai di fretta.${due?` ${due} parol${due==1?"a":"e"} da ripassare.`:""}`;
   const days=[];const start=addDays(today(),-83);for(let i=0;i<84;i++){const d=addDays(start,i);const r=S.days[d];days.push(`<i class="st ${r?.done?"d":r?.frozen?"f":r?.n?"p":""} ${d===today()?"t":""}" title="${d}"></i>`)}
   app.innerHTML=`
-  <section class="band top"><button class="gear" id="gear" aria-label="Impostazioni"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Impostazioni</span></button><div class="wrap toprow">
+  <section class="band top">${GEAR}<div class="wrap toprow">
     <div><h1>${st?`${st} giorn${st==1?"o":"i"} di fila`:"Si parte!"}</h1><p class="sub">${esc(sub)}</p>
       <div class="xpbar"><div class="ring" style="--p:${pct}"><span>${xpT}</span></div><div><b>${esc(rk.name)}</b> · ${S.xp} punti<br><span>${rk.next?`${rk.next[0]-S.xp} al grado ${esc(rk.next[1])}`:"Grado massimo"} · obiettivo di oggi ${GOAL}${S.freezes?` · salva-serie ${S.freezes}`:""}</span></div></div></div>
     <div class="visas">${Object.keys(SK).map(k=>`<div class="visa"><b>${LV[S.lv[k]]}</b><span>${SK[k]}</span></div>`).join("")}</div>
@@ -421,12 +422,12 @@ function cityView(id){
 
 /* ---------- placement ---------- */
 function intro(){
-  app.innerHTML=`<section class="band top"><div class="wrap"><h1>Il tuo passaporto per l'inglese</h1><p class="sub">Prima di partire capiamo il tuo livello: parole, ascolto e parlato. Da qui nasce tutto: la città da cui parti, le parole che impari, i dialoghi e le conversazioni. Ci vogliono circa 8 minuti.</p></div></section>
+  app.innerHTML=`<section class="band top">${GEAR}<div class="wrap intro-top"><h1>Il tuo passaporto per l'inglese</h1><p class="sub">Prima di partire capiamo il tuo livello: parole, ascolto e parlato. Da qui nasce tutto: la città da cui parti, le parole che impari, i dialoghi e le conversazioni. Ci vogliono circa 8 minuti.</p></div></section>
   <section class="band"><div class="wrap"><div class="pass"><div class="main"><div class="route">${[["Parole","15 domande"],["Ascolto","4 frasi"],["Parlato","4 frasi"],["Visto","la tua partenza"]].map((s,i)=>`<div class="stop"><div class="dot">${i+1}</div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div>
   <div class="stub"><button class="primary" id="go">Inizia il test</button><button class="link" id="skip">Salta, parto da A2</button><button class="link" id="imp">Ho un backup da importare</button></div></div></div></section>`;
   $("#go").onclick=()=>{R={i:0,score:[0,0,0,0,0],qs:VQ.map(q=>({lv:q[0],w:q[1],right:q[2][0],opts:shuffle(q[2])}))};testVocab()};
   $("#skip").onclick=()=>{S.placed=true;S.placedAt=today();S.cur="";save();home()};
-  $("#imp").onclick=settings;
+  $("#imp").onclick=settings;$("#gear").onclick=settings;
 }
 function testVocab(){
   if(R.i>=R.qs.length){let l=0;for(let k=0;k<5;k++){if(R.score[k]>=2)l=k+1;else break}R.vocab=Math.min(4,l);R.li=0;R.lok=[];return testListen()}
