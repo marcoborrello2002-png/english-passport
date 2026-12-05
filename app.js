@@ -117,28 +117,34 @@ function wordDiff(said,target){
 }
 
 /* ---------- optional AI (Gemini, user's own free key) ---------- */
-const MODELS=["gemini-flash-latest","gemini-2.5-flash","gemini-2.0-flash"];
+const MODELS=["gemini-flash-latest","gemini-3.8-flash","gemini-3.6-flash","gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-2.5-flash"];
 const aiOn=()=>!!S.set.key;
+const cleanKey=k=>String(k||"").replace(/[\s"'“”‘’]/g,"");
 async function ask(prompt){
   if(!aiOn())throw{code:"no_ai"};
   const list=S.set.model?[S.set.model,...MODELS.filter(m=>m!==S.set.model)]:MODELS;
-  let last=null;
+  let last=null,keyErr=null;
   for(const m of list){
     let r;
-    try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":S.set.key},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt+"\nReply with valid JSON only."}]}],generationConfig:{responseMimeType:"application/json",temperature:.9}})})}
+    try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":cleanKey(S.set.key)},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt+"\nReply with valid JSON only."}]}],generationConfig:{responseMimeType:"application/json",temperature:.9}})})}
     catch(e){throw{code:"network"}}
-    if(r.status===404){last={code:"model"};continue}
-    if(r.status===429)throw{code:"rate_limited"};
-    if(r.status===400||r.status===401||r.status===403){const j=await r.json().catch(()=>({}));throw{code:"key",message:j?.error?.message||""}}
-    if(!r.ok)throw{code:"http"+r.status};
+    if(!r.ok){
+      const j=await r.json().catch(()=>({}));const msg=j?.error?.message||"";const st=j?.error?.status||"";
+      const reasons=JSON.stringify(j?.error?.details||[]);
+      const isKey=r.status===401||/API_KEY_INVALID|API key not valid|API_KEY_|ACCESS_TOKEN|unregistered callers|SERVICE_DISABLED/i.test(msg+reasons);
+      if(isKey){keyErr={code:"key",message:msg};break}
+      if(r.status===429){last={code:"rate_limited",message:msg};continue}
+      if(r.status===404||r.status===403||r.status===400||st==="NOT_FOUND"){last={code:"model",message:msg};continue}
+      last={code:"http"+r.status,message:msg};continue;
+    }
     const j=await r.json();const txt=j?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("")||"";
     if(S.set.model!==m){S.set.model=m;save()}
     const clean=txt.replace(/^```(?:json)?\s*/i,"").replace(/```\s*$/,"").trim();
-    try{return JSON.parse(clean)}catch(e){throw{code:"parse"}}
+    try{return JSON.parse(clean)}catch(e){const mm=clean.match(/\{[\s\S]*\}/);if(mm)try{return JSON.parse(mm[0])}catch(_){}throw{code:"parse"}}
   }
-  throw last||{code:"model"};
+  throw keyErr||last||{code:"model"};
 }
-function aiErr(e){return e?.code==="key"?"La chiave Gemini non è valida o non è attiva. Controllala nelle Impostazioni.":e?.code==="rate_limited"?"Hai raggiunto il limite gratuito di richieste per ora. Riprova tra qualche minuto.":e?.code==="network"?"Sembri offline: la modalità AI ha bisogno di internet.":"L'AI non ha risposto bene. Riprova tra poco."}
+function aiErr(e){return e?.code==="key"?"La chiave Gemini non è valida o non è attiva. Controllala nelle Impostazioni.":e?.code==="rate_limited"?"Hai raggiunto il limite gratuito di richieste per ora. Riprova tra qualche minuto.":e?.code==="network"?"Sembri offline: la modalità AI ha bisogno di internet.":e?.code==="model"?"Google non ha accettato nessuno dei modelli AI provati con questa chiave.":"L'AI non ha risposto bene. Riprova tra poco."}
 
 /* ---------- AI prompts ---------- */
 const THEMES=["checking in at a hotel","ordering food at a restaurant","asking for directions","a gate change at the airport","renting a car","buying train tickets","chatting with a stranger at a bar","at the pharmacy","booking a guided tour","small talk with a new colleague","changing a booking on the phone","lost luggage","making weekend plans with a friend","a problem with the hotel room","shopping for clothes","talking about hobbies at a party"];
@@ -791,8 +797,8 @@ function aiGuide(step){
   const steps=[
    [`Cosa ottieni`,`<p class="ex">Con una chiave gratuita di Google Gemini l'app diventa un insegnante che risponde davvero:</p><ul class="ex"><li>conversazioni libere su qualsiasi situazione, con correzioni su misura;</li><li>parole e dialoghi sempre nuovi, anche oltre il livello C1.</li></ul><p class="ex">Costa zero: serve solo un account Google, non la carta di credito. La chiave resta solo su questo telefono.</p><p class="meta">Nel piano gratuito Google può usare i testi inviati per migliorare i suoi servizi: non scrivere dati personali nelle conversazioni.</p>`],
    [`Apri Google AI Studio`,`<p class="ex">Tocca il pulsante qui sotto: si apre la pagina di Google in una nuova scheda.</p><div class="row"><a class="btn primary" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Apri aistudio.google.com</a></div><p class="ex q">Accedi con il tuo account Google. Se è la prima volta, accetta i termini d'uso. Poi torna qui e premi Avanti.</p>`],
-   [`Crea e copia la chiave`,`<ol class="ex"><li>Nella pagina, premi <b>"Create API key"</b> (o "Crea chiave API").</li><li>Se ti chiede un progetto, accetta quello proposto.</li><li>Comparirà una chiave lunga che inizia con <b>AIza</b>. Premi l'icona per copiarla.</li></ol><p class="meta">Se vedi già una chiave nell'elenco, puoi copiare quella.</p>`],
-   [`Incolla e prova`,`<div class="field"><label for="gk">La tua chiave</label><input id="gk" type="password" autocomplete="off" placeholder="AIza…" value="${esc(S.set.key)}"></div><div class="row">${navigator.clipboard?.readText?`<button id="paste">Incolla</button>`:""}<button class="primary" id="test">Attiva e prova</button></div><p class="ex" id="gr"></p>`]
+   [`Crea e copia la chiave`,`<ol class="ex"><li>Nella pagina, premi <b>"Create API key"</b> (o "Crea chiave API").</li><li>Se ti chiede un progetto, accetta quello proposto.</li><li>Apri la chiave appena creata e premi <b>"Copy key"</b> (Copia chiave). Le chiavi nuove iniziano con <b>AQ.</b>, quelle vecchie con <b>AIza</b>: vanno bene tutte e due.</li></ol><p class="meta">Attenzione: nell'elenco la chiave appare accorciata con dei puntini. Copiala sempre con il pulsante, non selezionando il testo, altrimenti non funziona.</p>`],
+   [`Incolla e prova`,`<div class="field"><label for="gk">La tua chiave</label><input id="gk" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AQ.… oppure AIza…" value="${esc(S.set.key)}"></div><div class="row">${navigator.clipboard?.readText?`<button id="paste">Incolla</button>`:""}<button class="primary" id="test">Attiva e prova</button></div><p class="ex" id="gr"></p>`]
   ];
   const [t,body]=steps[step];
   shell("Attiva l'AI",`<div class="card"><p class="meta">Passo ${step+1} di ${N}</p><div class="pips" style="margin:6px 0 12px">${steps.map((_,i)=>`<i class="pip ${i<step?"ok":i===step?"on":""}"></i>`).join("")}</div><h2>${t}</h2><div class="q">${body}</div>
@@ -800,7 +806,7 @@ function aiGuide(step){
   if($("#bk"))$("#bk").onclick=()=>aiGuide(step-1);if($("#nx"))$("#nx").onclick=()=>aiGuide(step+1);
   if($("#paste"))$("#paste").onclick=async()=>{try{$("#gk").value=(await navigator.clipboard.readText()).trim()}catch(e){toast("Tieni premuto nel campo e scegli Incolla.")}};
   if($("#test"))$("#test").onclick=async()=>{
-    const k=$("#gk").value.trim();if(!k)return toast("Incolla prima la chiave.");if(!/^AIza/.test(k))$("#gr").textContent="Di solito la chiave inizia con AIza: controlla di averla copiata tutta.";
+    const k=cleanKey($("#gk").value);if(!k)return toast("Incolla prima la chiave.");if(/…|\.\.\./.test($("#gk").value)||k.length<30){$("#gr").textContent="La chiave sembra incompleta: copiala con il pulsante \"Copy key\" di Google, non dall'elenco.";return}
     S.set.key=k;S.set.model="";save();$("#gr").textContent="Provo la chiave…";
     try{const r=await ask('Say hello to an Italian learner of English in one short English sentence. Format: {"line":"..."}');
       shell("AI attiva",`<div class="card"><h2>Fatto, l'AI è attiva!</h2><p class="ex">Ti ha appena scritto: <b>${esc(r.line||"Hello!")}</b></p><p class="ex q">Da ora nel Parlato trovi la <b>conversazione libera</b>, e parole e dialoghi si rinnovano da soli. Se un giorno raggiungi il limite gratuito, aspetta qualche minuto: l'app passa da sola ai contenuti inclusi.</p><div class="row"><button class="primary" id="tk">Prova una conversazione</button><button id="hm">Torna al passaporto</button></div></div>`);
@@ -830,7 +836,7 @@ function settings(){
    <p class="ex">Con una chiave gratuita di Google Gemini l'app ti propone conversazioni libere con correzioni su misura e contenuti sempre nuovi. Senza chiave funziona tutto lo stesso, con i contenuti già inclusi.</p>
    <div class="row"><button class="primary" id="guide">Guida passo passo</button></div>
    <p class="meta">La chiave resta solo su questo dispositivo. Nel piano gratuito Google può usare i testi inviati per migliorare i suoi servizi: non scrivere dati personali nelle conversazioni.</p>
-   <div class="field"><label for="k">Chiave Gemini</label><input id="k" type="password" autocomplete="off" value="${esc(S.set.key)}" placeholder="AIza…"></div>
+   <div class="field"><label for="k">Chiave Gemini</label><input id="k" type="password" autocomplete="off" value="${esc(S.set.key)}" placeholder="AQ.… oppure AIza…"></div>
    <div class="row"><button class="primary" id="ks">Salva e prova</button>${S.set.key?`<button id="kd">Rimuovi chiave</button>`:""}</div><p class="meta" id="kr"></p>
    <h3 class="q">Voce inglese</h3><p class="ex">La voce è quella del tuo telefono. Qui sotto trovi le voci inglesi, dalla migliore. Tocca una voce per sentirla e sceglierla.</p>
    <div class="vlist" id="vl"></div>
@@ -846,7 +852,7 @@ function settings(){
    <div class="row"><button id="ex">Esporta backup</button><button id="im">Importa backup</button><input id="imf" type="file" accept="application/json,.json" hidden></div>
    <div class="row"><button class="link" id="hm">← Torna al passaporto</button></div></div>`);
   $("#hm").onclick=home;$("#guide").onclick=()=>aiGuide(0);
-  $("#ks").onclick=async()=>{S.set.key=$("#k").value.trim();S.set.model="";save();if(!S.set.key){$("#kr").textContent="Chiave rimossa.";return}$("#kr").textContent="Provo la chiave…";try{const r=await ask('Say hello to an Italian learner of English in one short English sentence. Format: {"line":"..."}');$("#kr").textContent="Funziona! "+String(r.line||"")}catch(e){$("#kr").textContent=aiErr(e)+(e?.message?" ("+e.message+")":"")}};
+  $("#ks").onclick=async()=>{S.set.key=cleanKey($("#k").value);S.set.model="";save();if(!S.set.key){$("#kr").textContent="Chiave rimossa.";return}$("#kr").textContent="Provo la chiave…";try{const r=await ask('Say hello to an Italian learner of English in one short English sentence. Format: {"line":"..."}');$("#kr").textContent="Funziona! "+String(r.line||"")}catch(e){$("#kr").textContent=aiErr(e)+(e?.message?" ("+e.message+")":"")}};
   if($("#kd"))$("#kd").onclick=()=>{S.set.key="";S.set.model="";save();settings()};
   const drawV=()=>{loadVoices();const cur=voicePair()[0];const list=[...voices].sort((a,b)=>rank(b)-rank(a)).slice(0,14);
     $("#vl").innerHTML=list.length?list.map((x,i)=>`<button class="vopt ${cur&&x.name===cur.name?"pick":""}" data-v="${i}"><b>${esc(x.name.replace(/\s*\(.*?\)\s*/g," ").trim()||x.name)}</b><span class="meta">${esc(x.lang.replace("_","-"))} · qualità ${TIER_LABEL[tier(x)]}</span></button>`).join(""):`<p class="meta">Il telefono non ha ancora caricato le voci. Riprova tra un attimo.</p>`;
