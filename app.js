@@ -115,11 +115,13 @@ function bindRecorder(onRec){
   };
 }
 
+const withTimeout=(pr,ms,code)=>Promise.race([pr,new Promise((_,rej)=>setTimeout(()=>rej({code:code||"timeout"}),ms))]);
+const blobToB64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]||"");r.onerror=rej;r.readAsDataURL(blob)});
 async function blobToWav64(blob){
   const buf=await blob.arrayBuffer();const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC();
   const dec=await new Promise((res,rej)=>{const p=ac.decodeAudioData(buf,res,rej);if(p&&p.then)p.then(res,rej)});
-  const rate=16000,len=Math.ceil(dec.duration*rate);const off=new OfflineAudioContext(1,len,rate);const src=off.createBufferSource();src.buffer=dec;src.connect(off.destination);src.start();
-  const out=await off.startRendering();ac.close&&ac.close();const d=out.getChannelData(0);
+  const rate=22050,len=Math.max(1,Math.ceil(dec.duration*rate));const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const off=new OAC(1,len,rate);const src=off.createBufferSource();src.buffer=dec;src.connect(off.destination);src.start();
+  const out=await new Promise((res,rej)=>{off.oncomplete=e=>res(e.renderedBuffer);const p=off.startRendering();if(p&&p.then)p.then(res,rej)});ac.close&&ac.close();const d=out.getChannelData(0);
   const ab=new ArrayBuffer(44+d.length*2),v=new DataView(ab);const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
   w(0,"RIFF");v.setUint32(4,36+d.length*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,d.length*2,true);
   for(let i=0;i<d.length;i++){const x=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}
@@ -150,8 +152,10 @@ async function ask(prompt,extra){
   let last=null,keyErr=null;
   for(const m of list){
     let r;
-    try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":cleanKey(S.set.key)},body:JSON.stringify({contents:[{role:"user",parts:[...(extra||[]),{text:prompt+"\nReply with valid JSON only."}]}],generationConfig:{responseMimeType:"application/json",temperature:.9}})})}
-    catch(e){throw{code:"network"}}
+    const ctl=window.AbortController?new AbortController():null;const tmo=setTimeout(()=>ctl&&ctl.abort(),extra?40000:30000);
+    try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:"POST",signal:ctl?ctl.signal:undefined,headers:{"Content-Type":"application/json","x-goog-api-key":cleanKey(S.set.key)},body:JSON.stringify({contents:[{role:"user",parts:[...(extra||[]),{text:prompt+"\nReply with valid JSON only."}]}],generationConfig:{responseMimeType:"application/json",temperature:.9}})})}
+    catch(e){clearTimeout(tmo);throw{code:e&&e.name==="AbortError"?"timeout":"network"}}
+    clearTimeout(tmo);
     if(!r.ok){
       const j=await r.json().catch(()=>({}));const msg=j?.error?.message||"";const st=j?.error?.status||"";
       const reasons=JSON.stringify(j?.error?.details||[]);
@@ -168,7 +172,7 @@ async function ask(prompt,extra){
   }
   throw keyErr||last||{code:"model"};
 }
-function aiErr(e){return e?.code==="key"?"La chiave Gemini non è valida o non è attiva. Controllala nelle Impostazioni.":e?.code==="rate_limited"?"Hai raggiunto il limite gratuito di richieste per ora. Riprova tra qualche minuto.":e?.code==="network"?"Sembri offline: la modalità AI ha bisogno di internet.":e?.code==="model"?"Google non ha accettato nessuno dei modelli AI provati con questa chiave.":"L'AI non ha risposto bene. Riprova tra poco."}
+function aiErr(e){return e?.code==="timeout"?"L'AI non ha risposto in tempo. Controlla la connessione e riprova.":e?.code==="key"?"La chiave Gemini non è valida o non è attiva. Controllala nelle Impostazioni.":e?.code==="rate_limited"?"Hai raggiunto il limite gratuito di richieste per ora. Riprova tra qualche minuto.":e?.code==="network"?"Sembri offline: la modalità AI ha bisogno di internet.":e?.code==="model"?"Google non ha accettato nessuno dei modelli AI provati con questa chiave.":"L'AI non ha risposto bene. Riprova tra poco."}
 
 /* ---------- AI prompts ---------- */
 const THEMES=["checking in at a hotel","ordering food at a restaurant","asking for directions","a gate change at the airport","renting a car","buying train tickets","chatting with a stranger at a bar","at the pharmacy","booking a guided tour","small talk with a new colleague","changing a booking on the phone","lost luggage","making weekend plans with a friend","a problem with the hotel room","shopping for clothes","talking about hobbies at a party"];
@@ -661,18 +665,20 @@ async function aiPron(it){
   if(!lastRec)return toast("Prima registra la tua voce.");
   const fb=$("#aifb");if(!fb)return;fb.innerHTML=loading("Ascolto la tua registrazione…");$("#aip")&&($("#aip").disabled=true);
   try{
-    const b64=await blobToWav64(lastRec);
-    const r=await ask(`You are a friendly English pronunciation coach for an Italian learner (level ${LV[S.lv.speak]}). The attached audio is the learner reading this target sentence aloud: "${it.en}".
+    let part;
+    try{part={inline_data:{mime_type:"audio/wav",data:await withTimeout(blobToWav64(lastRec),10000)}}}
+    catch(e){const mt=(lastRec.type||"audio/mp4").split(";")[0].replace("audio/x-m4a","audio/mp4");part={inline_data:{mime_type:mt,data:await withTimeout(blobToB64(lastRec),8000)}}}
+    const r=await withTimeout(ask(`You are a friendly English pronunciation coach for an Italian learner (level ${LV[S.lv.speak]}). The attached audio is the learner reading this target sentence aloud: "${it.en}".
 Listen carefully to the AUDIO (not the text). Transcribe exactly what you hear, then judge pronunciation, rhythm and intonation compared with natural English.
 Format: {"heard":"exact transcription of what was said","score":0-100 integer,"words":[{"w":"word from the target sentence","ok":true or false,"tip_it":"if not ok: short Italian tip on how to pronounce it, e.g. sounds like..."}],"overall_it":"two short Italian sentences: what was good, the main thing to improve"}
-Include every word of the target sentence in "words", in order. Be honest but encouraging; typical Italian accent alone is not an error if the word is clearly understandable.`,[{inline_data:{mime_type:"audio/wav",data:b64}}]);
+Include every word of the target sentence in "words", in order. Be honest but encouraging; typical Italian accent alone is not an error if the word is clearly understandable.`,[part]),60000);
     const sc=Math.max(0,Math.min(100,Math.round(+r.score||0)));const ws=Array.isArray(r.words)?r.words:[];
     if(r.heard&&$("#say")&&!$("#say").value.trim())$("#say").value=String(r.heard);
     R.aiScore=sc;
     fb.innerHTML=`<div class="hint"><p><span class="sim">${sc}</span> <b>Pronuncia valutata dall'AI</b></p><p class="ex q">${ws.length?ws.map(x=>`<span class="${x.ok===false?"w-miss":"w-ok"}">${esc(x.w)}</span>`).join(" "):""}</p><p class="ex">${esc(r.overall_it||"")}</p>${ws.filter(x=>x.ok===false&&x.tip_it).slice(0,5).map(x=>`<div class="fix"><p><b>${esc(x.w)}</b> <button class="link" data-pw="${esc(x.w)}">ascolta</button></p><p class="meta">${esc(x.tip_it)}</p></div>`).join("")}<p class="meta q">Ho sentito: “${esc(r.heard||"")}”</p>${compareHTML()}</div>`;
     $$("[data-pw]").forEach(b=>b.onclick=()=>say(b.dataset.pw,.7));bindCompare(it.en);
     if(sc>=85)addXP(5);
-  }catch(e){fb.innerHTML=`<div class="hint">${esc(e?.code?aiErr(e):"Non riesco a leggere la registrazione su questo browser.")}</div>`}
+  }catch(e){console.warn(e);fb.innerHTML=`<div class="hint">${esc(e?.code==="timeout"?"L'AI ci sta mettendo troppo. Controlla la connessione e premi di nuovo \"Valuta la mia pronuncia\".":e?.code?aiErr(e):"Non riesco a leggere la registrazione su questo browser.")}</div>${compareHTML()}`;bindCompare(it.en)}
   $("#aip")&&($("#aip").disabled=false);
 }
 function compareHTML(){return `<div class="chips q"><button data-cmp="good">▶ Ascolta come si dice</button><button data-cmp="slow">Più lenta</button>${lastRec?`<button data-cmp="mine">La mia voce</button><button data-cmp="both">Confronta</button>`:""}</div>`}
