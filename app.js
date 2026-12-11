@@ -356,8 +356,8 @@ const SPQ=[[0,"I would like a coffee, please."],[1,"Could you tell me where the 
 function shell(title,inner,stepKey){
   try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}
   const pips=stepKey?`<div class="pips">${STEPS.map(([k])=>`<i class="pip ${S.today?.steps[k]?"ok":k===stepKey?"on":""}"></i>`).join("")}</div>`:"";
-  app.innerHTML=`<div class="head"><button class="link" id="out">← Passaporto</button>${pips}<span class="meta">${esc(title)}</span></div><div class="stage" id="stage">${inner}</div>`;
-  $("#out").onclick=()=>{stopVoice();stopMic();home()};
+  app.innerHTML=`<div class="head"><button class="link" id="out">← Passaporto</button>${pips}<span class="meta">${esc(title)}</span></div>${sessBar()}<div class="stage" id="stage">${inner}</div>`;
+  $("#out").onclick=()=>{stopVoice();stopMic();if(SESS){SESS=null;clearInterval(sessTick)}home()};
   window.scrollTo(0,0);
 }
 const loading=t=>`<div class="loader"><div class="spin"></div>${esc(t)}</div>`;
@@ -405,6 +405,7 @@ function home(){
         <h3 class="q">I tuoi timbri</h3><p class="meta">Ultime 12 settimane. Azzurro = salva-serie.</p><div class="stamps">${days.join("")}</div></div>
       <div class="panel"><h3>Allenamento extra</h3>
         <div class="extras">
+          <button id="x-sp">Sprint a tempo <span class="meta">5 minuti misti</span></button>
           <button id="x-nb">Quaderno degli errori <span class="meta">${openMistakes().length} da allenare</span></button>
           <button id="x-talk">Conversazione <span class="meta">${aiOn()?"con AI":"guidata"}</span></button>
           <button id="x-shadow">Ripeti dopo di me <span class="meta">Pronuncia</span></button>
@@ -420,19 +421,22 @@ function home(){
   $("#go").onclick=()=>{if(dayDone())return toast("Hai già finito la sessione di oggi. Prova un extra!");runStep(next[0])};
   if($("#quick"))$("#quick").onclick=quickRun;
   $$(".mm").forEach(b=>b.onclick=()=>cityView(b.dataset.c));
-  $("#x-map").onclick=mapView;$("#x-nb").onclick=notebook;$("#x-talk").onclick=talkMenu;$("#x-shadow").onclick=()=>{R={};shadowRun(false)};$("#x-dict").onclick=()=>dictRun(false);
+  $("#x-map").onclick=mapView;$("#x-sp").onclick=()=>sprint(5,"Sprint 5 minuti",r=>sprintSummary(r,"Sprint 5 minuti"));$("#x-nb").onclick=notebook;$("#x-talk").onclick=talkMenu;$("#x-shadow").onclick=()=>{R={};shadowRun(false)};$("#x-dict").onclick=()=>dictRun(false);
   $("#x-listen").onclick=()=>stepListen(true);$("#x-prog").onclick=progress;$("#x-set").onclick=settings;$("#gear").onclick=settings;
   if($("#x-ai"))$("#x-ai").onclick=()=>aiGuide(0);if($("#wk"))$("#wk").onclick=weeklyRun;if($("#bk-now"))$("#bk-now").onclick=()=>{S.lastBackup=today();save();download("english-passport-backup-"+today()+".json",JSON.stringify({...S,set:{...S.set,key:""}},null,1),"application/json");home()};bindPhrase();
   window.scrollTo(0,0);
   if(cel)celebrate(cel[0],cel[1],cel[2],()=>{if(pendingCity||pendingDay||R.rankUp)home()});
 }
-function runStep(k){({review:stepReview,new:stepNew,listen:()=>stepListen(false),speak:stepSpeak})[k]()}
+function runStep(k){ensureToday();if(!S.today.startedAt){S.today.startedAt=Date.now();save()}({review:stepReview,new:stepNew,listen:()=>stepListen(false),speak:stepSpeak})[k]()}
+function extraLeft(){const st=S.today?.startedAt;if(!st)return 0;return Math.max(0,15-Math.round((Date.now()-st)/60000))}
 function finishStep(k,html,skill){
   markStep(k);
   const next=STEPS.find(([s])=>!S.today.steps[s]);
   shell("Tappa completata",`<div class="card"><h2>${dayDone()?"Sessione completata!":"Tappa completata"}</h2><div class="ex">${html}</div>
    ${skill?`<p class="q meta">Com'era la difficoltà?</p><div class="chips" id="fb"><button data-v="95">Troppo facile</button><button data-v="70">Giusta</button><button data-v="40">Troppo difficile</button></div>`:""}
-   <div class="row">${next?`<button class="primary" id="nx">Avanti: ${next[1]}</button>`:""}<button id="hm" class="${next?"":"primary"}">${next?"Torna al passaporto":"Timbra il passaporto"}</button></div></div>`,k);
+   ${!next&&extraLeft()>=2?`<div class="hint q"><b>Hai finito in ${15-extraLeft()} minuti.</b> Ti restano ${extraLeft()} minuti dei 15: vuoi riempirli con esercizi misti sui tuoi punti deboli?<div class="row"><button class="primary" id="fill">Continua per ${extraLeft()} minuti</button></div></div>`:""}
+   <div class="row">${next?`<button class="primary" id="nx">Avanti: ${next[1]}</button>`:""}<button id="hm" class="${next||extraLeft()>=2?"":"primary"}">${next?"Torna al passaporto":"Timbra il passaporto"}</button></div></div>`,k);
+  if($("#fill"))$("#fill").onclick=()=>{const m=extraLeft();sprint(m,"Tempo extra",r=>sprintSummary(r,"Tempo extra"))};
   if(skill)$$("#fb button").forEach(b=>b.onclick=()=>{const v=+b.dataset.v;$("#fb").innerHTML=`<span class="meta">Grazie, ne terrò conto.</span>`;if(v!==70){const m=adapt(skill,v);if(m)toast(m)}});
   if(next)$("#nx").onclick=()=>runStep(next[0]);
   $("#hm").onclick=home;
@@ -777,25 +781,74 @@ async function talkFeedback(){
 }
 
 /* ---------- 5-minute mode ---------- */
-function quickRun(){
-  ensureToday();
-  const due=dueWords().slice(0,4);const mist=drillQueue(3);
-  const afterReview=()=>dictRun(true,dsc=>{const lv=clampLv(S.lv.speak);const pool=C.shadow[lv]||[];const i=Math.floor(Math.random()*pool.length);R={mode:"quick",counted:false,items:[{i,en:pool[i][0],it:pool[i][1]}],k:0,scores:[],onDone:ssc=>quickDone(dsc,ssc)};shadowCard()},1);
-  const doMist=()=>mist.length?drillRun(mist,()=>afterReview(),"5 minuti"):afterReview();
-  if(!due.length)return doMist();
-  let k=0;const card=()=>{if(k>=due.length)return doMist();const w=due[k];
-    shell("5 minuti",`<div class="card"><p class="meta">5 minuti · parola ${k+1} di ${due.length}</p><div class="word">${esc(w.w)}</div><div id="back" hidden><p class="tr">${esc(w.it)}</p><p class="ex">${esc(w.ex)}</p></div><div class="row" id="front"><button class="primary" id="show">Mostra</button></div><div class="row" id="grade" hidden><button class="bad" data-g="0">Non la sapevo</button><button class="good" data-g="2">La sapevo</button></div></div>`);
-    $("#show").onclick=()=>{$("#back").hidden=false;$("#front").hidden=true;$("#grade").hidden=false;say(w.w)};
-    $$("#grade button").forEach(b=>b.onclick=()=>{const g=+b.dataset.g;if(g===2){w.box=Math.min(6,w.box+1);w.due=addDays(today(),INT[w.box]);addXP(3)}else{w.box=0;w.due=addDays(today(),1);addMistake("word",w.w,w.it,"ripasso")}save();k++;card()})};
-  card();
+/* ---------- timed sessions (sprint) ---------- */
+let SESS=null,sessTick=null;
+const fmtT=ms=>{const t=Math.max(0,Math.round(ms/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+function sessLeft(){return SESS?SESS.target-(Date.now()-SESS.start):0}
+function sessBar(){if(!SESS)return"";const l=sessLeft();const pct=Math.min(100,Math.max(0,(1-l/SESS.target)*100));return `<div class="timer"><div class="tbar"><i style="width:${pct}%"></i></div><span id="tleft">${l>0?fmtT(l):"tempo!"}</span>${SESS.combo>=2?`<span class="combo">x${Math.min(4,1+Math.floor(SESS.combo/3))} combo ${SESS.combo}</span>`:""}</div>`}
+function sessUpdate(){if(!SESS){clearInterval(sessTick);sessTick=null;return}const el=$(".timer");if(!el)return;const l=sessLeft();const pct=Math.min(100,Math.max(0,(1-l/SESS.target)*100));el.querySelector("i").style.width=pct+"%";el.querySelector("#tleft").textContent=l>0?fmtT(l):"tempo!"}
+function sessResult(ok,n){if(!SESS)return;n=n||1;SESS.n+=n;SESS.ok+=ok;
+  if(ok>=n){SESS.combo+=n;const mult=Math.min(4,1+Math.floor(SESS.combo/3));if(mult>1){addXP(2*(mult-1)*n);if(SESS.combo%3===0){ding();toast(`Combo x${mult}! ${SESS.combo} giuste di fila`)}}}
+  else{if(SESS.combo>=3)toast("Combo interrotta, ricomincia!");SESS.combo=0}
+  SESS.best=Math.max(SESS.best,SESS.combo)}
+function sprint(minutes,label,onEnd){
+  ensureToday();stopVoice();
+  SESS={start:Date.now(),target:minutes*60000,minutes,label:label||`${minutes} minuti`,n:0,ok:0,combo:0,best:0,xp0:S.xp,w0:S.words.length,acts:[],last:"",onEnd};
+  clearInterval(sessTick);sessTick=setInterval(sessUpdate,1000);
+  sessNext();
 }
-function quickDone(dsc,ssc){
-  const was=dayDone();const d=S.days[today()]||{};S.days[today()]={...d,done:true,quick:true,n:d.n||0};save();addXP(15);
-  if(!was)dayComplete();
-  shell("5 minuti",`<div class="card"><h2>5 minuti fatti!</h2><p class="ex">Dettato ${dsc}%, pronuncia ${ssc}%. La tua serie è salva. Domani, se hai tempo, fai la sessione completa per avanzare nella tua città.</p><div class="row"><button class="primary" id="hm">Timbra il passaporto</button></div></div>`);
-  $("#hm").onclick=home;
+function sessNext(){
+  if(!SESS)return home();
+  if(sessLeft()<=0)return sessEnd();
+  const due=dueWords().length,mist=openMistakes().length,lv=S.lv;
+  const weak=Object.keys(SK).sort((a,b)=>lv[a]-lv[b])[0];
+  const W={due:due?4:0,drill:mist?3:0,new:2,listen:weak==="listen"?4:2.5,dict:weak==="listen"?3:2,shadow:weak==="speak"?4:2.5,quiz:S.words.length>=4?2:0};
+  if(SESS.acts.length===0&&due)W.due=50;
+  if(sessLeft()<60000){W.listen=0;W.new=0}
+  delete W[SESS.last];const ks=Object.keys(W).filter(k=>W[k]>0);let r=Math.random()*ks.reduce((a,k)=>a+W[k],0);let k=ks[0];for(const x of ks){r-=W[x];if(r<=0){k=x;break}}
+  SESS.last=k;SESS.acts.push(k);
+  ({due:actDue,drill:actDrill,new:actNew,listen:actListen,dict:actDict,shadow:actShadow,quiz:actQuiz})[k]();
 }
-
+function actDue(){const ws=dueWords().slice(0,4);let i=0;const card=()=>{if(i>=ws.length)return sessNext();const w=ws[i];
+  shell(SESS.label,`<div class="card"><p class="meta">Ripasso lampo · ${i+1} di ${ws.length}</p><div class="word">${esc(w.w)}</div><div id="back" hidden><p class="tr">${esc(w.it)}</p><p class="ex">${esc(w.ex)}</p></div><div class="row" id="front"><button class="primary" id="show">Mostra</button><button class="ghost" id="h">Ascolta</button></div><div class="row" id="grade" hidden><button class="bad" data-g="0">Non la sapevo</button><button class="good" data-g="2">La sapevo</button></div></div>`);
+  $("#h").onclick=()=>say(w.w);$("#show").onclick=()=>{$("#back").hidden=false;$("#front").hidden=true;$("#grade").hidden=false;say(w.w)};
+  $$("#grade button").forEach(b=>b.onclick=()=>{const g=+b.dataset.g;if(g===2){w.box=Math.min(6,w.box+1);w.due=addDays(today(),INT[w.box]);addXP(3)}else{w.box=0;w.due=addDays(today(),1);addMistake("word",w.w,w.it,"ripasso")}save();sessResult(g===2?1:0);i++;card()})};card()}
+function actDrill(){drillRun(drillQueue(2),(ok,n)=>{sessResult(ok,n);sessNext()},SESS.label)}
+function actQuiz(){const pool=shuffle(S.words).slice(0,3);let i=0;const q=()=>{if(i>=pool.length)return sessNext();const w=pool[i];const rev=Math.random()<.5;
+  const others=shuffle(S.words.filter(x=>x!==w)).slice(0,3);const opts=shuffle([w,...others]);
+  shell(SESS.label,`<div class="card"><p class="meta">Quiz veloce · ${rev?"come si dice in inglese?":"cosa significa?"}</p><div class="word">${esc(rev?w.it:w.w)}</div><div class="opts">${opts.map((o,j)=>`<button data-j="${j}">${esc(rev?o.w:o.it)}</button>`).join("")}</div></div>`);
+  if(!rev)say(w.w);
+  $$(".opts button").forEach(b=>b.onclick=()=>{const good=opts[+b.dataset.j]===w;sessResult(good?1:0);if(good)addXP(3);else addMistake("word",w.w,w.it,"quiz");b.classList.add(good?"right":"wrong");if(!good)$$(".opts button").find(x=>opts[+x.dataset.j]===w)?.classList.add("right");$$(".opts button").forEach(x=>x.disabled=true);if(rev)say(w.w);setTimeout(()=>{i++;q()},good?700:1500)})};q()}
+function actNew(){const ws=bankWords(S.lv.vocab,2);if(!ws.length)return sessNext();let i=0;
+  const teach=()=>{if(i>=ws.length){i=0;return quiz()}const w=ws[i];
+    shell(SESS.label,`<div class="card"><p class="meta">Parola nuova · ${LV[S.lv.vocab]}</p><div class="word">${esc(w.w)}</div><p class="tr">${esc(w.it)}</p><p class="ex">${esc(w.ex)}</p><p class="exit">${esc(w.exIt)}</p><div class="row"><button class="ghost" id="h">Ascolta</button><button class="primary" id="nx">Avanti</button></div></div>`);
+    say(w.w);$("#h").onclick=()=>say(w.ex,.9);$("#nx").onclick=()=>{addWord(w);save();i++;teach()}};
+  const quiz=()=>{if(i>=ws.length){checkBadges();return sessNext()}const w=ws[i];const opts=shuffle([w.it,...shuffle(C.words[clampLv(S.lv.vocab)].map(x=>x[1]).filter(x=>x!==w.it)).slice(0,3)]);
+    shell(SESS.label,`<div class="card"><p class="meta">Te la ricordi?</p><div class="word">${esc(w.w)}</div><div class="opts">${opts.map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join("")}</div></div>`);
+    $$(".opts button").forEach(b=>b.onclick=()=>{const good=opts[+b.dataset.j]===w.it;sessResult(good?1:0);if(good)addXP(3);else addMistake("word",w.w,w.it,"parole nuove");b.classList.add(good?"right":"wrong");$$(".opts button").forEach(x=>x.disabled=true);setTimeout(()=>{i++;quiz()},good?600:1400)})};
+  teach()}
+function actListen(){const i=pickFrom(C.listen,"listen",S.lv.listen);markSeen("listen",i);const d=prepListen(C.listen[i],pick(["en-GB","en-US"]));d.qs=d.qs.slice(0,2);d.title="Mini-ascolto · "+d.title;
+  R={onFinish:sc=>{sessResult(Math.round(sc/50),2);sessNext()}};playListen(d,true)}
+function actDict(){dictRun(true,avg=>{sessResult(avg>=70?1:0);sessNext()},1)}
+function actShadow(){const lv=clampLv(S.lv.speak);const pool=C.shadow[lv]||[];const i=Math.floor(Math.random()*pool.length);
+  R={mode:"sprint",counted:false,items:[{i,en:pool[i][0],it:pool[i][1]}],k:0,scores:[],onDone:avg=>{sessResult(avg>=70?1:0);sessNext()}};shadowCard()}
+function sessEnd(){
+  const ss=SESS;SESS=null;clearInterval(sessTick);sessTick=null;stopVoice();
+  const mins=Math.max(1,Math.round((Date.now()-ss.start)/60000));const acc=ss.n?Math.round(ss.ok/ss.n*100):0;const gained=S.xp-ss.xp0;const nw=S.words.length-ss.w0;
+  S.stats.sprints=(S.stats.sprints||0)+1;S.stats.sprintMin=(S.stats.sprintMin||0)+mins;save();
+  if(ss.onEnd)return ss.onEnd({mins,acc,gained,nw,best:ss.best,n:ss.n});
+  const was=dayDone();const d=S.days[today()]||{};S.days[today()]={...d,done:true,quick:true,n:d.n||0};save();addXP(15);if(!was)dayComplete();
+  sprintSummary({mins,acc,gained:S.xp-ss.xp0,nw,best:ss.best,n:ss.n},ss.label);
+}
+function sprintSummary(r,label){
+  const weak=Object.keys(SK).sort((a,b)=>S.lv[a]-S.lv[b])[0];
+  shell(label,`<div class="card summary"><p class="meta">Sessione completata</p><h2>${r.acc>=85?"Sessione da campione!":r.acc>=65?"Ottimo lavoro!":"Allenamento fatto!"}</h2>
+   <div class="stats q"><div><p class="big-n">${r.mins}′</p><p class="meta">di pratica</p></div><div><p class="big-n">${r.acc}%</p><p class="meta">precisione su ${r.n}</p></div><div><p class="big-n">+${r.gained}</p><p class="meta">punti</p></div><div><p class="big-n">${r.best}</p><p class="meta">combo migliore</p></div>${r.nw?`<div><p class="big-n">${r.nw}</p><p class="meta">parole nuove</p></div>`:""}</div>
+   <p class="ex q">Domani ti allenerò soprattutto su: <b>${SK[weak]}</b>${openMistakes().length?` e sui <b>${openMistakes().length}</b> errori del quaderno`:""}.</p>
+   <div class="row"><button class="primary" id="hm">Timbra il passaporto</button><button id="more">Altri 5 minuti</button></div></div>`);
+  $("#hm").onclick=home;$("#more").onclick=()=>sprint(5,"5 minuti extra",r2=>sprintSummary(r2,"5 minuti extra"));
+}
+function quickRun(){sprint(5,"5 minuti")}
 
 function backupDue(){const n=Object.values(S.days).filter(d=>d.done).length;return n>=3&&(!S.lastBackup||addDays(S.lastBackup,14)<=today())}
 /* ---------- phrase of the day ---------- */
